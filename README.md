@@ -94,6 +94,8 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 - **A ported library as a QNX service:** [`examples/sqlite-resmgr/`](examples/sqlite-resmgr/README.md) serves our
   SQLite port as a QNX resource manager at `/dev/sqlite`: `echo "SELECT ..." > /dev/sqlite; cat /dev/sqlite` on
   the QNX target, with a `ClockCycles()` benchmark of the message-passing cost.
+- **Industrial OPC UA on QNX:** [`examples/opcua-qnx/`](examples/opcua-qnx/README.md) runs open62541's own server
+  and client on the QNX target from our port; the client opens a session and reads the server's clock.
 - **QNX technologies used:** [docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md): qcc, mkqnximage, `ln -sP`, `on -u`,
   dumper, pidin, tracelogger, traceprinter, `ThreadCtl` runmasks, `ClockCycles()`, qnx-ports build-files, each with
   the code that uses it and a committed log that shows it running.
