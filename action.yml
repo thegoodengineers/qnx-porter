@@ -47,6 +47,9 @@ outputs:
   tests:
     description: "passed/total on the QNX target, or 'not run'"
     value: ${{ steps.port.outputs.tests }}
+  sarif:
+    description: "Path of the port's findings as SARIF 2.1.0 (upload with github/codeql-action/upload-sarif)"
+    value: ${{ steps.port.outputs.sarif }}
 
 runs:
   using: composite
@@ -89,6 +92,7 @@ runs:
         for a in $IN_ARGS; do cmd+=(--arg "$a"); done
         "${cmd[@]}" || true
         rm -rf "$out/qnx-port/work"
+        qnx-porter sarif "$out/qnx-port" > "$out/qnx-porter.sarif" && echo "sarif=$out/qnx-porter.sarif" >> "$GITHUB_OUTPUT"
         python3 - "$out/qnx-port/report.json" >> "$GITHUB_OUTPUT" <<'PY'
         import json, sys
         r = json.load(open(sys.argv[1]))
