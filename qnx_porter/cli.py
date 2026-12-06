@@ -39,6 +39,8 @@ def main(argv=None) -> int:
     rp.add_argument("folder", help="a port folder, e.g. ports/mbedtls")
     ex = sub.add_parser("explain", help="explain a QNX build error with qnx-porter's rules (no SDP needed)")
     ex.add_argument("error", nargs="?", help="the error text; read from stdin when omitted")
+    sa = sub.add_parser("sarif", help="write a port's findings as SARIF 2.1.0 (GitHub code scanning, editors)")
+    sa.add_argument("folder", help="a port folder, e.g. ports/can-utils")
     sub.add_parser("mcp", help="serve qnx-porter's tools to coding agents (Model Context Protocol over stdio)")
     d = sub.add_parser("detect", help="print the build system of a source folder")
     d.add_argument("path")
@@ -55,6 +57,11 @@ def main(argv=None) -> int:
         if argv[i] == "--arg":
             argv[i:i + 2] = [f"--arg={argv[i + 1]}"]
     a = ap.parse_args(argv)
+    if a.cmd == "sarif":
+        import json
+        from .sarif import sarif
+        print(json.dumps(sarif(Path(a.folder)), indent=1))
+        return 0
     if a.cmd == "mcp":
         from .mcp import serve
         return serve()

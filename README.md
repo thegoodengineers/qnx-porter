@@ -88,6 +88,9 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
   interfaces get QNX's equivalent). `qnx-porter mcp` serves the same tools (explain, advise, list rules, replay,
   doctor, port) to any coding agent over the Model Context Protocol: add
   `{"mcpServers": {"qnx-porter": {"command": "qnx-porter", "args": ["mcp"]}}}` to the agent's configuration.
+- **Findings where developers look:** `qnx-porter sarif ports/<library>` writes a port's rules, blocking errors and
+  Linux-only interfaces as SARIF 2.1.0, at their source lines, for GitHub code scanning and editors; the GitHub
+  Action exposes it as its `sarif` output.
 - **A ported library as a QNX service:** [`examples/sqlite-resmgr/`](examples/sqlite-resmgr/README.md) serves our
   SQLite port as a QNX resource manager at `/dev/sqlite`: `echo "SELECT ..." > /dev/sqlite; cat /dev/sqlite` on
   the QNX target, with a `ClockCycles()` benchmark of the message-passing cost.
