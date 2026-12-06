@@ -34,7 +34,7 @@ def scenes(root: Path = ROOT) -> list:
     """
     crates = (root / "results" / "crates.csv").exists()
     model = (root / "results" / "model_eval.csv").exists()
-    nng = root / "ports" / "nng" / "REPORT.md"
+    nng = root / "results" / "evidence" / "nng-v2.1.0-unpatched" / "REPORT.md"
     hang = nng.exists() and "## Hang on QNX" in nng.read_text(encoding="utf-8")
     return [
         ("title", 9, "slide", "title"),
@@ -53,7 +53,7 @@ def scenes(root: Path = ROOT) -> list:
           f"grep -E '^(#[0-4] |Program)' {DEMO}/json-c/logs/crashes.log | awk '!seen[$1]++' | cut -c1-138"]),
         # The hang snapshot of a real nng run (qnx_porter/hang.py), and the fix sent upstream (upstream/outbox/).
         *([("hang", 11, "A hung test on QNX: pidin and a kernel trace, taken before it is killed",
-            ["awk '/^## Hang on QNX/{f=1} f' ports/nng/REPORT.md | grep -v '^```' | head -15 | cut -c1-138",
+            ["awk '/^## Hang on QNX/{f=1} f' results/evidence/nng-v2.1.0-unpatched/REPORT.md | grep -v '^```' | head -15 | cut -c1-138",
              "grep -o 'https://github.com/nanomsg/nng/pull/[0-9]*' upstream/outbox/README.md | head -1"])] if hang else []),
         ("campaign", 10, "The campaign: every library, every number written by scripts/ports_csv.py",
          ["python3 scripts/ports_csv.py | grep -v '^->'",

@@ -1,4 +1,4 @@
-$ cmake -S /home/chirag/qnx-porter/ports/libcbor/work/src -B /home/chirag/qnx-porter/ports/libcbor/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports/libcbor/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports/libcbor/work/qnx-run -DWITH_TESTS=ON
+$ cmake -S /home/chirag/qnx-porter/ports/libcbor/work/src -B /home/chirag/qnx-porter/ports/libcbor/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_PROJECT_INCLUDE=/home/chirag/qnx-porter/ports/libcbor/work/enable-testing.cmake -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports/libcbor/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports/libcbor/work/qnx-run -DWITH_TESTS=ON
 -- The C compiler identification is QCC 12.2.0
 -- The CXX compiler identification is QCC 12.2.0
 -- Detecting C compiler ABI info
@@ -69,11 +69,11 @@ Adding test tag_test
 Adding test uint_encoders_test
 Adding test uint_test
 Adding test unicode_test
-$ cmake --build /home/chirag/qnx-porter/ports/libcbor/work/build -j 4 -- -k
+$ cmake --build /home/chirag/qnx-porter/ports/libcbor/work/build -j 2 -- -k
 [  1%] Building C object src/CMakeFiles/cbor.dir/cbor.c.o
 [  1%] Building C object src/CMakeFiles/cbor.dir/allocators.c.o
-[  1%] Building C object src/CMakeFiles/cbor.dir/cbor/internal/encoders.c.o
 [  2%] Building C object src/CMakeFiles/cbor.dir/cbor/streaming.c.o
+[  2%] Building C object src/CMakeFiles/cbor.dir/cbor/internal/encoders.c.o
 [  3%] Building C object src/CMakeFiles/cbor.dir/cbor/internal/builder_callbacks.c.o
 [  3%] Building C object src/CMakeFiles/cbor.dir/cbor/internal/loaders.c.o
 [  4%] Building C object src/CMakeFiles/cbor.dir/cbor/internal/memory_utils.c.o
@@ -92,201 +92,201 @@ $ cmake --build /home/chirag/qnx-porter/ports/libcbor/work/build -j 4 -- -k
 [ 11%] Building C object src/CMakeFiles/cbor.dir/cbor/ints.c.o
 [ 12%] Linking C static library libcbor.a
 [ 12%] Built target cbor
-[ 12%] Building C object test/CMakeFiles/array_encoders_test.dir/array_encoders_test.c.o
-[ 12%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/bytestring_encoders_test.c.o
-[ 13%] Building C object test/CMakeFiles/bad_inputs_test.dir/bad_inputs_test.c.o
-[ 14%] Building C object test/CMakeFiles/array_test.dir/array_test.c.o
-[ 15%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/assertions.c.o
-[ 16%] Building C object test/CMakeFiles/array_encoders_test.dir/assertions.c.o
-[ 16%] Building C object test/CMakeFiles/bad_inputs_test.dir/assertions.c.o
-[ 16%] Building C object test/CMakeFiles/array_encoders_test.dir/stream_expectations.c.o
-[ 16%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/stream_expectations.c.o
-[ 16%] Building C object test/CMakeFiles/array_test.dir/assertions.c.o
-[ 17%] Building C object test/CMakeFiles/bad_inputs_test.dir/stream_expectations.c.o
-[ 18%] Building C object test/CMakeFiles/array_test.dir/stream_expectations.c.o
-[ 19%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/test_allocator.c.o
-[ 19%] Building C object test/CMakeFiles/bad_inputs_test.dir/test_allocator.c.o
-[ 20%] Building C object test/CMakeFiles/array_encoders_test.dir/test_allocator.c.o
+[ 13%] Building C object test/CMakeFiles/array_test.dir/array_test.c.o
+[ 13%] Building C object test/CMakeFiles/array_encoders_test.dir/array_encoders_test.c.o
+[ 14%] Building C object test/CMakeFiles/array_encoders_test.dir/assertions.c.o
+[ 14%] Building C object test/CMakeFiles/array_encoders_test.dir/stream_expectations.c.o
+[ 14%] Building C object test/CMakeFiles/array_test.dir/assertions.c.o
+[ 15%] Building C object test/CMakeFiles/array_test.dir/stream_expectations.c.o
+[ 16%] Building C object test/CMakeFiles/array_encoders_test.dir/test_allocator.c.o
+[ 16%] Linking C executable array_encoders_test
+[ 16%] Building C object test/CMakeFiles/array_test.dir/test_allocator.c.o
+[ 16%] Built target array_encoders_test
+[ 17%] Building C object test/CMakeFiles/bad_inputs_test.dir/bad_inputs_test.c.o
+[ 18%] Linking C executable array_test
+[ 18%] Built target array_test
+[ 19%] Building C object test/CMakeFiles/bad_inputs_test.dir/stream_expectations.c.o
+[ 19%] Building C object test/CMakeFiles/bad_inputs_test.dir/assertions.c.o
+[ 19%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/bytestring_encoders_test.c.o
+[ 20%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/assertions.c.o
+[ 20%] Building C object test/CMakeFiles/bad_inputs_test.dir/test_allocator.c.o
+[ 20%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/stream_expectations.c.o
 [ 21%] Linking C executable bad_inputs_test
-[ 21%] Building C object test/CMakeFiles/array_test.dir/test_allocator.c.o
-[ 21%] Linking C executable array_encoders_test
-[ 22%] Linking C executable bytestring_encoders_test
-[ 22%] Built target bad_inputs_test
-[ 23%] Linking C executable array_test
-[ 23%] Building C object test/CMakeFiles/bytestring_test.dir/bytestring_test.c.o
-[ 23%] Built target array_encoders_test
-[ 23%] Built target bytestring_encoders_test
-[ 24%] Building C object test/CMakeFiles/bytestring_test.dir/assertions.c.o
+[ 21%] Built target bad_inputs_test
+[ 21%] Building C object test/CMakeFiles/bytestring_test.dir/bytestring_test.c.o
+[ 22%] Building C object test/CMakeFiles/bytestring_encoders_test.dir/test_allocator.c.o
+[ 23%] Building C object test/CMakeFiles/bytestring_test.dir/assertions.c.o
+[ 24%] Linking C executable bytestring_encoders_test
+[ 24%] Built target bytestring_encoders_test
 [ 25%] Building C object test/CMakeFiles/callbacks_test.dir/callbacks_test.c.o
-[ 25%] Built target array_test
-[ 25%] Building C object test/CMakeFiles/cbor_serialize_test.dir/cbor_serialize_test.c.o
-[ 26%] Building C object test/CMakeFiles/cbor_serialize_test.dir/assertions.c.o
-[ 26%] Building C object test/CMakeFiles/bytestring_test.dir/stream_expectations.c.o
-[ 26%] Building C object test/CMakeFiles/cbor_stream_decode_test.dir/cbor_stream_decode_test.c.o
-[ 26%] Building C object test/CMakeFiles/callbacks_test.dir/assertions.c.o
+[ 25%] Building C object test/CMakeFiles/bytestring_test.dir/stream_expectations.c.o
+[ 25%] Building C object test/CMakeFiles/callbacks_test.dir/assertions.c.o
+[ 26%] Building C object test/CMakeFiles/bytestring_test.dir/test_allocator.c.o
+[ 26%] Linking C executable bytestring_test
 [ 27%] Building C object test/CMakeFiles/callbacks_test.dir/stream_expectations.c.o
-[ 28%] Building C object test/CMakeFiles/bytestring_test.dir/test_allocator.c.o
-[ 28%] Linking C executable bytestring_test
-[ 29%] Building C object test/CMakeFiles/cbor_serialize_test.dir/stream_expectations.c.o
-[ 30%] Building C object test/CMakeFiles/callbacks_test.dir/test_allocator.c.o
-[ 30%] Built target bytestring_test
+[ 27%] Built target bytestring_test
+[ 28%] Building C object test/CMakeFiles/callbacks_test.dir/test_allocator.c.o
+[ 28%] Building C object test/CMakeFiles/cbor_serialize_test.dir/cbor_serialize_test.c.o
+[ 28%] Linking C executable callbacks_test
+[ 28%] Built target callbacks_test
+[ 28%] Building C object test/CMakeFiles/cbor_stream_decode_test.dir/cbor_stream_decode_test.c.o
+[ 29%] Building C object test/CMakeFiles/cbor_serialize_test.dir/assertions.c.o
+[ 30%] Building C object test/CMakeFiles/cbor_serialize_test.dir/stream_expectations.c.o
 [ 31%] Building C object test/CMakeFiles/cbor_stream_decode_test.dir/assertions.c.o
-[ 32%] Building C object test/CMakeFiles/copy_test.dir/copy_test.c.o
-[ 32%] Linking C executable callbacks_test
-[ 32%] Built target callbacks_test
-[ 32%] Building C object test/CMakeFiles/cbor_stream_decode_test.dir/stream_expectations.c.o
-[ 32%] Building C object test/CMakeFiles/cbor_serialize_test.dir/test_allocator.c.o
-[ 33%] Building C object test/CMakeFiles/copy_test.dir/assertions.c.o
-[ 34%] Linking C executable cbor_serialize_test
-[ 34%] Built target cbor_serialize_test
-[ 35%] Building C object test/CMakeFiles/cbor_stream_decode_test.dir/test_allocator.c.o
-[ 36%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/float_ctrl_encoders_test.c.o
-[ 36%] Building C object test/CMakeFiles/copy_test.dir/stream_expectations.c.o
-[ 36%] Linking C executable cbor_stream_decode_test
-[ 36%] Built target cbor_stream_decode_test
-[ 37%] Building C object test/CMakeFiles/float_ctrl_test.dir/float_ctrl_test.c.o
-[ 38%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/assertions.c.o
-[ 39%] Building C object test/CMakeFiles/fuzz_test.dir/fuzz_test.c.o
-[ 39%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/stream_expectations.c.o
-[ 39%] Building C object test/CMakeFiles/float_ctrl_test.dir/assertions.c.o
-[ 39%] Building C object test/CMakeFiles/fuzz_test.dir/assertions.c.o
+[ 31%] Building C object test/CMakeFiles/cbor_stream_decode_test.dir/stream_expectations.c.o
+[ 31%] Building C object test/CMakeFiles/cbor_serialize_test.dir/test_allocator.c.o
+[ 32%] Linking C executable cbor_serialize_test
+[ 33%] Building C object test/CMakeFiles/cbor_stream_decode_test.dir/test_allocator.c.o
+[ 33%] Built target cbor_serialize_test
+[ 34%] Building C object test/CMakeFiles/copy_test.dir/copy_test.c.o
+[ 34%] Linking C executable cbor_stream_decode_test
+[ 34%] Built target cbor_stream_decode_test
+[ 35%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/float_ctrl_encoders_test.c.o
+[ 36%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/assertions.c.o
+[ 36%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/stream_expectations.c.o
+[ 37%] Building C object test/CMakeFiles/copy_test.dir/assertions.c.o
+[ 37%] Building C object test/CMakeFiles/copy_test.dir/stream_expectations.c.o
+[ 38%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/test_allocator.c.o
+[ 38%] Linking C executable float_ctrl_encoders_test
+[ 38%] Built target float_ctrl_encoders_test
+[ 39%] Building C object test/CMakeFiles/float_ctrl_test.dir/float_ctrl_test.c.o
 [ 40%] Building C object test/CMakeFiles/copy_test.dir/test_allocator.c.o
+[ 40%] Building C object test/CMakeFiles/float_ctrl_test.dir/assertions.c.o
+[ 40%] Linking C executable copy_test
 [ 41%] Building C object test/CMakeFiles/float_ctrl_test.dir/stream_expectations.c.o
-[ 42%] Building C object test/CMakeFiles/fuzz_test.dir/stream_expectations.c.o
-[ 42%] Linking C executable copy_test
-[ 42%] Built target copy_test
-[ 42%] Building C object test/CMakeFiles/float_ctrl_test.dir/test_allocator.c.o
-[ 43%] Building C object test/CMakeFiles/float_ctrl_encoders_test.dir/test_allocator.c.o
-[ 43%] Building C object test/CMakeFiles/fuzz_test.dir/test_allocator.c.o
-[ 43%] Linking C executable float_ctrl_encoders_test
+[ 41%] Built target copy_test
+[ 42%] Building C object test/CMakeFiles/fuzz_test.dir/fuzz_test.c.o
+[ 42%] Building C object test/CMakeFiles/fuzz_test.dir/assertions.c.o
+[ 43%] Building C object test/CMakeFiles/fuzz_test.dir/stream_expectations.c.o
+[ 43%] Building C object test/CMakeFiles/float_ctrl_test.dir/test_allocator.c.o
 [ 44%] Linking C executable float_ctrl_test
+[ 44%] Built target float_ctrl_test
+[ 44%] Building C object test/CMakeFiles/fuzz_test.dir/test_allocator.c.o
 [ 44%] Building C object test/CMakeFiles/map_encoders_test.dir/map_encoders_test.c.o
 [ 45%] Linking C executable fuzz_test
-[ 45%] Built target float_ctrl_encoders_test
-[ 45%] Built target float_ctrl_test
 [ 46%] Building C object test/CMakeFiles/map_encoders_test.dir/assertions.c.o
+[ 46%] Built target fuzz_test
 [ 46%] Building C object test/CMakeFiles/map_get_test.dir/map_get_test.c.o
 [ 47%] Building C object test/CMakeFiles/map_encoders_test.dir/stream_expectations.c.o
-[ 47%] Built target fuzz_test
-[ 47%] Building C object test/CMakeFiles/map_encoders_test.dir/test_allocator.c.o
 [ 48%] Building C object test/CMakeFiles/map_get_test.dir/assertions.c.o
-[ 49%] Building C object test/CMakeFiles/map_test.dir/map_test.c.o
-[ 49%] Building C object test/CMakeFiles/map_get_test.dir/stream_expectations.c.o
-[ 50%] Building C object test/CMakeFiles/memory_utils_test.dir/memory_utils_test.c.o
-[ 50%] Building C object test/CMakeFiles/memory_utils_test.dir/assertions.c.o
-[ 51%] Linking C executable map_encoders_test
+[ 48%] Building C object test/CMakeFiles/map_get_test.dir/stream_expectations.c.o
+[ 48%] Building C object test/CMakeFiles/map_encoders_test.dir/test_allocator.c.o
+[ 49%] Linking C executable map_encoders_test
+[ 49%] Built target map_encoders_test
+[ 50%] Building C object test/CMakeFiles/map_test.dir/map_test.c.o
+[ 51%] Building C object test/CMakeFiles/map_get_test.dir/test_allocator.c.o
+[ 51%] Linking C executable map_get_test
 [ 52%] Building C object test/CMakeFiles/map_test.dir/assertions.c.o
-[ 52%] Built target map_encoders_test
-[ 53%] Building C object test/CMakeFiles/memory_utils_test.dir/stream_expectations.c.o
-[ 54%] Building C object test/CMakeFiles/map_get_test.dir/test_allocator.c.o
-[ 54%] Building C object test/CMakeFiles/memory_utils_test.dir/test_allocator.c.o
-[ 54%] Building C object test/CMakeFiles/map_test.dir/stream_expectations.c.o
-[ 54%] Linking C executable map_get_test
-[ 54%] Built target map_get_test
-[ 54%] Building C object test/CMakeFiles/negint_test.dir/negint_test.c.o
-[ 54%] Building C object test/CMakeFiles/negint_encoders_test.dir/negint_encoders_test.c.o
-[ 55%] Building C object test/CMakeFiles/negint_test.dir/assertions.c.o
-[ 56%] Building C object test/CMakeFiles/negint_encoders_test.dir/assertions.c.o
-[ 57%] Linking C executable memory_utils_test
-[ 58%] Building C object test/CMakeFiles/map_test.dir/test_allocator.c.o
-[ 59%] Building C object test/CMakeFiles/negint_encoders_test.dir/stream_expectations.c.o
-[ 59%] Built target memory_utils_test
-[ 59%] Building C object test/CMakeFiles/negint_encoders_test.dir/test_allocator.c.o
-[ 59%] Building C object test/CMakeFiles/negint_test.dir/stream_expectations.c.o
-[ 59%] Linking C executable map_test
-[ 60%] Building C object test/CMakeFiles/pretty_printer_test.dir/pretty_printer_test.c.o
-[ 60%] Built target map_test
-[ 61%] Building C object test/CMakeFiles/negint_test.dir/test_allocator.c.o
+[ 52%] Built target map_get_test
+[ 53%] Building C object test/CMakeFiles/memory_utils_test.dir/memory_utils_test.c.o
+[ 53%] Building C object test/CMakeFiles/map_test.dir/stream_expectations.c.o
+[ 53%] Building C object test/CMakeFiles/memory_utils_test.dir/assertions.c.o
+[ 54%] Building C object test/CMakeFiles/memory_utils_test.dir/stream_expectations.c.o
+[ 55%] Building C object test/CMakeFiles/map_test.dir/test_allocator.c.o
+[ 55%] Linking C executable map_test
+[ 55%] Building C object test/CMakeFiles/memory_utils_test.dir/test_allocator.c.o
+[ 55%] Built target map_test
+[ 55%] Building C object test/CMakeFiles/negint_encoders_test.dir/negint_encoders_test.c.o
+[ 56%] Linking C executable memory_utils_test
+[ 56%] Built target memory_utils_test
+[ 57%] Building C object test/CMakeFiles/negint_encoders_test.dir/assertions.c.o
+[ 58%] Building C object test/CMakeFiles/negint_encoders_test.dir/stream_expectations.c.o
+[ 58%] Building C object test/CMakeFiles/negint_encoders_test.dir/test_allocator.c.o
+[ 58%] Building C object test/CMakeFiles/negint_test.dir/negint_test.c.o
+[ 59%] Linking C executable negint_encoders_test
+[ 60%] Building C object test/CMakeFiles/negint_test.dir/assertions.c.o
+[ 60%] Built target negint_encoders_test
+[ 61%] Building C object test/CMakeFiles/pretty_printer_test.dir/pretty_printer_test.c.o
+[ 61%] Building C object test/CMakeFiles/negint_test.dir/stream_expectations.c.o
 [ 62%] Building C object test/CMakeFiles/pretty_printer_test.dir/assertions.c.o
-[ 63%] Linking C executable negint_encoders_test
+[ 62%] Building C object test/CMakeFiles/pretty_printer_test.dir/stream_expectations.c.o
+[ 63%] Building C object test/CMakeFiles/negint_test.dir/test_allocator.c.o
+[ 63%] Linking C executable negint_test
+[ 63%] Built target negint_test
 [ 64%] Building C object test/CMakeFiles/stack_over_limit_test.dir/stack_over_limit_test.c.o
-[ 64%] Linking C executable negint_test
-[ 64%] Built target negint_encoders_test
-[ 64%] Building C object test/CMakeFiles/pretty_printer_test.dir/stream_expectations.c.o
-[ 65%] Building C object test/CMakeFiles/stack_over_limit_test.dir/assertions.c.o
-[ 66%] Building C object test/CMakeFiles/string_encoders_test.dir/string_encoders_test.c.o
-[ 66%] Built target negint_test
-[ 67%] Building C object test/CMakeFiles/string_encoders_test.dir/assertions.c.o
-[ 67%] Building C object test/CMakeFiles/stack_over_limit_test.dir/stream_expectations.c.o
-[ 68%] Building C object test/CMakeFiles/string_test.dir/string_test.c.o
+[ 65%] Building C object test/CMakeFiles/pretty_printer_test.dir/test_allocator.c.o
+[ 66%] Building C object test/CMakeFiles/stack_over_limit_test.dir/assertions.c.o
+[ 66%] Linking C executable pretty_printer_test
+[ 66%] Built target pretty_printer_test
+[ 66%] Building C object test/CMakeFiles/stack_over_limit_test.dir/stream_expectations.c.o
+[ 67%] Building C object test/CMakeFiles/string_encoders_test.dir/string_encoders_test.c.o
+[ 68%] Building C object test/CMakeFiles/string_encoders_test.dir/assertions.c.o
 [ 68%] Building C object test/CMakeFiles/string_encoders_test.dir/stream_expectations.c.o
-[ 69%] Building C object test/CMakeFiles/pretty_printer_test.dir/test_allocator.c.o
-[ 69%] Building C object test/CMakeFiles/string_test.dir/assertions.c.o
-[ 70%] Building C object test/CMakeFiles/stack_over_limit_test.dir/test_allocator.c.o
-[ 70%] Linking C executable pretty_printer_test
-[ 71%] Building C object test/CMakeFiles/string_test.dir/stream_expectations.c.o
-[ 72%] Building C object test/CMakeFiles/string_encoders_test.dir/test_allocator.c.o
-[ 72%] Built target pretty_printer_test
-[ 72%] Linking C executable stack_over_limit_test
-[ 72%] Building C object test/CMakeFiles/structurally_equal_test.dir/structurally_equal_test.c.o
-[ 72%] Linking C executable string_encoders_test
-[ 72%] Built target stack_over_limit_test
-[ 72%] Built target string_encoders_test
-[ 72%] Building C object test/CMakeFiles/string_test.dir/test_allocator.c.o
+[ 69%] Building C object test/CMakeFiles/stack_over_limit_test.dir/test_allocator.c.o
+[ 69%] Linking C executable stack_over_limit_test
+[ 69%] Built target stack_over_limit_test
+[ 70%] Building C object test/CMakeFiles/string_encoders_test.dir/test_allocator.c.o
+[ 71%] Building C object test/CMakeFiles/string_test.dir/string_test.c.o
+[ 71%] Linking C executable string_encoders_test
+[ 71%] Built target string_encoders_test
+[ 71%] Building C object test/CMakeFiles/structurally_equal_test.dir/structurally_equal_test.c.o
+[ 71%] Building C object test/CMakeFiles/string_test.dir/assertions.c.o
+[ 72%] Building C object test/CMakeFiles/string_test.dir/stream_expectations.c.o
 [ 73%] Building C object test/CMakeFiles/structurally_equal_test.dir/assertions.c.o
 [ 74%] Building C object test/CMakeFiles/structurally_equal_test.dir/stream_expectations.c.o
-[ 74%] Building C object test/CMakeFiles/structurally_equal_test.dir/test_allocator.c.o
+[ 74%] Building C object test/CMakeFiles/string_test.dir/test_allocator.c.o
 [ 75%] Linking C executable string_test
 [ 75%] Built target string_test
 [ 75%] Building C object test/CMakeFiles/tag_encoders_test.dir/tag_encoders_test.c.o
-[ 76%] Building C object test/CMakeFiles/tag_test.dir/tag_test.c.o
-[ 77%] Building C object test/CMakeFiles/tag_encoders_test.dir/assertions.c.o
-[ 77%] Building C object test/CMakeFiles/tag_encoders_test.dir/stream_expectations.c.o
-[ 78%] Linking C executable structurally_equal_test
-[ 79%] Building C object test/CMakeFiles/uint_encoders_test.dir/uint_encoders_test.c.o
+[ 76%] Building C object test/CMakeFiles/tag_encoders_test.dir/assertions.c.o
+[ 76%] Building C object test/CMakeFiles/tag_encoders_test.dir/stream_expectations.c.o
+[ 76%] Building C object test/CMakeFiles/structurally_equal_test.dir/test_allocator.c.o
+[ 77%] Linking C executable structurally_equal_test
+[ 77%] Built target structurally_equal_test
+[ 78%] Building C object test/CMakeFiles/tag_test.dir/tag_test.c.o
+[ 79%] Building C object test/CMakeFiles/tag_encoders_test.dir/test_allocator.c.o
 [ 80%] Building C object test/CMakeFiles/tag_test.dir/assertions.c.o
-[ 80%] Built target structurally_equal_test
-[ 81%] Building C object test/CMakeFiles/tag_encoders_test.dir/test_allocator.c.o
-[ 81%] Building C object test/CMakeFiles/uint_encoders_test.dir/assertions.c.o
-[ 81%] Building C object test/CMakeFiles/tag_test.dir/stream_expectations.c.o
-[ 83%] Building C object test/CMakeFiles/tag_test.dir/test_allocator.c.o
+[ 80%] Linking C executable tag_encoders_test
+[ 80%] Building C object test/CMakeFiles/tag_test.dir/stream_expectations.c.o
+[ 80%] Built target tag_encoders_test
+[ 81%] Building C object test/CMakeFiles/tag_test.dir/test_allocator.c.o
+[ 82%] Building C object test/CMakeFiles/uint_encoders_test.dir/uint_encoders_test.c.o
+[ 82%] Building C object test/CMakeFiles/uint_encoders_test.dir/assertions.c.o
+[ 82%] Linking C executable tag_test
 [ 83%] Building C object test/CMakeFiles/uint_encoders_test.dir/stream_expectations.c.o
-[ 83%] Linking C executable tag_encoders_test
+[ 83%] Built target tag_test
+[ 83%] Building C object test/CMakeFiles/uint_encoders_test.dir/test_allocator.c.o
 [ 84%] Building C object test/CMakeFiles/uint_test.dir/uint_test.c.o
-[ 84%] Built target tag_encoders_test
-[ 84%] Building C object test/CMakeFiles/uint_encoders_test.dir/test_allocator.c.o
-[ 84%] Linking C executable tag_test
 [ 84%] Building C object test/CMakeFiles/uint_test.dir/assertions.c.o
-[ 85%] Building C object test/CMakeFiles/uint_test.dir/stream_expectations.c.o
-[ 86%] Linking C executable uint_encoders_test
-[ 86%] Built target tag_test
+[ 85%] Linking C executable uint_encoders_test
+[ 85%] Built target uint_encoders_test
+[ 86%] Building C object test/CMakeFiles/uint_test.dir/stream_expectations.c.o
 [ 86%] Building C object test/CMakeFiles/unicode_test.dir/unicode_test.c.o
 [ 87%] Building C object test/CMakeFiles/unicode_test.dir/assertions.c.o
-[ 87%] Built target uint_encoders_test
+[ 87%] Building C object test/CMakeFiles/unicode_test.dir/stream_expectations.c.o
 [ 87%] Building C object test/CMakeFiles/uint_test.dir/test_allocator.c.o
-[ 88%] Building CXX object test/CMakeFiles/cpp_linkage_test.dir/cpp_linkage_test.cpp.o
-[ 88%] Building C object test/CMakeFiles/unicode_test.dir/stream_expectations.c.o
-[ 89%] Building C object test/CMakeFiles/unicode_test.dir/test_allocator.c.o
-[ 90%] Building C object examples/CMakeFiles/readfile.dir/readfile.c.o
-[ 91%] Linking C executable uint_test
-[ 91%] Linking C executable readfile
-[ 91%] Built target uint_test
-[ 91%] Built target readfile
-[ 92%] Linking C executable unicode_test
+[ 88%] Linking C executable uint_test
+[ 88%] Built target uint_test
+[ 89%] Building CXX object test/CMakeFiles/cpp_linkage_test.dir/cpp_linkage_test.cpp.o
+[ 90%] Building C object test/CMakeFiles/unicode_test.dir/test_allocator.c.o
+[ 91%] Linking C executable unicode_test
+[ 91%] Built target unicode_test
+[ 92%] Building C object examples/CMakeFiles/readfile.dir/readfile.c.o
+[ 92%] Linking C executable readfile
+[ 92%] Built target readfile
 [ 93%] Building C object examples/CMakeFiles/create_items.dir/create_items.c.o
+[ 93%] Linking C executable create_items
+[ 93%] Built target create_items
 [ 94%] Building C object examples/CMakeFiles/streaming_parser.dir/streaming_parser.c.o
-[ 94%] Built target unicode_test
 [ 94%] Linking C executable streaming_parser
-[ 94%] Linking C executable create_items
+[ 94%] Built target streaming_parser
 [ 95%] Building C object examples/CMakeFiles/streaming_array.dir/streaming_array.c.o
-[ 95%] Built target streaming_parser
-[ 95%] Built target create_items
+[ 95%] Linking C executable streaming_array
+[ 95%] Built target streaming_array
 [ 96%] Building C object examples/CMakeFiles/sort.dir/sort.c.o
+[ 96%] Linking C executable sort
+[ 96%] Built target sort
 [ 96%] Building C object examples/CMakeFiles/hello.dir/hello.c.o
-[ 96%] Linking C executable streaming_array
 [ 97%] Linking C executable hello
-[ 97%] Built target streaming_array
-[ 97%] Linking C executable sort
-[ 97%] Building C object examples/CMakeFiles/cbor_sequence.dir/cbor_sequence.c.o
 [ 97%] Built target hello
-[ 97%] Built target sort
-[ 98%] Building C object examples/CMakeFiles/crash_course.dir/crash_course.c.o
-[ 99%] Building C object examples/CMakeFiles/capped_alloc.dir/capped_alloc.c.o
-[100%] Linking C executable cbor_sequence
-[100%] Linking C executable crash_course
-[100%] Built target cbor_sequence
+[ 97%] Building C object examples/CMakeFiles/cbor_sequence.dir/cbor_sequence.c.o
+[ 98%] Linking C executable cbor_sequence
+[ 98%] Built target cbor_sequence
+[ 99%] Building C object examples/CMakeFiles/crash_course.dir/crash_course.c.o
+[ 99%] Linking C executable crash_course
+[ 99%] Built target crash_course
+[100%] Building C object examples/CMakeFiles/capped_alloc.dir/capped_alloc.c.o
 [100%] Linking C executable capped_alloc
-[100%] Built target crash_course
 [100%] Built target capped_alloc
 [100%] Linking CXX executable cpp_linkage_test
 [100%] Built target cpp_linkage_test

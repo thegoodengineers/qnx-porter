@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite name="qnx-target" tests="21" failures="1" skipped="0"><testcase name="args-test" classname="qnx-target" /><testcase name="base-test" classname="qnx-target" /><testcase name="assert-test" classname="qnx-target" /><testcase name="chrono-test" classname="qnx-target" /><testcase name="color-test" classname="qnx-target" /><testcase name="gtest-extra-test" classname="qnx-target" /><testcase name="format-test" classname="qnx-target" /><testcase name="format-impl-test" classname="qnx-target" /><testcase name="ostream-test" classname="qnx-target" /><testcase name="compile-test" classname="qnx-target" /><testcase name="printf-test" classname="qnx-target"><failure message="exit 1">[==========] Running 42 tests from 1 test suite.
+<testsuite name="qnx-target" tests="21" failures="1" skipped="0"><testcase name="args-test" classname="qnx-target" /><testcase name="base-test" classname="qnx-target" /><testcase name="assert-test" classname="qnx-target" /><testcase name="chrono-test" classname="qnx-target" /><testcase name="color-test" classname="qnx-target" /><testcase name="gtest-extra-test" classname="qnx-target" /><testcase name="format-test" classname="qnx-target" /><testcase name="format-impl-test" classname="qnx-target" /><testcase name="ostream-test" classname="qnx-target" /><testcase name="compile-test" classname="qnx-target" /><testcase name="printf-test" classname="qnx-target"><failure message="exit 1; its own cases: 40/42 passed">[==========] Running 42 tests from 1 test suite.
 [----------] Global test environment set-up.
 [----------] 42 tests from printf_test
 [ RUN      ] printf_test.no_args
@@ -111,10 +111,10 @@ Expected equality of these values:
 [       OK ] printf_test.make_printf_args (0 ms)
 [ RUN      ] printf_test.trailing_percent_non_nul_terminated
 [       OK ] printf_test.trailing_percent_non_nul_terminated (0 ms)
-[----------] 42 tests from printf_test (7 ms total)
+[----------] 42 tests from printf_test (4 ms total)
 
 [----------] Global test environment tear-down
-[==========] 42 tests from 1 test suite ran. (7 ms total)
+[==========] 42 tests from 1 test suite ran. (4 ms total)
 [  PASSED  ] 40 tests.
 [  FAILED  ] 2 tests, listed below:
 [  FAILED  ] printf_test.float_precision

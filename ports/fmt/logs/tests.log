@@ -1,15 +1,15 @@
 $ ctest --show-only=json-v1 (in /home/chirag/qnx-porter/ports/fmt/work/build); every test command runs on root@172.31.1.11 over ssh
-PASS  args-test (exit 0)
-PASS  base-test (exit 0)
-PASS  assert-test (exit 0)
-PASS  chrono-test (exit 0)
-PASS  color-test (exit 0)
-PASS  gtest-extra-test (exit 0)
-PASS  format-test (exit 0)
-PASS  format-impl-test (exit 0)
-PASS  ostream-test (exit 0)
-PASS  compile-test (exit 0)
-FAIL  printf-test (exit 1)
+PASS  args-test (exit 0); its own cases: 13/13 passed
+PASS  base-test (exit 0); its own cases: 59/59 passed
+PASS  assert-test (exit 0); its own cases: 2/2 passed
+PASS  chrono-test (exit 0); its own cases: 35/35 passed
+PASS  color-test (exit 0); its own cases: 5/5 passed
+PASS  gtest-extra-test (exit 0); its own cases: 23/23 passed
+PASS  format-test (exit 0); its own cases: 137/137 passed
+PASS  format-impl-test (exit 0); its own cases: 26/26 passed
+PASS  ostream-test (exit 0); its own cases: 19/19 passed
+PASS  compile-test (exit 0); its own cases: 18/18 passed
+FAIL  printf-test (exit 1); its own cases: 40/42 passed
     [==========] Running 42 tests from 1 test suite.
     [----------] Global test environment set-up.
     [----------] 42 tests from printf_test
@@ -122,25 +122,25 @@ FAIL  printf-test (exit 1)
     [       OK ] printf_test.make_printf_args (0 ms)
     [ RUN      ] printf_test.trailing_percent_non_nul_terminated
     [       OK ] printf_test.trailing_percent_non_nul_terminated (0 ms)
-    [----------] 42 tests from printf_test (7 ms total)
+    [----------] 42 tests from printf_test (4 ms total)
     
     [----------] Global test environment tear-down
-    [==========] 42 tests from 1 test suite ran. (7 ms total)
+    [==========] 42 tests from 1 test suite ran. (4 ms total)
     [  PASSED  ] 40 tests.
     [  FAILED  ] 2 tests, listed below:
     [  FAILED  ] printf_test.float_precision
     [  FAILED  ] printf_test.float
     
      2 FAILED TESTS
-PASS  ranges-test (exit 0)
-PASS  no-builtin-types-test (exit 0)
-PASS  scan-test (exit 0)
-PASS  std-test (exit 0)
-PASS  unicode-test (exit 0)
-PASS  xchar-test (exit 0)
+PASS  ranges-test (exit 0); its own cases: 40/40 passed
+PASS  no-builtin-types-test (exit 0); its own cases: 3/3 passed
+PASS  scan-test (exit 0); its own cases: 17/17 passed
+PASS  std-test (exit 0); its own cases: 25/25 passed
+PASS  unicode-test (exit 0); its own cases: 2/2 passed
+PASS  xchar-test (exit 0); its own cases: 38/38 passed
 PASS  enforce-checks-test (exit 0)
-PASS  posix-mock-test (exit 0)
-PASS  os-test (exit 0)
+PASS  posix-mock-test (exit 0); its own cases: 18/18 passed
+PASS  os-test (exit 0); its own cases: 47/47 passed
 PASS  c-test (exit 0)
 
 20/21 tests passed on the QNX target

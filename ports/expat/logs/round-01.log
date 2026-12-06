@@ -106,72 +106,62 @@ CMake Warning:
     BUILD_TESTING
 
 
-$ cmake --build /home/chirag/qnx-porter/ports/expat/work/build -j 4 -- -k
-[  2%] Building C object CMakeFiles/expat.dir/lib/xmlrole.c.o
-[  4%] Building C object CMakeFiles/expat.dir/lib/xmlparse.c.o
-[  6%] Building C object CMakeFiles/expat.dir/lib/xcs.c.o
-[  9%] Building C object CMakeFiles/runtests.dir/tests/acc_tests.c.o
-[ 11%] Building C object CMakeFiles/expat.dir/lib/xmltok.c.o
-[ 13%] Building C object CMakeFiles/runtests.dir/tests/alloc_tests.c.o
-[ 15%] Building C object CMakeFiles/runtests.dir/tests/basic_tests.c.o
-[ 18%] Building C object CMakeFiles/expat.dir/lib/random_dev_urandom.c.o
-[ 20%] Building C object CMakeFiles/runtests.dir/tests/chardata.c.o
-[ 22%] Building C object CMakeFiles/runtests.dir/tests/common.c.o
-[ 25%] Building C object CMakeFiles/runtests.dir/tests/dummy.c.o
-[ 27%] Building C object CMakeFiles/runtests.dir/tests/handlers.c.o
-[ 29%] Building C object CMakeFiles/runtests.dir/tests/hash_tests.c.o
-[ 31%] Building C object CMakeFiles/runtests.dir/tests/entities_tests.c.o
-[ 34%] Building C object CMakeFiles/runtests.dir/tests/memcheck.c.o
-[ 36%] Building C object CMakeFiles/runtests.dir/tests/minicheck.c.o
-[ 38%] Building C object CMakeFiles/runtests.dir/tests/misc_tests.c.o
-[ 40%] Building C object CMakeFiles/runtests.dir/tests/ns_tests.c.o
-[ 43%] Building C object CMakeFiles/runtests.dir/tests/nsalloc_tests.c.o
-[ 45%] Building C object CMakeFiles/runtests.dir/tests/props_tests.c.o
-[ 47%] Building C object CMakeFiles/runtests.dir/tests/runtests.c.o
-[ 50%] Building C object CMakeFiles/runtests.dir/tests/structdata.c.o
-[ 52%] Building C object CMakeFiles/runtests.dir/tests/xcs_tests.c.o
-[ 54%] Building C object CMakeFiles/runtests.dir/lib/xcs.c.o
-[ 56%] Building C object CMakeFiles/runtests.dir/lib/xmlparse.c.o
-[ 59%] Building C object CMakeFiles/runtests.dir/lib/xmlrole.c.o
-[ 61%] Building C object CMakeFiles/runtests.dir/lib/xmltok.c.o
-[ 63%] Building C object CMakeFiles/runtests.dir/lib/random_dev_urandom.c.o
-[ 65%] Linking C static library libexpat.a
-[ 65%] Built target expat
-[ 68%] Building C object CMakeFiles/element_declarations.dir/examples/element_declarations.c.o
-[ 70%] Building C object CMakeFiles/xmlwf.dir/lib/xcs.c.o
-[ 72%] Building C object CMakeFiles/xmlwf.dir/xmlwf/codepage.c.o
-[ 75%] Building C object CMakeFiles/xmlwf.dir/xmlwf/readfilemap.c.o
+$ cmake --build /home/chirag/qnx-porter/ports/expat/work/build -j 2 -- -k
+[  4%] Building C object CMakeFiles/runtests.dir/tests/acc_tests.c.o
+[  4%] Building C object CMakeFiles/expat.dir/lib/xcs.c.o
+[  6%] Building C object CMakeFiles/expat.dir/lib/xmlparse.c.o
+[  9%] Building C object CMakeFiles/runtests.dir/tests/alloc_tests.c.o
+[ 11%] Building C object CMakeFiles/runtests.dir/tests/basic_tests.c.o
+[ 13%] Building C object CMakeFiles/runtests.dir/tests/chardata.c.o
+[ 15%] Building C object CMakeFiles/runtests.dir/tests/common.c.o
+[ 18%] Building C object CMakeFiles/runtests.dir/tests/dummy.c.o
+[ 20%] Building C object CMakeFiles/runtests.dir/tests/handlers.c.o
+[ 22%] Building C object CMakeFiles/expat.dir/lib/xmlrole.c.o
+[ 25%] Building C object CMakeFiles/runtests.dir/tests/hash_tests.c.o
+[ 27%] Building C object CMakeFiles/expat.dir/lib/xmltok.c.o
+[ 29%] Building C object CMakeFiles/runtests.dir/tests/entities_tests.c.o
+[ 31%] Building C object CMakeFiles/runtests.dir/tests/memcheck.c.o
+[ 34%] Building C object CMakeFiles/runtests.dir/tests/minicheck.c.o
+[ 36%] Building C object CMakeFiles/runtests.dir/tests/misc_tests.c.o
+[ 38%] Building C object CMakeFiles/runtests.dir/tests/ns_tests.c.o
+[ 40%] Building C object CMakeFiles/runtests.dir/tests/nsalloc_tests.c.o
+[ 43%] Building C object CMakeFiles/runtests.dir/tests/props_tests.c.o
+[ 45%] Building C object CMakeFiles/runtests.dir/tests/runtests.c.o
+[ 47%] Building C object CMakeFiles/runtests.dir/tests/structdata.c.o
+[ 50%] Building C object CMakeFiles/runtests.dir/tests/xcs_tests.c.o
+[ 52%] Building C object CMakeFiles/runtests.dir/lib/xcs.c.o
+[ 54%] Building C object CMakeFiles/runtests.dir/lib/xmlparse.c.o
+[ 56%] Building C object CMakeFiles/expat.dir/lib/random_dev_urandom.c.o
+[ 59%] Linking C static library libexpat.a
+[ 59%] Built target expat
+[ 61%] Building C object CMakeFiles/xmlwf.dir/lib/xcs.c.o
+[ 63%] Building C object CMakeFiles/xmlwf.dir/xmlwf/codepage.c.o
+[ 65%] Building C object CMakeFiles/xmlwf.dir/xmlwf/readfilemap.c.o
+[ 68%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlfile.c.o
+[ 70%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlwf.c.o
+[ 72%] Linking C executable xmlwf/xmlwf
+[ 72%] Built target xmlwf
+[ 75%] Building C object CMakeFiles/element_declarations.dir/examples/element_declarations.c.o
 [ 77%] Linking C executable examples/element_declarations
-[ 79%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlfile.c.o
-[ 79%] Built target element_declarations
-[ 81%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlwf.c.o
-[ 84%] Building C object CMakeFiles/elements.dir/examples/elements.c.o
-[ 86%] Linking C executable examples/elements
-[ 86%] Built target elements
-[ 88%] Building C object CMakeFiles/outline.dir/examples/outline.c.o
-[ 90%] Linking C executable examples/outline
-[ 90%] Built target outline
-[ 93%] Building C object CMakeFiles/benchmark.dir/tests/benchmark/benchmark.c.o
-[ 95%] Linking C executable tests/benchmark/benchmark
-[ 95%] Built target benchmark
-[ 97%] Linking C executable xmlwf/xmlwf
-[ 97%] Built target xmlwf
+[ 77%] Built target element_declarations
+[ 79%] Building C object CMakeFiles/elements.dir/examples/elements.c.o
+[ 81%] Linking C executable examples/elements
+[ 81%] Built target elements
+[ 84%] Building C object CMakeFiles/outline.dir/examples/outline.c.o
+[ 86%] Linking C executable examples/outline
+[ 86%] Built target outline
+[ 88%] Building C object CMakeFiles/benchmark.dir/tests/benchmark/benchmark.c.o
+[ 90%] Linking C executable tests/benchmark/benchmark
+[ 90%] Built target benchmark
+[ 93%] Building C object CMakeFiles/runtests.dir/lib/xmlrole.c.o
+[ 95%] Building C object CMakeFiles/runtests.dir/lib/xmltok.c.o
+[ 97%] Building C object CMakeFiles/runtests.dir/lib/random_dev_urandom.c.o
 [100%] Linking C executable tests/runtests
 [100%] Built target runtests
 /home/chirag/qnx-porter/ports/expat/work/src/expat/lib/xmlparse.c: In function 'generate_hash_secret_salt':
 /home/chirag/qnx-porter/ports/expat/work/src/expat/lib/xmlparse.c:1179:19: warning: implicit declaration of function 'getpid' [-Wimplicit-function-declaration]
  1179 |   entropy.k[1] ^= getpid();
       |                   ^~~~~~
-/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c: In function 'writeRandomBytes_dev_urandom':
-/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c:52:18: warning: implicit declaration of function 'open' [-Wimplicit-function-declaration]
-   52 |   const int fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
-      |                  ^~~~
-/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c:63:38: warning: implicit declaration of function 'read' [-Wimplicit-function-declaration]
-   63 |     const ssize_t bytesWrittenMore = read(fd, currentTarget, bytesToWrite);
-      |                                      ^~~~
-/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c:72:3: warning: implicit declaration of function 'close' [-Wimplicit-function-declaration]
-   72 |   close(fd);
-      |   ^~~~~
 /home/chirag/qnx-porter/ports/expat/work/src/expat/lib/xmlparse.c: In function 'generate_hash_secret_salt':
 /home/chirag/qnx-porter/ports/expat/work/src/expat/lib/xmlparse.c:1179:19: warning: implicit declaration of function 'getpid' [-Wimplicit-function-declaration]
  1179 |   entropy.k[1] ^= getpid();
@@ -225,3 +215,13 @@ In file included from /home/chirag/qnx-porter/ports/expat/work/src/expat/xmlwf/x
 /home/chirag/qnx-porter/ports/expat/work/src/expat/xmlwf/xmlfile.c:229:13: note: in expansion of macro 'EXPAT_read'
   229 |     nread = EXPAT_read(fd, buf, (EXPAT_read_req_t)g_read_size_bytes);
       |             ^~~~~~~~~~
+/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c: In function 'writeRandomBytes_dev_urandom':
+/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c:52:18: warning: implicit declaration of function 'open' [-Wimplicit-function-declaration]
+   52 |   const int fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
+      |                  ^~~~
+/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c:63:38: warning: implicit declaration of function 'read' [-Wimplicit-function-declaration]
+   63 |     const ssize_t bytesWrittenMore = read(fd, currentTarget, bytesToWrite);
+      |                                      ^~~~
+/home/chirag/qnx-porter/ports/expat/work/src/expat/lib/random_dev_urandom.c:72:3: warning: implicit declaration of function 'close' [-Wimplicit-function-declaration]
+   72 |   close(fd);
+      |   ^~~~~

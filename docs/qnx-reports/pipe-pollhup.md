@@ -43,7 +43,7 @@ nng's poll-based poller (`src/platform/posix/posix_pollq_poll.c`, the one nng pi
 kqueue, as on QNX) stops its thread like this: `nng_fini()` writes a byte to the thread's wake-up pipe, closes the
 write end, and joins the thread. The thread leaves its loop only when `poll()` reports `POLLHUP` on that pipe. On
 QNX it gets `POLLIN`, drains the pipe, polls again, gets `POLLIN` again, and spins. Every nng test calls
-`nng_fini()` when it ends, so 61 of the 64 tests ran into the 300 s timeout (`ports/nng/logs/tests.log`).
+`nng_fini()` when it ends, so 61 of the 64 tests ran into the test time limit (`results/evidence/nng-v2.1.0-unpatched/logs/tests.log`).
 
 How we found it, on the target: `pidin` showed the test's main thread in `CONDVAR` and one nng thread
 alternating between `RUNNING` and `REPLY`. A core dump read with the SDP's gdb put the main thread in

@@ -1,6 +1,6 @@
 $ ctest --show-only=json-v1 (in /home/chirag/qnx-porter/ports/libuv/work/build); every test command runs on root@172.31.1.11 over ssh
-FAIL  uv_test (exit 31); its own subtests (TAP): 401 ok, 31 not ok, 40 skipped
-      not ok: platform_output, fs_chown, fs_partial_write, handle_fileno, ipc_send_recv_pipe, ipc_send_recv_pipe_inprocess, ipc_send_recv_tcp_inprocess, pipe_bind_error_addrinuse, pipe_bind_error_addrinuse_pending_instances, pipe_bind_error_addrnotavail, pipe_bind_error_inval, pipe_connect_bad_name, pipe_connect_close_multiple, pipe_connect_multiple, pipe_connect_on_prepare, pipe_connect_to_file, pipe_getsockname, pipe_getsockname_long_path, pipe_pending_instances, pipe_ping_pong, pipe_ping_pong_vec, pipe_ref3, pipe_ref4, pipe_server_close, pipe_set_chmod, pipe_write_cancel_ipc, shutdown_close_pipe, spawn_detached, tty_pty_partial, udp_mmsg, udp_multicast_join
+FAIL  uv_test (exit 34); its own subtests (TAP): 398 ok, 34 not ok, 40 skipped
+      not ok: platform_output, fs_chown, fs_partial_write, getaddrinfo_fail, getaddrinfo_fail_sync, handle_fileno, ipc_send_recv_pipe, ipc_send_recv_pipe_inprocess, ipc_send_recv_tcp_inprocess, metrics_pool_events, pipe_bind_error_addrinuse, pipe_bind_error_addrinuse_pending_instances, pipe_bind_error_addrnotavail, pipe_bind_error_inval, pipe_connect_bad_name, pipe_connect_close_multiple, pipe_connect_multiple, pipe_connect_on_prepare, pipe_connect_to_file, pipe_getsockname, pipe_getsockname_long_path, pipe_pending_instances, pipe_ping_pong, pipe_ping_pong_vec, pipe_ref3, pipe_ref4, pipe_server_close, pipe_set_chmod, pipe_write_cancel_ipc, shutdown_close_pipe, spawn_detached, tty_pty_partial, udp_mmsg, udp_multicast_join
     ok 331 - tcp_create_early
     ok 332 - tcp_create_early_accept
     ok 333 - tcp_create_early_bad_bind
@@ -151,8 +151,8 @@ FAIL  uv_test (exit 31); its own subtests (TAP): 401 ok, 31 not ok, 40 skipped
     ok 470 - we_get_signals
     ok 471 - we_get_signals_mixed
     ok 472 - wtf8
-FAIL  uv_test_a (exit 31); its own subtests (TAP): 401 ok, 31 not ok, 40 skipped
-      not ok: platform_output, fs_chown, fs_partial_write, handle_fileno, ipc_send_recv_pipe, ipc_send_recv_pipe_inprocess, ipc_send_recv_tcp_inprocess, pipe_bind_error_addrinuse, pipe_bind_error_addrinuse_pending_instances, pipe_bind_error_addrnotavail, pipe_bind_error_inval, pipe_connect_bad_name, pipe_connect_close_multiple, pipe_connect_multiple, pipe_connect_on_prepare, pipe_connect_to_file, pipe_getsockname, pipe_getsockname_long_path, pipe_pending_instances, pipe_ping_pong, pipe_ping_pong_vec, pipe_ref3, pipe_ref4, pipe_server_close, pipe_set_chmod, pipe_write_cancel_ipc, shutdown_close_pipe, spawn_detached, tty_pty_partial, udp_mmsg, udp_multicast_join
+FAIL  uv_test_a (exit 33); its own subtests (TAP): 399 ok, 33 not ok, 40 skipped
+      not ok: platform_output, fs_chown, getaddrinfo_fail, getaddrinfo_fail_sync, handle_fileno, ipc_send_recv_pipe, ipc_send_recv_pipe_inprocess, ipc_send_recv_tcp_inprocess, metrics_pool_events, pipe_bind_error_addrinuse, pipe_bind_error_addrinuse_pending_instances, pipe_bind_error_addrnotavail, pipe_bind_error_inval, pipe_connect_bad_name, pipe_connect_close_multiple, pipe_connect_multiple, pipe_connect_on_prepare, pipe_connect_to_file, pipe_getsockname, pipe_getsockname_long_path, pipe_pending_instances, pipe_ping_pong, pipe_ping_pong_vec, pipe_ref3, pipe_ref4, pipe_server_close, pipe_set_chmod, pipe_write_cancel_ipc, shutdown_close_pipe, spawn_detached, tty_pty_partial, udp_mmsg, udp_multicast_join
     ok 331 - tcp_create_early
     ok 332 - tcp_create_early_accept
     ok 333 - tcp_create_early_bad_bind

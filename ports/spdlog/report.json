@@ -3,6 +3,7 @@
   "url": "https://github.com/gabime/spdlog.git",
   "version": "v1.17.0",
   "commit": "79524ddd08a4ec981b7fea76afd08ee05f83755d",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "x86_64",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 2,
   "tests_passed": 1,
   "tests_total": 1,
+  "cases_passed": 1,
+  "cases_total": 1,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,12 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 4.0,
+  "linux_interfaces": null,
+  "minutes": 16.8,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-13T18:17:34+00:00"
+  "hangs": [],
+  "finished": "2026-12-06T09:03:22+00:00"
 }

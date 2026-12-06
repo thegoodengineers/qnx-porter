@@ -1,0 +1,20 @@
+$ cmake --install /home/chirag/qnx-porter/ports/check/work/build
+-- Install configuration: "Release"
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/include/check_stdint.h
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/pkgconfig/check.pc
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/cmake/check/check-targets.cmake
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/cmake/check/check-targets-release.cmake
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/cmake/check/check-config.cmake
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/cmake/check/check-config-version.cmake
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/libcheck.a
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/include/check.h
+-- Up-to-date: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/include/check_stdint.h
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/libcheck.so.0.15.2
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/libcheck.so.0
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/lib/libcheck.so
+-- Up-to-date: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/include/check.h
+-- Up-to-date: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/include/check_stdint.h
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/bin/checkmk
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/share/man
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/share/man/man1
+-- Installing: /home/chirag/qnx-porter/ports/open62541/work/deps/usr/local/share/man/man1/checkmk.1

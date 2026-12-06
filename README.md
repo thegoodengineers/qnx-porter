@@ -9,6 +9,23 @@ a QNX 8.0 target.**
 Built for the [QNX Global Hackathon](https://qnx.devpost.com/) (Developer Tooling & Host Tools) by
 Chirag, Bhumika, Ayush and Abhijeet (The Good Engineers).
 
+## What qnx-porter does that no other QNX porting tool does together
+- **Proof on QNX, not just a build.** A port counts only when the library's own test suite ran on a QNX 8.0
+  target, on **both x86_64 and aarch64** (QEMU), reported per test program and per individual test case
+  (headline below).
+- **Every change reviewable.** One numbered patch per change, each with its rule, its reason and the exact
+  compiler error it answers. A language model's patch is kept only if a rebuild with `qcc` proves it.
+- **Diagnosis with QNX's own tools.** Crashes read from QNX core dumps with the SDP's gdb; hangs caught with
+  `pidin` and a `tracelogger` kernel trace before the test is killed; Linux-only interfaces mapped to their QNX
+  equivalents ([docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md)).
+- **Fixes that went upstream.** [cisco/libsrtp PR #841](https://github.com/cisco/libsrtp/pull/841) is merged;
+  more are under review, and recipes are written in QNX's own qnx-ports layout.
+- **Beyond one language.** Rust crates' own tests on QNX; CPython's own tests over our zlib port; our SQLite
+  port served as a QNX resource manager at `/dev/sqlite` ([examples/sqlite-resmgr](examples/sqlite-resmgr/README.md)).
+- **Real-time evidence.** Per-library call latency at SCHED_FIFO priority, idle, loaded and isolated with QNX
+  runmasks ([docs/RT_RESULTS.md](docs/RT_RESULTS.md)).
+- **Try it without a QNX licence.** One-click Codespaces, `qnx-porter selftest` and `qnx-porter replay` (below).
+
 ## Results at a glance
 Every target is QNX 8.0 in QEMU: x86_64 under KVM, and aarch64 on QEMU `virt` (emulated). No hardware was used.
 Each line links the generated file its numbers come from.
@@ -72,7 +89,7 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 - **QNX technologies used:** [docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md): qcc, mkqnximage, `ln -sP`, `on -u`,
   dumper, pidin, tracelogger, traceprinter, `ThreadCtl` runmasks, `ClockCycles()`, qnx-ports build-files, each with
   the code that uses it and a committed log that shows it running.
-- **Headline** (written by `scripts/ports_csv.py`): <!-- headline:start -->aarch64le: 58 of 61 libraries built for QNX 8.0; 1546 of 1642 of their own tests passed on a QNX 8.0 target (43 libraries with tests that ran; 1546 of 1642 individual test cases); 32 patches, 32 by rules (29 of the 31 libraries oss.qnx.com does not list built); x86_64: 58 of 61 libraries built for QNX 8.0; 1563 of 1658 of their own tests passed on a QNX 8.0 target (43 libraries with tests that ran; 1563 of 1658 individual test cases); 31 patches, 31 by rules (29 of the 31 libraries oss.qnx.com does not list built).<!-- headline:end -->
+- **Headline** (written by `scripts/ports_csv.py`): <!-- headline:start -->aarch64le: 58 of 61 libraries built for QNX 8.0; 1546 of 1642 of their own tests passed on a QNX 8.0 target (43 libraries with tests that ran; 1546 of 1642 individual test cases); 32 patches, 32 by rules (28 of the 30 libraries oss.qnx.com does not list built); x86_64: 59 of 62 libraries built for QNX 8.0; 1749 of 1804 of their own tests passed on a QNX 8.0 target (44 libraries with tests that ran; 53993 of 54271 individual test cases); 34 patches, 34 by rules (28 of the 30 libraries oss.qnx.com does not list built).<!-- headline:end -->
   See [Results](#results-on-qnx-80).
 - **Results:** [`results/ports.csv`](results/ports.csv), written by `scripts/ports_csv.py` from each
   port's own `ports/<library>/report.json`. No number in this README or the video comes from anywhere else.
@@ -127,7 +144,8 @@ CPython's own `test_zlib` and `test_gzip`: 148 tests, 2 skipped, the same as ove
 ## Related work: QNX's own ports
 QNX maintains hand-made build recipes in [qnx-ports](https://github.com/qnx-ports)
 ([build-files](https://github.com/qnx-ports/build-files)): a person adapts each library and writes its recipe.
-qnx-porter generates a port and then tests it:
+Package collections such as [openqnx/oss](https://github.com/openqnx/oss) publish prebuilt QNX 8.0 packages.
+qnx-porter is the porting tool itself, with the evidence for each port. It generates a port and then tests it:
 - it applies documented rules to the compiler's errors;
 - every change is a patch with its reason;
 - a library counts as ported only when its own tests run on a QNX target.
@@ -183,24 +201,25 @@ crypto and TLS, messaging (MQTT, nng, OPC UA, CoAP, Modbus), logging and formatt
 |---|---|---|---|---|---|---|---|
 | [BLAKE3](ports/BLAKE3/REPORT.md) | 1.8.7 | x86_64 | built | none built | 0 (0 / 0) | 0.2 | portable C: its CMake has SIMD flags only for compilers it knows, not qcc |
 | [Micro-CDR](ports/Micro-CDR/REPORT.md) | v2.0.2 | x86_64 | built | none built | 0 (0 / 0) | 0.1 |  |
-| [benchmark](ports/benchmark/REPORT.md) | v1.10.0 | x86_64 | built | 85/87 | 0 (0 / 0) | 6.0 |  |
+| [benchmark](ports/benchmark/REPORT.md) | v1.10.0 | x86_64 | built | 85/87 (198/201 cases) | 0 (0 / 0) | 5.7 |  |
 | [c-ares](ports/c-ares/REPORT.md) | v1.34.9 | x86_64 | built | 2/3 | 0 (0 / 0) | 5.8 |  |
-| [cJSON](ports/cJSON/REPORT.md) | v1.7.19 | x86_64 | built | 19/19 | 1 (1 / 0) | 0.8 |  |
+| [cJSON](ports/cJSON/REPORT.md) | v1.7.19 | x86_64 | built | 19/19 (153/153 cases) | 1 (1 / 0) | 1.9 |  |
 | [can-utils](ports/can-utils/REPORT.md) | v2025.01 | x86_64 | needs-qnx-equivalent | not run | 2 (2 / 0) | 0.1 | Linux SocketCAN tools: expected not to port |
 | [capstone](ports/capstone/REPORT.md) | 5.0.9 | x86_64 | built | 24/24 | 1 (1 / 0) | 4.1 |  |
 | [cglm](ports/cglm/REPORT.md) | v0.9.7 | x86_64 | built | 1/1 | 0 (0 / 0) | 0.6 |  |
+| [check](ports/check/REPORT.md) | 0.15.2 | x86_64 | built | not run | 0 (0 / 0) | 0.2 | unit-test framework that open62541's tests use; built here so they can run |
 | [cmark](ports/cmark/REPORT.md) | 0.31.2 | x86_64 | built | 1/1 | 0 (0 / 0) | 0.3 |  |
-| [cmocka](ports/cmocka/REPORT.md) | cmocka-2.0.2 | x86_64 | built | 88/89 | 1 (1 / 0) | 2.7 |  |
-| [expat](ports/expat/REPORT.md) | R_2_10_0 | x86_64 | built | 1/1 | 0 (0 / 0) | 2.1 |  |
+| [cmocka](ports/cmocka/REPORT.md) | cmocka-2.0.2 | x86_64 | built | 88/89 (296/300 cases) | 1 (1 / 0) | 2.2 |  |
+| [expat](ports/expat/REPORT.md) | R_2_10_0 | x86_64 | built | 1/1 | 0 (0 / 0) | 1.7 |  |
 | [flac](ports/flac/REPORT.md) | 1.5.0 | x86_64 | built | 7/10 | 1 (1 / 0) | 9.1 |  |
 | [flatcc](ports/flatcc/REPORT.md) | v0.6.4 | x86_64 | built | not run | 0 (0 / 0) | 0.2 | build only: its tests run the just-built flatcc compiler on the build host |
-| [fmt](ports/fmt/REPORT.md) | 12.2.1 | x86_64 | built | 20/21 | 1 (1 / 0) | 10.2 |  |
-| [googletest](ports/googletest/REPORT.md) | v1.18.0 | x86_64 | built | 25/27 | 1 (1 / 0) | 13.9 |  |
+| [fmt](ports/fmt/REPORT.md) | 12.2.1 | x86_64 | built | 20/21 (569/571 cases) | 1 (1 / 0) | 6.4 |  |
+| [googletest](ports/googletest/REPORT.md) | v1.18.0 | x86_64 | built | 25/27 (1487/1496 cases) | 1 (1 / 0) | 38.7 |  |
 | [inih](ports/inih/REPORT.md) | r63 | x86_64 | built | 17/17 | 0 (0 / 0) | 0.7 |  |
 | [jansson](ports/jansson/REPORT.md) | v2.15.1 | x86_64 | built | 211/215 | 1 (1 / 0) | 1.1 |  |
 | [json-c](ports/json-c/REPORT.md) | json-c-0.19-20260627 | x86_64 | built | 28/28 | 1 (1 / 0) | 1.3 |  |
 | [kissfft](ports/kissfft/REPORT.md) | 131.2.0 | x86_64 | built | none built | 0 (0 / 0) | 0.1 |  |
-| [libcbor](ports/libcbor/REPORT.md) | v0.14.0 | x86_64 | built | 28/28 | 0 (0 / 0) | 0.6 |  |
+| [libcbor](ports/libcbor/REPORT.md) | v0.14.0 | x86_64 | built | 28/28 (396/396 cases) | 0 (0 / 0) | 1.0 |  |
 | [libccd](ports/libccd/REPORT.md) | v2.1 | x86_64 | built | 3/3 | 0 (0 / 0) | 0.3 |  |
 | [libcoap](ports/libcoap/REPORT.md) | v4.3.5b | x86_64 | built | none built | 1 (1 / 0) | 0.8 |  |
 | [libconfig](ports/libconfig/REPORT.md) | v1.8.3 | x86_64 | built | 1/1 | 1 (1 / 0) | 0.5 |  |
@@ -215,30 +234,30 @@ crypto and TLS, messaging (MQTT, nng, OPC UA, CoAP, Modbus), logging and formatt
 | [libsodium](ports/libsodium/REPORT.md) | 1.0.22-RELEASE | x86_64 | built | 101/101 | 0 (0 / 0) | 3.9 |  |
 | [libsrtp](ports/libsrtp/REPORT.md) | v2.8.1 | x86_64 | built | 8/12 | 1 (1 / 0) | 7.3 |  |
 | [libtommath](ports/libtommath/REPORT.md) | v1.3.0 | x86_64 | built | 1/1 | 0 (0 / 0) | 0.6 |  |
-| [libuv](ports/libuv/REPORT.md) | v1.53.0 | x86_64 | built | 0/2 | 1 (1 / 0) | 5.3 |  |
+| [libuv](ports/libuv/REPORT.md) | v1.53.0 | x86_64 | built | 0/2 (797/864 cases) | 1 (1 / 0) | 4.9 |  |
 | [libwebsockets](ports/libwebsockets/REPORT.md) | v5.1.0 | x86_64 | failed | not run | 1 (1 / 0) | 2.6 |  |
 | [libxml2](ports/libxml2/REPORT.md) | v2.15.4 | x86_64 | built | 7/8 | 0 (0 / 0) | 2.6 |  |
 | [libyaml](ports/libyaml/REPORT.md) | 0.2.5 | x86_64 | built | 2/2 | 0 (0 / 0) | 0.2 |  |
 | [lz4](ports/lz4/REPORT.md) | v1.11.1 | x86_64 | built | none built | 0 (0 / 0) | 0.5 |  |
-| [mbedtls](ports/mbedtls/REPORT.md) | v4.2.0 | x86_64 | built | 148/148 | 1 (1 / 0) | 12.5 |  |
+| [mbedtls](ports/mbedtls/REPORT.md) | v4.2.0 | x86_64 | built | 148/148 (41730/41730 cases) | 1 (1 / 0) | 16.5 |  |
 | [miniz](ports/miniz/REPORT.md) | 3.1.2 | x86_64 | built | 1/1 | 0 (0 / 0) | 3.3 |  |
 | [mosquitto](ports/mosquitto/REPORT.md) | v2.1.2 | x86_64 | built | none built | 3 (3 / 0) | 0.9 | 2.1 needs cJSON (our QNX port of it) and, on QNX, TLS: without it 2.1 has random bytes only from Linux getrandom(); OpenSSL from the SDP. Its tests need CUnit and a Python broker harness |
-| [msgpack-c](ports/msgpack-c/REPORT.md) | c-7.0.2 | x86_64 | built | 5/5 | 0 (0 / 0) | 1.5 |  |
+| [msgpack-c](ports/msgpack-c/REPORT.md) | c-7.0.2 | x86_64 | built | 5/5 (105/105 cases) | 0 (0 / 0) | 1.1 |  |
 | [nanopb](ports/nanopb/REPORT.md) | 0.4.9.3 | x86_64 | built | not run | 0 (0 / 0) | 0.0 | build only: its tests use scons and protoc |
-| [nng](ports/nng/REPORT.md) | v2.1.0 | x86_64 | built | 3/64 | 1 (1 / 0) | 69.4 |  |
-| [open62541](ports/open62541/REPORT.md) | v1.5.10 | x86_64 | built | none built | 2 (2 / 0) | 1.9 |  |
+| [nng](ports/nng/REPORT.md) | v2.1.0 | x86_64 | built | 59/64 | 1 (1 / 0) | 8.7 | with our upstream fix nanomsg/nng PR #2420 applied (approved upstream, not yet in a release) |
+| [open62541](ports/open62541/REPORT.md) | v1.5.10 | x86_64 | built | 130/146 (5072/5228 cases) | 5 (5 / 0) | 30.2 |  |
 | [opus](ports/opus/REPORT.md) | v1.6.1 | x86_64 | built | none built | 0 (0 / 0) | 0.6 |  |
 | [paho.mqtt.c](ports/paho.mqtt.c/REPORT.md) | v1.3.16 | x86_64 | built | not run | 1 (1 / 0) | 0.3 | build only: the test suite needs an MQTT broker on the target |
 | [pcre2](ports/pcre2/REPORT.md) | pcre2-10.49 | x86_64 | built | 1/3 | 0 (0 / 0) | 0.9 |  |
-| [pugixml](ports/pugixml/REPORT.md) | v1.16 | x86_64 | built | 0/1 | 0 (0 / 0) | 0.9 |  |
-| [spdlog](ports/spdlog/REPORT.md) | v1.17.0 | x86_64 | built | 1/1 | 1 (1 / 0) | 4.0 |  |
+| [pugixml](ports/pugixml/REPORT.md) | v1.16 | x86_64 | built | 0/1 (982/989 cases) | 0 (0 / 0) | 1.7 |  |
+| [spdlog](ports/spdlog/REPORT.md) | v1.17.0 | x86_64 | built | 1/1 | 1 (1 / 0) | 16.8 |  |
 | [sqlite](ports/sqlite/REPORT.md) | version-3.54.1 | x86_64 | built | not run | 0 (0 / 0) | 1.9 | build only: its test suite needs Tcl on the target |
 | [tinycbor](ports/tinycbor/REPORT.md) | v7.1 | x86_64 | built | 1/1 | 2 (2 / 0) | 0.3 |  |
 | [tinyxml2](ports/tinyxml2/REPORT.md) | 11.0.0 | x86_64 | built | 1/1 | 1 (1 / 0) | 0.8 |  |
 | [tomlplusplus](ports/tomlplusplus/REPORT.md) | v3.4.0 | x86_64 | built | none built | 0 (0 / 0) | 0.1 |  |
 | [wolfssl](ports/wolfssl/REPORT.md) | v5.9.4-stable | x86_64 | built | 1/1 | 1 (1 / 0) | 2.5 |  |
 | [xxHash](ports/xxHash/REPORT.md) | v0.8.4 | x86_64 | built | none built | 0 (0 / 0) | 0.2 |  |
-| [yaml-cpp](ports/yaml-cpp/REPORT.md) | yaml-cpp-0.9.0 | x86_64 | built | 0/1 | 0 (0 / 0) | 7.1 |  |
+| [yaml-cpp](ports/yaml-cpp/REPORT.md) | yaml-cpp-0.9.0 | x86_64 | built | 0/1 (1007/1008 cases) | 0 (0 / 0) | 4.1 |  |
 | [yyjson](ports/yyjson/REPORT.md) | 0.13.0 | x86_64 | built | 12/12 | 0 (0 / 0) | 2.0 |  |
 | [zlib](ports/zlib/REPORT.md) | v1.4 | x86_64 | built | 4/4 | 0 (0 / 0) | 0.3 |  |
 | [zstd](ports/zstd/REPORT.md) | v1.5.7 | x86_64 | built | 1/4 | 0 (0 / 0) | 10.0 |  |
@@ -314,8 +333,10 @@ reproducers are in [docs/qnx-reports/](docs/qnx-reports/):
   - `fchdir()` needs `O_DIRECTORY` (googletest's death tests). QNX documents this.
   - `qsort()` writes outside the array when the comparator is inconsistent (libsrtp's tests use a random
     comparator).
-  - `poll()` reports no `POLLHUP` when a pipe's writer closes (nng 2.1's tests hang at exit; a drafted nng
-    fix takes them from 3/64 to 60/64 on QNX).
+  - `poll()` reports no `POLLHUP` when a pipe's writer closes (nng 2.1's tests hang at exit: 3/64). Our fix,
+    sent as nanomsg/nng PR #2420 and approved upstream, takes the campaign's nng to 59/64 on QNX
+    ([`ports/nng/`](ports/nng/REPORT.md)); the unpatched run with its hang snapshots is kept in
+    [`results/evidence/nng-v2.1.0-unpatched/`](results/evidence/nng-v2.1.0-unpatched/REPORT.md).
   - A process's main thread gets about 464 KiB of stack unless it is linked with `qcc -N`; Linux gives 8 MiB.
     cJSON 1.7.19's deep-recursion test overflowed it. The agent read the backtrace from the core dump and
     relinked with `-N8M` (rule `main-stack`): 19/19 ([`scripts/stack_probe.c`](scripts/stack_probe.c) measures it).
@@ -359,6 +380,7 @@ reproducers are in [docs/qnx-reports/](docs/qnx-reports/):
 | 6 (61 libraries) | 50/61 | 1185/1345 | `cmake -E` test helpers run as QNX shell commands; rules `wcswidth-compat`, `qcc-sysroot`; a resolv.conf on the target |
 | 7 (61 libraries) | 57/61 | 1332/1366 | final run at the 2024 tags (now in `ports-2024/`); re-runs into the same log: 6 libraries after a DNS outage, sqlite without editline, CRLF-safe and MSVC-safe `printf-null` patches, libccd once CMake could find the stub `librt` |
 | 8 (61 libraries, newest tags, x86_64) | 58/61 | 1563/1658 | first pass 55/61 and 1430/1529; re-runs into the same log after: test suites turned on for 9 libraries (`uses:` for googletest, cmocka, cJSON), rules `main-stack` and `<sys/queue.h>`, `enable_testing()` for libogg 1.3.6, cmake/ctest test steps counted as not runnable, expat's `/dev/urandom` and 900 s limit. nng 2.1.0 stays at 3/64: [docs/qnx-reports/pipe-pollhup.md](docs/qnx-reports/pipe-pollhup.md) |
+| 9 (17 libraries re-run, x86_64) | 59/62 | 1749/1804 | each test program's own case count recorded (googletest, Catch2, doctest, cmocka, Unity, TAP, mbedtls, libcheck, pugixml); nng with our upstream fix (PR #2420): 3/64 to 59/64; open62541's unit tests turned on, with the check library ported for them and the `stub-optional-lib` rule: none built to 130/146; logs `campaign-depth*-x86.log`. Numbers as `scripts/ports_csv.py` prints them after the re-runs |
 
 Runs 6 and 7 count tests the way the campaign script did on the day. Run 6 counted libraries whose suite
 registered no tests as "tests ran". Since run 7, the summary and the headline count only libraries with at

@@ -17,7 +17,7 @@ path stays as it is.
 ## Verification, from our logs
 QNX 8.0 x86_64 target in QEMU, nng v2.1.0 built with qcc 12.2.0 by qnx-porter (`-DNNG_TESTS=ON`):
 - without the patch, 3 of 64 tests passed; the other 61 were killed at the time limit
-  (`ports/nng/logs/tests.log`);
+  (`results/evidence/nng-v2.1.0-unpatched/logs/tests.log`);
 - with the patch, 60 of 64 passed ([`tests-qnx-x86_64-patched.log`](tests-qnx-x86_64-patched.log)). Still
   failing: `nng.platform.udp_test`, `nng.sp.transport.ipc.ipc_test`, `nng.sp.transport.tcp.tcp_test` (exit 1)
   and `nng.sp.reconnect_stress_test` (time limit). We have not looked into these four.

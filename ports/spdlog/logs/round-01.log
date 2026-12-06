@@ -1,4 +1,4 @@
-$ cmake -S /home/chirag/qnx-porter/ports/spdlog/work/src -B /home/chirag/qnx-porter/ports/spdlog/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports/spdlog/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports/spdlog/work/qnx-run -DSPDLOG_BUILD_EXAMPLE=OFF -DSPDLOG_BUILD_TESTS=ON
+$ cmake -S /home/chirag/qnx-porter/ports/spdlog/work/src -B /home/chirag/qnx-porter/ports/spdlog/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_PROJECT_INCLUDE=/home/chirag/qnx-porter/ports/spdlog/work/enable-testing.cmake -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports/spdlog/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports/spdlog/work/qnx-run -DSPDLOG_BUILD_EXAMPLE=OFF -DSPDLOG_BUILD_TESTS=ON
 -- The CXX compiler identification is QCC 12.2.0
 -- Detecting CXX compiler ABI info
 -- Detecting CXX compiler ABI info - done
@@ -27,27 +27,27 @@ $ cmake -S /home/chirag/qnx-porter/ports/spdlog/work/src -B /home/chirag/qnx-por
 -- Configuring done
 -- Generating done
 -- Build files have been written to: /home/chirag/qnx-porter/ports/spdlog/work/build
-$ cmake --build /home/chirag/qnx-porter/ports/spdlog/work/build -j 4 -- -k
-[  1%] Building CXX object CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o
-[  1%] Building CXX object CMakeFiles/spdlog.dir/src/color_sinks.cpp.o
-[  2%] Building CXX object CMakeFiles/spdlog.dir/src/spdlog.cpp.o
-[  2%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/catch_chronometer.cpp.o
-[  3%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_analyse.cpp.o
-[  4%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_benchmark_function.cpp.o
+$ cmake --build /home/chirag/qnx-porter/ports/spdlog/work/build -j 2 -- -k
+[  1%] Building CXX object CMakeFiles/spdlog.dir/src/spdlog.cpp.o
+[  1%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/catch_chronometer.cpp.o
+[  2%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_analyse.cpp.o
+[  3%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_benchmark_function.cpp.o
+[  4%] Building CXX object CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o
 [  4%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_run_for_at_least.cpp.o
 [  5%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_stats.cpp.o
-[  6%] Building CXX object CMakeFiles/spdlog.dir/src/file_sinks.cpp.o
-[  7%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generator_exception.cpp.o
-[  8%] Building CXX object CMakeFiles/spdlog.dir/src/async.cpp.o
-[  8%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators.cpp.o
-[  8%] Building CXX object CMakeFiles/spdlog.dir/src/cfg.cpp.o
-[  9%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators_random.cpp.o
-[ 10%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_automake.cpp.o
-[ 10%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_common_base.cpp.o
-[ 11%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_compact.cpp.o
-[ 12%] Building CXX object CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o
-[ 13%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_console.cpp.o
-[ 14%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_cumulative_base.cpp.o
+[  5%] Building CXX object CMakeFiles/spdlog.dir/src/color_sinks.cpp.o
+[  6%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generator_exception.cpp.o
+[  6%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators.cpp.o
+[  7%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators_random.cpp.o
+[  8%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_automake.cpp.o
+[  9%] Building CXX object CMakeFiles/spdlog.dir/src/file_sinks.cpp.o
+[  9%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_common_base.cpp.o
+[ 10%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_compact.cpp.o
+[ 11%] Building CXX object CMakeFiles/spdlog.dir/src/async.cpp.o
+[ 12%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_console.cpp.o
+[ 12%] Building CXX object CMakeFiles/spdlog.dir/src/cfg.cpp.o
+[ 13%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_cumulative_base.cpp.o
+[ 14%] Building CXX object CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o
 [ 14%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_event_listener.cpp.o
 [ 15%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_helpers.cpp.o
 [ 16%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_json.cpp.o
@@ -149,7 +149,6 @@ $ cmake --build /home/chirag/qnx-porter/ports/spdlog/work/build -j 4 -- -k
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
 In file included from /home/chirag/qnx-porter/ports/spdlog/work/src/src/spdlog.cpp:13:
 /home/chirag/qnx-porter/ports/spdlog/work/src/include/spdlog/details/os-inl.h: In function 'bool spdlog::details::os::path_exists(const spdlog::filename_t&)':
 /home/chirag/qnx-porter/ports/spdlog/work/src/include/spdlog/details/os-inl.h:187:45: error: no matching function for call to 'stat::stat(const std::__2::basic_string<char>::value_type*, stat*)'
@@ -169,7 +168,6 @@ In file included from /home/chirag/qnx-porter/ports/spdlog/work/src/include/spdl
   233 |     if (::fstat(fd, &st) == 0) {
       |           ^~~~~
       |           stat
-cc: warning - lang-c++ is deprecated
 /home/chirag/qnx-porter/ports/spdlog/work/src/include/spdlog/details/os-inl.h: In function 'int spdlog::details::os::pid()':
 /home/chirag/qnx-porter/ports/spdlog/work/src/include/spdlog/details/os-inl.h:359:43: error: '::getpid' has not been declared
   359 |     return conditional_static_cast<int>(::getpid());
@@ -207,12 +205,14 @@ cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
 gmake[2]: Target 'CMakeFiles/spdlog.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:134: CMakeFiles/spdlog.dir/all] Error 2
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated

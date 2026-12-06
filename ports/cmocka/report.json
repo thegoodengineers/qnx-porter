@@ -3,6 +3,7 @@
   "url": "https://gitlab.com/cmocka/cmocka.git",
   "version": "cmocka-2.0.2",
   "commit": "fefa2b8a023121f7235e18ed17249e4012dd144f",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "x86_64",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 2,
   "tests_passed": 88,
   "tests_total": 89,
+  "cases_passed": 296,
+  "cases_total": 300,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,12 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 2.7,
+  "linux_interfaces": null,
+  "minutes": 2.2,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-13T12:34:07+00:00"
+  "hangs": [],
+  "finished": "2026-12-06T06:32:07+00:00"
 }

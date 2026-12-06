@@ -31,7 +31,7 @@ A thread with no kernel calls in the window is waiting, and `pidin` says on what
 nng v2.1.0 builds for QNX, but 61 of its 64 tests run until they are killed (x86_64 target, 14 Nov 2026,
 `campaign.yaml` gives nng a 60 s limit). With the watcher, 60 of those 61 got a snapshot; the 61st,
 `nng.cplusplus_pair`, has a 15 s limit, under the watcher's 20 s minimum. The run is committed:
-[`ports/nng/REPORT.md`](../ports/nng/REPORT.md) and [`ports/nng/logs/hangs.log`](../ports/nng/logs/hangs.log).
+[`results/evidence/nng-v2.1.0-unpatched/REPORT.md`](../results/evidence/nng-v2.1.0-unpatched/REPORT.md) and [`results/evidence/nng-v2.1.0-unpatched/logs/hangs.log`](../results/evidence/nng-v2.1.0-unpatched/logs/hangs.log).
 This is `nng.core.aio_test`, as REPORT.md has it:
 ```
      pid tid name               STATE          Blocked                      kernel call
@@ -65,6 +65,8 @@ That matches the poller loop described in [qnx-reports/pipe-pollhup.md](qnx-repo
 on QNX 8.0, `poll()` on a pipe whose writer has closed keeps reporting `POLLIN` and never `POLLHUP`, so nng's poller
 thread reads end-of-file, polls again, and never stops, and the main thread's shutdown waits for it forever. The
 snapshot found that from the target alone, with no debugger attached and no change to the test.
+
+The fix we sent upstream ([nanomsg/nng PR #2420](https://github.com/nanomsg/nng/pull/2420), approved by nng's maintainer) stops the poll thread on a flag instead of waiting for `POLLHUP`. With it applied to the same v2.1.0 release, the campaign's nng passes 59 of 64 tests on QNX ([`ports/nng/REPORT.md`](../ports/nng/REPORT.md)); the three tests that still hang were caught by the same watcher.
 
 Two QNX shell details we hit while building this, both checked on the x86_64 target:
 - QNX's `sh` cannot parse a `case` pattern inside `$( )` ("syntax error: `;;' unexpected"); the watcher uses a

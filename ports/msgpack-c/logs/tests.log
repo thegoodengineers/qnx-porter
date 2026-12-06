@@ -1,8 +1,8 @@
 $ ctest --show-only=json-v1 (in /home/chirag/qnx-porter/ports/msgpack-c/work/build); every test command runs on root@172.31.1.11 over ssh
-PASS  buffer_c (exit 0)
-PASS  fixint_c (exit 0)
-PASS  msgpack_c (exit 0)
-PASS  pack_unpack_c (exit 0)
-PASS  streaming_c (exit 0)
+PASS  buffer_c (exit 0); its own cases: 4/4 passed
+PASS  fixint_c (exit 0); its own cases: 1/1 passed
+PASS  msgpack_c (exit 0); its own cases: 92/92 passed
+PASS  pack_unpack_c (exit 0); its own cases: 4/4 passed
+PASS  streaming_c (exit 0); its own cases: 4/4 passed
 
 5/5 tests passed on the QNX target
