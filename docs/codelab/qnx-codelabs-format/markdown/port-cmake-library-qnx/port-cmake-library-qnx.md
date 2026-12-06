@@ -520,8 +520,7 @@ qnx-porter port https://github.com/Mbed-TLS/mbedtls.git --tag v3.6.2 --arg=-DENA
 ```
 
 `--arg` passes a configure option to CMake; `-DENABLE_PROGRAMS=OFF` (do not build mbedtls's example programs) is
-what our 2024 campaign used for mbedtls 3.6.2. Write it with `=`: a value that starts with `-` would otherwise be
-read as another option, and qnx-porter stops with `argument --arg: expected one argument`.
+what our 2024 campaign used for mbedtls 3.6.2. `--arg -DENABLE_PROGRAMS=OFF`, with a space, works the same.
 
 This is the longest step: most of the time goes on running 130 test suites on the target, one ssh session each.
 The port took 4.6 minutes in our campaign (run 7) on an otherwise idle machine, and 35.8 minutes in our run of
@@ -630,7 +629,6 @@ Our aarch64 port took 8.1 minutes, against 0.8 minutes on x86_64 under KVM (the 
 | `Host key verification failed` or `REMOTE HOST IDENTIFICATION HAS CHANGED` from `ssh` | the image was rebuilt, so the target has a new host key | `ssh-keygen -R 172.31.1.11`, then `ssh root@172.31.1.11 uname -a` again and type `yes` |
 | `qnx-porter: command not found` | the virtual environment is not active in this terminal | `source ~/qnx-porter-venv/bin/activate` |
 | `error: externally-managed-environment` from `pip` | `pip install` ran outside the virtual environment (Ubuntu 24.04) | activate the venv first, as in step 2 |
-| `argument --arg: expected one argument` | the value of `--arg` starts with `-` | write `--arg=-DNAME=VALUE` |
 | gdb prints `?? ()` frames and `exec file is newer than core file` | the binary was rebuilt after the crash | read the saved `logs/crashes.log`, or run gdb on a core and the binary that produced it |
 | The build is killed or the host runs out of memory | too many parallel compile jobs for your RAM | `export QNX_PORTER_JOBS=2` and run the port again |
 | `Permission denied (publickey)` | the image was built without your key | delete `~/qnx-images/qemu` and run `scripts/qemu_target.sh build` again |
