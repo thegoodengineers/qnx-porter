@@ -32,7 +32,8 @@ only when the library's own test suite runs on a QNX 8.0 target. An optional lan
 for errors no rule covers; the diff is kept only if a rebuild clears the error and is reverted otherwise. Over
 \N{all-libs} libraries at \N{campaign-file}, \N{x-built} built for x86\_64 and \N{a-built} for aarch64 on QEMU;
 \N{x-tests-passed} of \N{x-tests-total} and \N{a-tests-passed} of \N{a-tests-total} of their own tests passed
-on the target, with \N{x-model-patches} patches from the model. On the \N{model-libs} libraries the rules could
+on the target (\N{x-cases-passed} of \N{x-cases-total} and \N{a-cases-passed} of \N{a-cases-total} individual test
+cases), with \N{x-model-patches} patches from the model. On the \N{model-libs} libraries the rules could
 not build that are not Linux-only by design, the model step built \N{model-built}, keeping \N{model-kept} patches and reverting
 \N{model-reverted}; its libuv fix makes the same changes as upstream libuv's later QNX pull request. The
 same pipeline built \N{x-crates-built} of \N{x-crates} Rust crates and passed \N{x-crate-tests-passed} of
@@ -202,9 +203,11 @@ A test that needs an interpreter the target lacks is reported as not runnable, n
 \paragraph{Timeouts and users} A test killed on the host side kept running on QNX, so each test now runs under
 QNX's own \texttt{timeout -s KILL} with a \N{timeout-cap}~s cap. Suites that refuse to run as root (libuv) run as
 another user through QNX's \texttt{on -u} (\texttt{run\_as} in the campaign file).
-\paragraph{TAP subtests} Some test binaries report many subtests in TAP. qnx-porter counts \texttt{ok},
-\texttt{not ok} and \texttt{SKIP}/\texttt{TODO} lines and names every failing subtest in the log, so a binary that
-``fails'' is not mistaken for a suite that fails entirely.
+\paragraph{Test cases} Most test programs report their own cases: googletest, Catch2, doctest, cmocka, Unity,
+TAP, mbedtls's suites, libcheck and pugixml each print a summary. qnx-porter reads it from every program's output
+on the target and reports both counts, programs and cases; a program that prints no summary, or is killed first,
+counts as one case. For TAP it also names every failing subtest in the log, so a binary that ``fails'' is not
+mistaken for a suite that fails entirely.
 \paragraph{Crash triage} The \texttt{mkqnximage} image runs QNX's \texttt{dumper}, which writes a core for each
 crashing process. qnx-porter copies the cores to the host and reads them with the SDP's own gdb against the QNX
 target libraries. One crash class is repaired automatically: a backtrace through \texttt{strlen} from a
@@ -520,8 +523,10 @@ and never \texttt{POLLHUP}, also after \texttt{read()} returns end of file; Linu
 POSIX describes it for exactly this case. nng 2.1.0's poll thread stops only on that \texttt{POLLHUP}, so
 \texttt{nng\_fini()} never returns and 61 of its 64 tests reached the time limit. We found it from
 \texttt{pidin} thread states and a core dump read with the SDP's gdb, then reduced it to a short program
-(\texttt{docs/qnx-reports/pipe-pollhup.md}). A two-hunk nng fix, sent upstream as nng pull request \#2420 (open, under review), takes the suite to 60 of 64
-on QNX and keeps all 74 tests passing on Linux.
+(\texttt{docs/qnx-reports/pipe-pollhup.md}). A two-hunk nng fix, sent upstream as nng pull request \#2420 (approved by nng's maintainer, not yet in a release),
+took a standalone run to 60 of 64 on QNX and keeps all 74 tests passing on Linux. Applied to the release in the
+campaign (named in the report, not counted as one of qnx-porter's patches), nng passes \N{x-nng-passed} of
+\N{x-nng-total} on x86\_64.
 
 \subsection{The main thread's stack}\label{sec:findings-stack}
 A QNX process's main thread gets about 464~KiB of stack unless the program is linked with \texttt{qcc -N};
