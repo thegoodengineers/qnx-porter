@@ -3,6 +3,7 @@
   "url": "https://github.com/jbeder/yaml-cpp.git",
   "version": "yaml-cpp-0.9.0",
   "commit": "56e3bb550c91fd7005566f19c079cb7a503223cf",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "aarch64le",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 2,
   "tests_passed": 0,
   "tests_total": 1,
+  "cases_passed": 1007,
+  "cases_total": 1008,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,12 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 37.3,
+  "linux_interfaces": null,
+  "minutes": 17.8,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-14T02:25:08+00:00"
+  "hangs": [],
+  "finished": "2026-12-06T13:51:48+00:00"
 }

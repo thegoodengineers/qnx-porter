@@ -1,4 +1,4 @@
-$ cmake -S /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src -B /home/chirag/qnx-porter/ports-aarch64le/open62541/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_PROJECT_INCLUDE=/home/chirag/qnx-porter/ports-aarch64le/open62541/work/enable-testing.cmake -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports-aarch64le/open62541/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports-aarch64le/open62541/work/qnx-run -DUA_ENABLE_ENCRYPTION=OFF
+$ cmake -S /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src -B /home/chirag/qnx-porter/ports-aarch64le/open62541/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_PROJECT_INCLUDE=/home/chirag/qnx-porter/ports-aarch64le/open62541/work/enable-testing.cmake -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports-aarch64le/open62541/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports-aarch64le/open62541/work/qnx-run -DUA_ENABLE_ENCRYPTION=OFF -DUA_BUILD_UNIT_TESTS=ON
 -- The C compiler identification is QCC 12.2.0
 -- Detecting C compiler ABI info
 -- Detecting C compiler ABI info - done
@@ -11,6 +11,9 @@ $ cmake -S /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src -B /home/c
 -- The selected architecture is: posix
 -- Could NOT find Sphinx (missing: SPHINX_EXECUTABLE) 
 -- Could NOT find LATEX (missing: LATEX_COMPILER) 
+-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") 
+-- Checking for one of the modules 'check'
+-- Found CHECK: /home/chirag/qnx-porter/ports-aarch64le/open62541/work/deps/usr/local/lib/libcheck.so
 -- Configuring done
 -- Generating done
 -- Build files have been written to: /home/chirag/qnx-porter/ports-aarch64le/open62541/work/build
@@ -22,118 +25,133 @@ CMake Warning:
 
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/open62541/work/build -j 2 -- -k
 [  0%] Generating src_generated/open62541/transport_generated.c, src_generated/open62541/transport_generated.h
-[  1%] Generating src_generated/open62541/types_generated.c, src_generated/open62541/types_generated.h
-[  1%] Built target open62541-generator-transport
-[  1%] Generating src_generated/open62541/nodeids.h
-[  1%] Built target open62541-generator-types
-[  3%] Generating src_generated/open62541/statuscodes.h, src_generated/open62541/statuscodes.c
-[  5%] Generating src_generated/open62541/namespace0_generated.c, src_generated/open62541/namespace0_generated.h
-[  5%] Built target open62541-generator-statuscode
+[  0%] Generating src_generated/open62541/types_generated.c, src_generated/open62541/types_generated.h
+[  0%] Built target open62541-generator-transport
+[  0%] Generating src_generated/open62541/nodeids.h
+[  0%] Built target open62541-generator-types
+[  1%] Generating src_generated/open62541/statuscodes.h, src_generated/open62541/statuscodes.c
+[  1%] Generating ../../src_generated/tests/namespace_mapping_large.xml
+[  1%] Built target open62541-generator-statuscode
+[  1%] Generating src_generated/open62541/namespace0_generated.c, src_generated/open62541/namespace0_generated.h
+[  1%] Generating ../../src_generated/tests/namespace_tests_value_mapping_generated.c, ../../src_generated/tests/namespace_tests_value_mapping_generated.h
 INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.Reduced.xml
+INFO:__main__:Preprocessing (existing) /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.Reduced.xml
 INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.DiagnosticsMinimal.xml
+INFO:__main__:Preprocessing (existing) /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.DiagnosticsMinimal.xml
 INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.EventsMinimal.xml
 INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.HistorizingMinimal.xml
 INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.PubSubMinimal.xml
+INFO:__main__:Preprocessing (existing) /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.EventsMinimal.xml
+INFO:__main__:Preprocessing (existing) /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.HistorizingMinimal.xml
+INFO:__main__:Preprocessing (existing) /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.PubSubMinimal.xml
 INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.Part8_Subset.xml
+INFO:__main__:Preprocessing (existing) /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tools/schema/Opc.Ua.NodeSet2.Part8_Subset.xml
+INFO:__main__:Preprocessing (existing) /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tests/nodeset-compiler/namespace_mapping_custom.xml
+INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tests/nodeset-compiler/namespace_mapping_a.xml
+INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tests/nodeset-compiler/namespace_mapping_b.xml
+INFO:__main__:Preprocessing /home/chirag/qnx-porter/ports-aarch64le/open62541/work/build/src_generated/tests/namespace_mapping_large.xml
+INFO:__main__:Generating Code for Backend: open62541
 INFO:__main__:Generating Code for Backend: open62541
 INFO:__main__:NodeSet generation code successfully printed
-[  5%] Built target open62541-generator-namespace
-[  5%] Built target open62541-code-generation
-[  7%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_log_stdout.c.o
-[  9%] Building C object CMakeFiles/open62541-object.dir/src/ua_types.c.o
-[  9%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_accesscontrol_default.c.o
-[ 11%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_nodestore_ziptree.c.o
-[ 11%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_config_default.c.o
-[ 13%] Building C object CMakeFiles/open62541-plugins.dir/plugins/crypto/ua_certificategroup_none.c.o
-[ 13%] Building C object CMakeFiles/open62541-plugins.dir/plugins/crypto/ua_securitypolicy_none.c.o
-[ 15%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/clock_posix.c.o
-[ 15%] Building C object CMakeFiles/open62541-plugins.dir/arch/common/timer.c.o
-[ 15%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_definition.c.o
-[ 16%] Building C object CMakeFiles/open62541-plugins.dir/arch/common/eventloop_common.c.o
-[ 16%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix.c.o
-[ 18%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_binary.c.o
-[ 20%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_tcp.c.o
-[ 20%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_udp.c.o
-[ 22%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_eth.c.o
-[ 22%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_interrupt.c.o
-[ 24%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_config_json.c.o
-[ 24%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/types_generated.c.o
-[ 26%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/transport_generated.c.o
-[ 26%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/statuscodes.c.o
-[ 26%] Building C object CMakeFiles/open62541-plugins.dir/plugins/historydata/ua_history_data_backend_memory.c.o
-[ 28%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_util.c.o
-[ 30%] Building C object CMakeFiles/open62541-plugins.dir/plugins/historydata/ua_history_data_gathering_default.c.o
-[ 30%] Building C object CMakeFiles/open62541-plugins.dir/plugins/historydata/ua_history_database_default.c.o
-[ 32%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_log_syslog.c.o
-[ 32%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_types_lex.c.o
-[ 33%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_encryptedsecret.c.o
-[ 33%] Building C object CMakeFiles/open62541-object.dir/src/ua_securechannel.c.o
-[ 35%] Building C object CMakeFiles/open62541-object.dir/src/ua_securechannel_crypto.c.o
-[ 35%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_session.c.o
-[ 37%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_nodes.c.o
-[ 37%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server.c.o
-[ 39%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_ns0.c.o
-[ 39%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_ns0_diagnostics.c.o
-[ 41%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_ns0_gds.c.o
-[ 41%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_config.c.o
-[ 43%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_binary.c.o
-[ 43%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_utils.c.o
-[ 45%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_async.c.o
-[ 45%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription.c.o
-[ 47%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription_datachange.c.o
-[ 47%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription_event.c.o
-[ 49%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription_alarms_conditions.c.o
-[ 49%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services.c.o
-[ 49%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_view.c.o
-[ 50%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_method.c.o
-[ 50%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_session.c.o
-[ 52%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_attribute.c.o
-[ 52%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_discovery.c.o
-[ 54%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_subscription.c.o
-[ 54%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_monitoreditem.c.o
-[ 56%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_securechannel.c.o
-[ 56%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_nodemanagement.c.o
-[ 58%] Building C object CMakeFiles/open62541-object.dir/deps/libc_time.c.o
-[ 58%] Building C object CMakeFiles/open62541-object.dir/deps/pcg_basic.c.o
-[ 60%] Building C object CMakeFiles/open62541-object.dir/deps/base64.c.o
-[ 60%] Building C object CMakeFiles/open62541-object.dir/deps/dtoa.c.o
-[ 62%] Building C object CMakeFiles/open62541-object.dir/deps/musl_inet_pton.c.o
-[ 62%] Building C object CMakeFiles/open62541-object.dir/deps/mp_printf.c.o
-[ 64%] Building C object CMakeFiles/open62541-object.dir/deps/utf8.c.o
-[ 66%] Building C object CMakeFiles/open62541-object.dir/deps/ziptree.c.o
-[ 66%] Building C object CMakeFiles/open62541-object.dir/deps/itoa.c.o
-[ 66%] Building C object CMakeFiles/open62541-object.dir/deps/parse_num.c.o
-[ 67%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/namespace0_generated.c.o
-[ 67%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client.c.o
-[ 69%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_connect.c.o
-[ 69%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_discovery.c.o
-[ 71%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_highlevel.c.o
-[ 71%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_subscriptions.c.o
-[ 73%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_util.c.o
-[ 73%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_eventfilter_parser.c.o
-[ 75%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_eventfilter_lex.c.o
-[ 75%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_eventfilter_grammar.c.o
-[ 77%] Building C object CMakeFiles/open62541-object.dir/deps/cj5.c.o
-[ 77%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_json.c.o
-[ 79%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_json_105.c.o
-[ 79%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_networkmessage_json.c.o
-[ 81%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_networkmessage_binary.c.o
-[ 81%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_connection.c.o
-[ 83%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_dataset.c.o
-[ 83%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_writer.c.o
-[ 84%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_writergroup.c.o
-[ 84%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_reader.c.o
-[ 86%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_readergroup.c.o
-[ 86%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_manager.c.o
-[ 88%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_ns0.c.o
-[ 88%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_ns0_sks.c.o
-[ 90%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_keystorage.c.o
-[ 90%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_securitygroup.c.o
-[ 92%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_config.c.o
-[ 92%] Building C object CMakeFiles/open62541-object.dir/deps/yxml.c.o
-[ 94%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_xml.c.o
-[ 94%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_discovery.c.o
-[ 98%] Built target open62541-object
+INFO:__main__:NodeSet generation code successfully printed
+[  1%] Built target open62541-generator-ns-tests-value-mapping
+[  1%] Built target open62541-generator-namespace
+[  1%] Built target open62541-code-generation
+[  1%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_log_stdout.c.o
+[  1%] Building C object CMakeFiles/open62541-object.dir/src/ua_types.c.o
+[  1%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_accesscontrol_default.c.o
+[  2%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_nodestore_ziptree.c.o
+[  2%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_config_default.c.o
+[  2%] Building C object CMakeFiles/open62541-plugins.dir/plugins/crypto/ua_certificategroup_none.c.o
+[  2%] Building C object CMakeFiles/open62541-plugins.dir/plugins/crypto/ua_securitypolicy_none.c.o
+[  2%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/clock_posix.c.o
+[  3%] Building C object CMakeFiles/open62541-plugins.dir/arch/common/timer.c.o
+[  3%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_definition.c.o
+[  3%] Building C object CMakeFiles/open62541-plugins.dir/arch/common/eventloop_common.c.o
+[  5%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_binary.c.o
+[  5%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix.c.o
+[  5%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_tcp.c.o
+[  5%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_udp.c.o
+[  6%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_eth.c.o
+[  6%] Building C object CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_interrupt.c.o
+[  6%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_config_json.c.o
+[  6%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/types_generated.c.o
+[  6%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/transport_generated.c.o
+[  6%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/statuscodes.c.o
+[  6%] Building C object CMakeFiles/open62541-plugins.dir/plugins/historydata/ua_history_data_backend_memory.c.o
+[  6%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_util.c.o
+[  6%] Building C object CMakeFiles/open62541-plugins.dir/plugins/historydata/ua_history_data_gathering_default.c.o
+[  7%] Building C object CMakeFiles/open62541-plugins.dir/plugins/historydata/ua_history_database_default.c.o
+[  7%] Building C object CMakeFiles/open62541-plugins.dir/plugins/ua_log_syslog.c.o
+[  8%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_types_lex.c.o
+[  8%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_encryptedsecret.c.o
+[  8%] Building C object CMakeFiles/open62541-object.dir/src/ua_securechannel.c.o
+[  8%] Building C object CMakeFiles/open62541-object.dir/src/ua_securechannel_crypto.c.o
+[  8%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_session.c.o
+[ 10%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_nodes.c.o
+[ 10%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server.c.o
+[ 10%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_ns0.c.o
+[ 10%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_ns0_diagnostics.c.o
+[ 10%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_ns0_gds.c.o
+[ 11%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_config.c.o
+[ 11%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_binary.c.o
+[ 11%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_utils.c.o
+[ 11%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_server_async.c.o
+[ 11%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription.c.o
+[ 12%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription_datachange.c.o
+[ 12%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription_event.c.o
+[ 12%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_subscription_alarms_conditions.c.o
+[ 12%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services.c.o
+[ 12%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_view.c.o
+[ 13%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_method.c.o
+[ 13%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_session.c.o
+[ 13%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_attribute.c.o
+[ 13%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_discovery.c.o
+[ 13%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_subscription.c.o
+[ 15%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_monitoreditem.c.o
+[ 15%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_securechannel.c.o
+[ 15%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_services_nodemanagement.c.o
+[ 15%] Building C object CMakeFiles/open62541-object.dir/deps/libc_time.c.o
+[ 15%] Building C object CMakeFiles/open62541-object.dir/deps/pcg_basic.c.o
+[ 16%] Building C object CMakeFiles/open62541-object.dir/deps/base64.c.o
+[ 16%] Building C object CMakeFiles/open62541-object.dir/deps/dtoa.c.o
+[ 16%] Building C object CMakeFiles/open62541-object.dir/deps/musl_inet_pton.c.o
+[ 16%] Building C object CMakeFiles/open62541-object.dir/deps/mp_printf.c.o
+[ 16%] Building C object CMakeFiles/open62541-object.dir/deps/utf8.c.o
+[ 17%] Building C object CMakeFiles/open62541-object.dir/deps/itoa.c.o
+[ 17%] Building C object CMakeFiles/open62541-object.dir/deps/ziptree.c.o
+[ 17%] Building C object CMakeFiles/open62541-object.dir/deps/parse_num.c.o
+[ 17%] Building C object CMakeFiles/open62541-object.dir/src_generated/open62541/namespace0_generated.c.o
+[ 17%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client.c.o
+[ 18%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_connect.c.o
+[ 18%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_discovery.c.o
+[ 18%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_highlevel.c.o
+[ 18%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_subscriptions.c.o
+[ 18%] Building C object CMakeFiles/open62541-object.dir/src/client/ua_client_util.c.o
+[ 20%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_eventfilter_parser.c.o
+[ 20%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_eventfilter_lex.c.o
+[ 20%] Building C object CMakeFiles/open62541-object.dir/src/util/ua_eventfilter_grammar.c.o
+[ 20%] Building C object CMakeFiles/open62541-object.dir/deps/cj5.c.o
+[ 20%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_json.c.o
+[ 21%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_json_105.c.o
+[ 21%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_networkmessage_json.c.o
+[ 21%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_networkmessage_binary.c.o
+[ 21%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_connection.c.o
+[ 21%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_dataset.c.o
+[ 22%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_writer.c.o
+[ 22%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_writergroup.c.o
+[ 22%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_reader.c.o
+[ 22%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_readergroup.c.o
+[ 22%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_manager.c.o
+[ 23%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_ns0.c.o
+[ 23%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_ns0_sks.c.o
+[ 23%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_keystorage.c.o
+[ 23%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_securitygroup.c.o
+[ 23%] Building C object CMakeFiles/open62541-object.dir/src/pubsub/ua_pubsub_config.c.o
+[ 25%] Building C object CMakeFiles/open62541-object.dir/deps/yxml.c.o
+[ 25%] Building C object CMakeFiles/open62541-object.dir/src/ua_types_encoding_xml.c.o
+[ 25%] Building C object CMakeFiles/open62541-object.dir/src/server/ua_discovery.c.o
+[ 26%] Built target open62541-object
 In file included from /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/arch/posix/eventloop_posix.c:9:
 /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/arch/posix/eventloop_posix.h:366:5: error: expected specifier-qualifier-list before 'LIST_ENTRY'
   366 |     LIST_ENTRY(UA_DeregisteredListenFD) pointers;
@@ -384,7 +402,7 @@ In file included from /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src
       |                                                               ;
 gmake[2]: *** [CMakeFiles/open62541-plugins.dir/build.make:258: CMakeFiles/open62541-plugins.dir/arch/posix/eventloop_posix_interrupt.c.o] Error 1
 gmake[2]: Target 'CMakeFiles/open62541-plugins.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:297: CMakeFiles/open62541-plugins.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:624: CMakeFiles/open62541-plugins.dir/all] Error 2
 gmake[1]: Target 'all' not remade because of errors.
 gmake: *** [Makefile:146: all] Error 2
 gmake: Target 'default_target' not remade because of errors.

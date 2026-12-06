@@ -3,6 +3,7 @@
   "url": "https://github.com/libuv/libuv.git",
   "version": "v1.53.0",
   "commit": "840404ce8ba7cc0204be52389a6cfff9f2c90fb6",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "aarch64le",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 2,
   "tests_passed": 0,
   "tests_total": 2,
+  "cases_passed": 789,
+  "cases_total": 858,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,12 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 12.7,
+  "linux_interfaces": null,
+  "minutes": 12.3,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-14T00:06:18+00:00"
+  "hangs": [],
+  "finished": "2026-12-06T12:21:30+00:00"
 }

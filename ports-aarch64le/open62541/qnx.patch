@@ -22,3 +22,15 @@ index 5a29ab6..0df5e1f 100644
  
  #if defined(UA_ARCHITECTURE_POSIX) && !defined(UA_ARCHITECTURE_LWIP) || defined(UA_ARCHITECTURE_WIN32)
  /* Different implementation approaches:
+diff --git a/tests/pubsub/check_pubsub_custom_state_machine.c b/tests/pubsub/check_pubsub_custom_state_machine.c
+index 73e1a0b..4c807c5 100644
+--- a/tests/pubsub/check_pubsub_custom_state_machine.c
++++ b/tests/pubsub/check_pubsub_custom_state_machine.c
+@@ -23,6 +23,7 @@
+ #include <poll.h>
+ #include <unistd.h>
+ #include <fcntl.h>
++#include <netinet/in.h>  /* qnx-porter: needed on QNX */
+ 
+ #define PUBSUB_CONFIG_PUBLISH_CYCLE_MS 100
+ #define PUBSUB_CONFIG_FIELD_COUNT 10

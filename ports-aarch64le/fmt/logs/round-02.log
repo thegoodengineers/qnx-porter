@@ -31,25 +31,25 @@ CMake Warning:
 
 
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/fmt/work/build -j 2 -- -k
-[  1%] Building CXX object CMakeFiles/fmt.dir/src/format.cc.o
 Consolidate compiler generated dependencies of target gtest
+[  1%] Building CXX object CMakeFiles/fmt.dir/src/format.cc.o
 [  3%] Built target gtest
-[  5%] Building CXX object CMakeFiles/fmt.dir/src/os.cc.o
 Consolidate compiler generated dependencies of target format-impl-test
-[  6%] Linking CXX executable ../bin/format-impl-test
-[ 14%] Built target format-impl-test
+[  5%] Linking CXX executable ../bin/format-impl-test
+[ 12%] Built target format-impl-test
 Consolidate compiler generated dependencies of target no-builtin-types-test
-[ 15%] Linking CXX executable ../bin/no-builtin-types-test
-[ 22%] Built target no-builtin-types-test
+[ 14%] Linking CXX executable ../bin/no-builtin-types-test
+[ 20%] Built target no-builtin-types-test
 Consolidate compiler generated dependencies of target scan-test
-[ 23%] Linking CXX executable ../bin/scan-test
-[ 29%] Built target scan-test
+[ 22%] Linking CXX executable ../bin/scan-test
+[ 28%] Built target scan-test
 Consolidate compiler generated dependencies of target unicode-test
-[ 31%] Linking CXX executable ../bin/unicode-test
-[ 37%] Built target unicode-test
+[ 29%] Linking CXX executable ../bin/unicode-test
+[ 36%] Built target unicode-test
 Consolidate compiler generated dependencies of target posix-mock-test
-[ 38%] Linking CXX executable ../bin/posix-mock-test
-[ 45%] Built target posix-mock-test
+[ 37%] Linking CXX executable ../bin/posix-mock-test
+[ 44%] Built target posix-mock-test
+[ 45%] Building CXX object CMakeFiles/fmt.dir/src/os.cc.o
 [ 46%] Linking CXX static library libfmt.a
 [ 46%] Built target fmt
 [ 48%] Building CXX object CMakeFiles/fmt-c.dir/src/fmt-c.cc.o
@@ -58,15 +58,15 @@ Consolidate compiler generated dependencies of target test-main
 Consolidate compiler generated dependencies of target perf-sanity
 [ 54%] Linking CXX executable ../bin/perf-sanity
 [ 55%] Built target perf-sanity
-[ 57%] Linking CXX static library libfmt-c.a
 Consolidate compiler generated dependencies of target os-test
+[ 57%] Linking CXX static library libfmt-c.a
 [ 58%] Linking CXX executable ../bin/os-test
 [ 58%] Built target fmt-c
 Consolidate compiler generated dependencies of target args-test
 [ 59%] Linking CXX executable ../bin/args-test
 [ 61%] Built target os-test
-[ 62%] Built target args-test
 Consolidate compiler generated dependencies of target base-test
+[ 62%] Built target args-test
 [ 63%] Linking CXX executable ../bin/base-test
 Consolidate compiler generated dependencies of target assert-test
 [ 64%] Linking CXX executable ../bin/assert-test
@@ -88,10 +88,10 @@ Consolidate compiler generated dependencies of target ostream-test
 [ 79%] Built target ostream-test
 Consolidate compiler generated dependencies of target compile-test
 [ 80%] Linking CXX executable ../bin/compile-test
-[ 81%] Built target compile-test
+[ 81%] Built target format-test
 Consolidate compiler generated dependencies of target printf-test
 [ 83%] Linking CXX executable ../bin/printf-test
-[ 84%] Built target format-test
+[ 84%] Built target compile-test
 Consolidate compiler generated dependencies of target ranges-test
 [ 85%] Linking CXX executable ../bin/ranges-test
 [ 88%] Built target ranges-test
@@ -99,15 +99,15 @@ Consolidate compiler generated dependencies of target std-test
 [ 89%] Linking CXX executable ../bin/std-test
 [ 90%] Built target printf-test
 Consolidate compiler generated dependencies of target xchar-test
-[ 92%] Built target std-test
-[ 93%] Linking CXX executable ../bin/xchar-test
+[ 92%] Linking CXX executable ../bin/xchar-test
+[ 93%] Built target std-test
 Consolidate compiler generated dependencies of target enforce-checks-test
 [ 94%] Linking CXX executable ../bin/enforce-checks-test
 [ 96%] Built target enforce-checks-test
 Consolidate compiler generated dependencies of target c-test
 [ 97%] Linking CXX executable ../bin/c-test
-[ 98%] Built target c-test
-[100%] Built target xchar-test
+[ 98%] Built target xchar-test
+[100%] Built target c-test
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated

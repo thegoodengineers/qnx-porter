@@ -8,7 +8,7 @@
 | Build | **built** after 1 round(s) |
 | Library's own tests | 19/19 passed on `QNX qnx-porter-aarch64le 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le` |
 | Patches kept | 1 (1 by rule, 0 by model) |
-| Time | 3.6 min |
+| Time | 3.0 min |
 
 ## Every change, with its reason
 | # | Rule | From | Status | Files | Reason |

@@ -97,7 +97,7 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 - **QNX technologies used:** [docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md): qcc, mkqnximage, `ln -sP`, `on -u`,
   dumper, pidin, tracelogger, traceprinter, `ThreadCtl` runmasks, `ClockCycles()`, qnx-ports build-files, each with
   the code that uses it and a committed log that shows it running.
-- **Headline** (written by `scripts/ports_csv.py`): <!-- headline:start -->aarch64le: 58 of 61 libraries built for QNX 8.0; 1546 of 1642 of their own tests passed on a QNX 8.0 target (43 libraries with tests that ran; 1546 of 1642 individual test cases); 32 patches, 32 by rules (28 of the 30 libraries oss.qnx.com does not list built); x86_64: 59 of 62 libraries built for QNX 8.0; 1749 of 1804 of their own tests passed on a QNX 8.0 target (44 libraries with tests that ran; 53993 of 54271 individual test cases); 34 patches, 34 by rules (28 of the 30 libraries oss.qnx.com does not list built).<!-- headline:end -->
+- **Headline** (written by `scripts/ports_csv.py`): <!-- headline:start -->aarch64le: 59 of 62 libraries built for QNX 8.0; 1728 of 1788 of their own tests passed on a QNX 8.0 target (44 libraries with tests that ran; 53963 of 54248 individual test cases); 35 patches, 35 by rules (28 of the 30 libraries oss.qnx.com does not list built); x86_64: 59 of 62 libraries built for QNX 8.0; 1749 of 1804 of their own tests passed on a QNX 8.0 target (44 libraries with tests that ran; 53993 of 54271 individual test cases); 34 patches, 34 by rules (28 of the 30 libraries oss.qnx.com does not list built).<!-- headline:end -->
   See [Results](#results-on-qnx-80).
 - **Results:** [`results/ports.csv`](results/ports.csv), written by `scripts/ports_csv.py` from each
   port's own `ports/<library>/report.json`. No number in this README or the video comes from anywhere else.
@@ -271,24 +271,25 @@ crypto and TLS, messaging (MQTT, nng, OPC UA, CoAP, Modbus), logging and formatt
 | [zstd](ports/zstd/REPORT.md) | v1.5.7 | x86_64 | built | 1/4 | 0 (0 / 0) | 10.0 |  |
 | [BLAKE3](ports-aarch64le/BLAKE3/REPORT.md) | 1.8.7 | aarch64le | built | none built | 0 (0 / 0) | 0.6 | portable C: its CMake has SIMD flags only for compilers it knows, not qcc |
 | [Micro-CDR](ports-aarch64le/Micro-CDR/REPORT.md) | v2.0.2 | aarch64le | built | none built | 0 (0 / 0) | 0.9 |  |
-| [benchmark](ports-aarch64le/benchmark/REPORT.md) | v1.10.0 | aarch64le | built | 85/87 | 0 (0 / 0) | 21.0 |  |
+| [benchmark](ports-aarch64le/benchmark/REPORT.md) | v1.10.0 | aarch64le | built | 85/87 (198/201 cases) | 0 (0 / 0) | 12.8 |  |
 | [c-ares](ports-aarch64le/c-ares/REPORT.md) | v1.34.9 | aarch64le | built | 2/3 | 0 (0 / 0) | 11.3 |  |
-| [cJSON](ports-aarch64le/cJSON/REPORT.md) | v1.7.19 | aarch64le | built | 19/19 | 1 (1 / 0) | 3.6 |  |
+| [cJSON](ports-aarch64le/cJSON/REPORT.md) | v1.7.19 | aarch64le | built | 19/19 (153/153 cases) | 1 (1 / 0) | 3.0 |  |
 | [can-utils](ports-aarch64le/can-utils/REPORT.md) | v2025.01 | aarch64le | needs-qnx-equivalent | not run | 2 (2 / 0) | 0.1 | Linux SocketCAN tools: expected not to port |
 | [capstone](ports-aarch64le/capstone/REPORT.md) | 5.0.9 | aarch64le | built | 24/24 | 1 (1 / 0) | 16.6 |  |
 | [cglm](ports-aarch64le/cglm/REPORT.md) | v0.9.7 | aarch64le | built | 1/1 | 0 (0 / 0) | 2.7 |  |
+| [check](ports-aarch64le/check/REPORT.md) | 0.15.2 | aarch64le | built | not run | 0 (0 / 0) | 0.2 | unit-test framework that open62541's tests use; built here so they can run |
 | [cmark](ports-aarch64le/cmark/REPORT.md) | 0.31.2 | aarch64le | built | 1/1 | 0 (0 / 0) | 0.9 |  |
-| [cmocka](ports-aarch64le/cmocka/REPORT.md) | cmocka-2.0.2 | aarch64le | built | 88/89 | 1 (1 / 0) | 7.5 |  |
-| [expat](ports-aarch64le/expat/REPORT.md) | R_2_10_0 | aarch64le | built | 1/1 | 0 (0 / 0) | 7.1 |  |
+| [cmocka](ports-aarch64le/cmocka/REPORT.md) | cmocka-2.0.2 | aarch64le | built | 88/89 (296/300 cases) | 1 (1 / 0) | 14.2 |  |
+| [expat](ports-aarch64le/expat/REPORT.md) | R_2_10_0 | aarch64le | built | 1/1 | 0 (0 / 0) | 6.5 |  |
 | [flac](ports-aarch64le/flac/REPORT.md) | 1.5.0 | aarch64le | built | 6/10 | 1 (1 / 0) | 22.9 |  |
 | [flatcc](ports-aarch64le/flatcc/REPORT.md) | v0.6.4 | aarch64le | built | not run | 0 (0 / 0) | 0.2 | build only: its tests run the just-built flatcc compiler on the build host |
-| [fmt](ports-aarch64le/fmt/REPORT.md) | 12.2.1 | aarch64le | built | 20/21 | 1 (1 / 0) | 21.8 |  |
-| [googletest](ports-aarch64le/googletest/REPORT.md) | v1.18.0 | aarch64le | built | 25/27 | 1 (1 / 0) | 49.4 |  |
+| [fmt](ports-aarch64le/fmt/REPORT.md) | 12.2.1 | aarch64le | built | 20/21 (569/571 cases) | 1 (1 / 0) | 13.4 |  |
+| [googletest](ports-aarch64le/googletest/REPORT.md) | v1.18.0 | aarch64le | built | 25/27 (1487/1496 cases) | 1 (1 / 0) | 20.0 |  |
 | [inih](ports-aarch64le/inih/REPORT.md) | r63 | aarch64le | built | 17/17 | 0 (0 / 0) | 1.0 |  |
 | [jansson](ports-aarch64le/jansson/REPORT.md) | v2.15.1 | aarch64le | built | 211/215 | 1 (1 / 0) | 5.1 |  |
 | [json-c](ports-aarch64le/json-c/REPORT.md) | json-c-0.19-20260627 | aarch64le | built | 28/28 | 1 (1 / 0) | 5.1 |  |
 | [kissfft](ports-aarch64le/kissfft/REPORT.md) | 131.2.0 | aarch64le | built | none built | 0 (0 / 0) | 0.5 |  |
-| [libcbor](ports-aarch64le/libcbor/REPORT.md) | v0.14.0 | aarch64le | built | 28/28 | 0 (0 / 0) | 2.7 |  |
+| [libcbor](ports-aarch64le/libcbor/REPORT.md) | v0.14.0 | aarch64le | built | 28/28 (396/396 cases) | 0 (0 / 0) | 2.8 |  |
 | [libccd](ports-aarch64le/libccd/REPORT.md) | v2.1 | aarch64le | built | 3/3 | 0 (0 / 0) | 3.8 |  |
 | [libcoap](ports-aarch64le/libcoap/REPORT.md) | v4.3.5b | aarch64le | built | none built | 1 (1 / 0) | 3.7 |  |
 | [libconfig](ports-aarch64le/libconfig/REPORT.md) | v1.8.3 | aarch64le | built | 1/1 | 1 (1 / 0) | 3.1 |  |
@@ -303,30 +304,30 @@ crypto and TLS, messaging (MQTT, nng, OPC UA, CoAP, Modbus), logging and formatt
 | [libsodium](ports-aarch64le/libsodium/REPORT.md) | 1.0.22-RELEASE | aarch64le | built | 101/101 | 0 (0 / 0) | 10.9 |  |
 | [libsrtp](ports-aarch64le/libsrtp/REPORT.md) | v2.8.1 | aarch64le | built | 9/12 | 1 (1 / 0) | 10.8 |  |
 | [libtommath](ports-aarch64le/libtommath/REPORT.md) | v1.3.0 | aarch64le | built | 1/1 | 0 (0 / 0) | 3.1 |  |
-| [libuv](ports-aarch64le/libuv/REPORT.md) | v1.53.0 | aarch64le | built | 0/2 | 1 (1 / 0) | 12.7 |  |
+| [libuv](ports-aarch64le/libuv/REPORT.md) | v1.53.0 | aarch64le | built | 0/2 (789/858 cases) | 1 (1 / 0) | 12.3 |  |
 | [libwebsockets](ports-aarch64le/libwebsockets/REPORT.md) | v5.1.0 | aarch64le | failed | not run | 1 (1 / 0) | 3.8 |  |
 | [libxml2](ports-aarch64le/libxml2/REPORT.md) | v2.15.4 | aarch64le | built | 7/8 | 0 (0 / 0) | 10.4 |  |
 | [libyaml](ports-aarch64le/libyaml/REPORT.md) | 0.2.5 | aarch64le | built | 2/2 | 0 (0 / 0) | 0.9 |  |
 | [lz4](ports-aarch64le/lz4/REPORT.md) | v1.11.1 | aarch64le | built | none built | 0 (0 / 0) | 0.9 |  |
-| [mbedtls](ports-aarch64le/mbedtls/REPORT.md) | v4.2.0 | aarch64le | built | 147/148 | 1 (1 / 0) | 47.7 |  |
+| [mbedtls](ports-aarch64le/mbedtls/REPORT.md) | v4.2.0 | aarch64le | built | 147/148 (41728/41729 cases) | 1 (1 / 0) | 67.0 |  |
 | [miniz](ports-aarch64le/miniz/REPORT.md) | 3.1.2 | aarch64le | built | 1/1 | 0 (0 / 0) | 1.9 |  |
 | [mosquitto](ports-aarch64le/mosquitto/REPORT.md) | v2.1.2 | aarch64le | built | none built | 3 (3 / 0) | 10.2 | 2.1 needs cJSON (our QNX port of it) and, on QNX, TLS: without it 2.1 has random bytes only from Linux getrandom(); OpenSSL from the SDP. Its tests need CUnit and a Python broker harness |
-| [msgpack-c](ports-aarch64le/msgpack-c/REPORT.md) | c-7.0.2 | aarch64le | built | 5/5 | 0 (0 / 0) | 1.5 |  |
+| [msgpack-c](ports-aarch64le/msgpack-c/REPORT.md) | c-7.0.2 | aarch64le | built | 5/5 (105/105 cases) | 0 (0 / 0) | 1.5 |  |
 | [nanopb](ports-aarch64le/nanopb/REPORT.md) | 0.4.9.3 | aarch64le | built | not run | 0 (0 / 0) | 0.1 | build only: its tests use scons and protoc |
-| [nng](ports-aarch64le/nng/REPORT.md) | v2.1.0 | aarch64le | built | 3/64 | 1 (1 / 0) | 74.0 |  |
-| [open62541](ports-aarch64le/open62541/REPORT.md) | v1.5.10 | aarch64le | built | none built | 2 (2 / 0) | 15.6 |  |
+| [nng](ports-aarch64le/nng/REPORT.md) | v2.1.0 | aarch64le | built | 56/64 | 1 (1 / 0) | 16.0 | with our upstream fix nanomsg/nng PR #2420 applied (approved upstream, not yet in a release) |
+| [open62541](ports-aarch64le/open62541/REPORT.md) | v1.5.10 | aarch64le | built | 129/146 (5071/5228 cases) | 5 (5 / 0) | 52.0 |  |
 | [opus](ports-aarch64le/opus/REPORT.md) | v1.6.1 | aarch64le | built | none built | 0 (0 / 0) | 2.9 |  |
 | [paho.mqtt.c](ports-aarch64le/paho.mqtt.c/REPORT.md) | v1.3.16 | aarch64le | built | not run | 1 (1 / 0) | 0.6 | build only: the test suite needs an MQTT broker on the target |
 | [pcre2](ports-aarch64le/pcre2/REPORT.md) | pcre2-10.49 | aarch64le | built | 1/3 | 0 (0 / 0) | 6.9 |  |
-| [pugixml](ports-aarch64le/pugixml/REPORT.md) | v1.16 | aarch64le | built | 0/1 | 0 (0 / 0) | 1.9 |  |
-| [spdlog](ports-aarch64le/spdlog/REPORT.md) | v1.17.0 | aarch64le | built | 1/1 | 1 (1 / 0) | 14.8 |  |
+| [pugixml](ports-aarch64le/pugixml/REPORT.md) | v1.16 | aarch64le | built | 0/1 (982/989 cases) | 0 (0 / 0) | 1.8 |  |
+| [spdlog](ports-aarch64le/spdlog/REPORT.md) | v1.17.0 | aarch64le | built | 1/1 | 1 (1 / 0) | 6.7 |  |
 | [sqlite](ports-aarch64le/sqlite/REPORT.md) | version-3.54.1 | aarch64le | built | not run | 0 (0 / 0) | 11.7 | build only: its test suite needs Tcl on the target |
 | [tinycbor](ports-aarch64le/tinycbor/REPORT.md) | v7.1 | aarch64le | built | 1/1 | 2 (2 / 0) | 0.6 |  |
 | [tinyxml2](ports-aarch64le/tinyxml2/REPORT.md) | 11.0.0 | aarch64le | built | 1/1 | 1 (1 / 0) | 1.9 |  |
-| [tomlplusplus](ports-aarch64le/tomlplusplus/REPORT.md) | v3.4.0 | aarch64le | built | none built | 0 (0 / 0) | 1.2 |  |
+| [tomlplusplus](ports-aarch64le/tomlplusplus/REPORT.md) | v3.4.0 | aarch64le | built | none built | 0 (0 / 0) | 0.6 |  |
 | [wolfssl](ports-aarch64le/wolfssl/REPORT.md) | v5.9.4-stable | aarch64le | built | 1/1 | 1 (1 / 0) | 7.1 |  |
 | [xxHash](ports-aarch64le/xxHash/REPORT.md) | v0.8.4 | aarch64le | built | none built | 0 (0 / 0) | 0.5 |  |
-| [yaml-cpp](ports-aarch64le/yaml-cpp/REPORT.md) | yaml-cpp-0.9.0 | aarch64le | built | 0/1 | 1 (1 / 0) | 37.3 |  |
+| [yaml-cpp](ports-aarch64le/yaml-cpp/REPORT.md) | yaml-cpp-0.9.0 | aarch64le | built | 0/1 (1007/1008 cases) | 1 (1 / 0) | 17.8 |  |
 | [yyjson](ports-aarch64le/yyjson/REPORT.md) | 0.13.0 | aarch64le | built | 12/12 | 0 (0 / 0) | 6.8 |  |
 | [zlib](ports-aarch64le/zlib/REPORT.md) | v1.4 | aarch64le | built | 4/4 | 0 (0 / 0) | 1.0 |  |
 | [zstd](ports-aarch64le/zstd/REPORT.md) | v1.5.7 | aarch64le | built | 1/4 | 0 (0 / 0) | 12.9 |  |
@@ -389,6 +390,7 @@ reproducers are in [docs/qnx-reports/](docs/qnx-reports/):
 | 7 (61 libraries) | 57/61 | 1332/1366 | final run at the 2024 tags (now in `ports-2024/`); re-runs into the same log: 6 libraries after a DNS outage, sqlite without editline, CRLF-safe and MSVC-safe `printf-null` patches, libccd once CMake could find the stub `librt` |
 | 8 (61 libraries, newest tags, x86_64) | 58/61 | 1563/1658 | first pass 55/61 and 1430/1529; re-runs into the same log after: test suites turned on for 9 libraries (`uses:` for googletest, cmocka, cJSON), rules `main-stack` and `<sys/queue.h>`, `enable_testing()` for libogg 1.3.6, cmake/ctest test steps counted as not runnable, expat's `/dev/urandom` and 900 s limit. nng 2.1.0 stays at 3/64: [docs/qnx-reports/pipe-pollhup.md](docs/qnx-reports/pipe-pollhup.md) |
 | 9 (17 libraries re-run, x86_64) | 59/62 | 1749/1804 | each test program's own case count recorded (googletest, Catch2, doctest, cmocka, Unity, TAP, mbedtls, libcheck, pugixml); nng with our upstream fix (PR #2420): 3/64 to 59/64; open62541's unit tests turned on, with the check library ported for them and the `stub-optional-lib` rule: none built to 130/146; logs `campaign-depth*-x86.log`. Numbers as `scripts/ports_csv.py` prints them after the re-runs |
+| 10 (the same 17 libraries, aarch64 on QEMU) | 59/62 | 1728/1788 | the same re-run on aarch64: nng with our upstream fix 3/64 to 56/64; open62541's unit tests none built to 129/146; per-case counts recorded; log `campaign-depth-a64.log` |
 
 Runs 6 and 7 count tests the way the campaign script did on the day. Run 6 counted libraries whose suite
 registered no tests as "tests ran". Since run 7, the summary and the headline count only libraries with at

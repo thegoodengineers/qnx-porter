@@ -3,6 +3,7 @@
   "url": "https://github.com/DaveGamble/cJSON.git",
   "version": "v1.7.19",
   "commit": "c859b25da02955fef659d658b8f324b5cde87be3",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "aarch64le",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 1,
   "tests_passed": 19,
   "tests_total": 19,
+  "cases_passed": 153,
+  "cases_total": 153,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,12 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 3.6,
+  "linux_interfaces": null,
+  "minutes": 3.0,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-14T05:25:48+00:00"
+  "hangs": [],
+  "finished": "2026-12-06T11:59:21+00:00"
 }

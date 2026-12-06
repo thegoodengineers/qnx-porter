@@ -1,18 +1,16 @@
 $ ctest --show-only=json-v1 (in /home/chirag/qnx-porter/ports-aarch64le/libuv/work/build); every test command runs on root@172.31.1.12 over ssh
 FAIL  uv_test (exit 36); its own subtests (TAP): 395 ok, 35 not ok, 40 skipped
-      not ok: platform_output, fs_chown, fs_write_alotof_bufs_with_offset, handle_fileno, ipc_send_recv_pipe, ipc_send_recv_pipe_inprocess, ipc_send_recv_tcp_inprocess, pipe_bind_error_addrinuse, pipe_bind_error_addrinuse_pending_instances, pipe_bind_error_addrnotavail, pipe_bind_error_inval, pipe_connect_bad_name, pipe_connect_close_multiple, pipe_connect_multiple, pipe_connect_on_prepare, pipe_connect_to_file, pipe_getsockname, pipe_getsockname_long_path, pipe_pending_instances, pipe_ping_pong, pipe_ping_pong_vec, pipe_ref3, pipe_ref4, pipe_server_close, pipe_set_chmod, pipe_write_cancel_ipc, shutdown_close_pipe, spawn_detached, tcp6_ping_pong, tcp_ping_pong, tcp_ping_pong_vec, tcp_writealot, tty_pty_partial, udp_mmsg, udp_multicast_join
+      not ok: platform_output, fs_chown, fs_write_alotof_bufs_with_offset, handle_fileno, ipc_send_recv_pipe, ipc_send_recv_pipe_inprocess, ipc_send_recv_tcp_inprocess, pipe_bind_error_addrinuse, pipe_bind_error_addrinuse_pending_instances, pipe_bind_error_addrnotavail, pipe_bind_error_inval, pipe_connect_bad_name, pipe_connect_close_multiple, pipe_connect_multiple, pipe_connect_on_prepare, pipe_connect_to_file, pipe_getsockname, pipe_getsockname_long_path, pipe_pending_instances, pipe_ping_pong, pipe_ping_pong_vec, pipe_ref3, pipe_ref4, pipe_server_close, pipe_set_chmod, pipe_write_cancel_ipc, shutdown_close_pipe, spawn_detached, tcp6_ping_pong, tcp6_ping_pong_vec, tcp_ping_pong, tcp_writealot, tty_pty_partial, udp_mmsg, udp_multicast_join
+    # PONG 750
     # PING
-    # PONG 781
+    # PONG 751
     # PING
-    # PONG 782
+    # PONG 752
     # PING
-    # PONG 783
+    # PONG 753
     # PING
-    # PONG 784
-    # PING
-    # PONG 785
-    # PING
-    # POok 345 - tcp_read_stop
+    # PONG 754
+    # PINGok 345 - tcp_read_stop
     ok 346 - tcp_read_stop_start
     ok 347 - tcp_ref
     ok 348 - tcp_ref2
@@ -37,7 +35,9 @@ FAIL  uv_test (exit 36); its own subtests (TAP): 395 ok, 35 not ok, 40 skipped
     not ok 367 - tcp_writealot
     # timeout
     # Output from process `tcp_writealot`:
-    # uv_write error: EPIPE - Output from process `tcp_writealot`: (no output)
+    # uv_write error: EPIPE - broken pipe
+    # uv_write error: EPIPE - broken pipe
+    # uv_write error: EPIPE - broken pipeOutput from process `tcp_writealot`: (no output)
     ok 368 - test_macros
     ok 369 - thread_affinity
     ok 370 - thread_create
@@ -151,19 +151,19 @@ FAIL  uv_test (exit 36); its own subtests (TAP): 395 ok, 35 not ok, 40 skipped
     ok 470 - we_get_signals
     ok 471 - we_get_signals_mixed
     ok 472 - wtf8
-FAIL  uv_test_a (exit 36); its own subtests (TAP): 396 ok, 34 not ok, 40 skipped
+FAIL  uv_test_a (exit 36); its own subtests (TAP): 394 ok, 34 not ok, 40 skipped
       not ok: platform_output, fs_chown, fs_write_alotof_bufs_with_offset, handle_fileno, ipc_send_recv_pipe, ipc_send_recv_pipe_inprocess, ipc_send_recv_tcp_inprocess, pipe_bind_error_addrinuse, pipe_bind_error_addrinuse_pending_instances, pipe_bind_error_addrnotavail, pipe_bind_error_inval, pipe_connect_bad_name, pipe_connect_close_multiple, pipe_connect_multiple, pipe_connect_on_prepare, pipe_connect_to_file, pipe_getsockname, pipe_getsockname_long_path, pipe_pending_instances, pipe_ping_pong, pipe_ping_pong_vec, pipe_ref3, pipe_ref4, pipe_server_close, pipe_set_chmod, pipe_write_cancel_ipc, shutdown_close_pipe, spawn_detached, tcp6_ping_pong, tcp_ping_pong, tcp_writealot, tty_pty_partial, udp_mmsg, udp_multicast_join
     # PING
-    # PONG 719
+    # PONG 742
     # PING
-    # PONG 720
+    # PONG 743
     # PING
-    # PONG 721
+    # PONG 744
     # PING
-    # PONG 722
+    # PONG 745
     # PING
-    # PONG 723
-    ok 345 - tcp_read_stop
+    # PONG 746
+    # PINok 345 - tcp_read_stop
     ok 346 - tcp_read_stop_start
     ok 347 - tcp_ref
     ok 348 - tcp_ref2
@@ -189,7 +189,7 @@ FAIL  uv_test_a (exit 36); its own subtests (TAP): 396 ok, 34 not ok, 40 skipped
     # timeout
     # Output from process `tcp_writealot`:
     # uv_write error: EPIPE - broken pipe
-    # uOutput from process `tcp_writealot`: (no output)
+    # uvOutput from process `tcp_writealot`: (no output)
     ok 368 - test_macros
     ok 369 - thread_affinity
     ok 370 - thread_create
@@ -239,7 +239,7 @@ FAIL  uv_test_a (exit 36); its own subtests (TAP): 396 ok, 34 not ok, 40 skipped
     ok 414 - tty_file
     ok 415 - tty_pty
     not ok 416 - tty_pty_partial
-    # exit code 134
+    # timeout
     # Output from process `tty_pty_partial`:
     # Assertion failed in /home/chirag/qnx-porter/ports-aarch64le/libuv/work/src/test/test-tty.c on line 533: `uv_tty_init(&loop, &master_tty, master_fd, 0)` okay (error: -22)
     ok 417 - udp_alloc_cb_fail

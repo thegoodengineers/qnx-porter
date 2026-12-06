@@ -31,14 +31,15 @@ on a QNX 8.0 target.
   through QNX's `on -u`, and QNX's `timeout` caps each test.
 - **Results** (README headline, written by `scripts/ports_csv.py`):
 
-  > aarch64le: 58 of 61 libraries built for QNX 8.0; 1546 of 1642 of their own tests passed on a QNX 8.0 target
-  > (43 libraries with tests that ran); 32 patches, 32 by rules (29 of the 31 libraries oss.qnx.com does not
-  > list built); x86_64: 58 of 61 libraries built for QNX 8.0; 1563 of 1658 of their own tests passed on a QNX
-  > 8.0 target (43 libraries with tests that ran); 31 patches, 31 by rules (29 of the 31 libraries oss.qnx.com
-  > does not list built).
+  > aarch64le: 59 of 62 libraries built for QNX 8.0; 1728 of 1788 of their own tests passed on a QNX 8.0 target
+  > (44 libraries with tests that ran; 53963 of 54248 individual test cases); 35 patches, 35 by rules (28 of the
+  > 30 libraries oss.qnx.com does not list built); x86_64: 59 of 62 libraries built for QNX 8.0; 1749 of 1804 of
+  > their own tests passed on a QNX 8.0 target (44 libraries with tests that ran; 53993 of 54271 individual test
+  > cases); 34 patches, 34 by rules (28 of the 30 libraries oss.qnx.com does not list built).
 
   Both architectures are at the newest release tag of each library. For example, on x86_64
-  mbedtls 4.2.0 passed 148/148 of its tests on QNX and json-c 0.19 28/28 (`results/ports.csv`).
+  mbedtls 4.2.0 passed 148/148 of its tests on QNX and json-c 0.19 28/28 (`results/ports.csv`). open62541 1.5.10 passes
+  130/146 of its unit-test programs on x86_64, and nng 2.1.0 59/64 with our upstream fix applied.
 - **Crash triage from QNX core dumps.** When a test crashes on the target, the core is copied back and read
   with the SDP's own gdb. A `printf("%s", NULL)`, which glibc prints as `(null)` and QNX's libc faults on, is
   fixed by a rule, and the fix stays only if more tests pass. json-c, libconfig, tinyxml2 and capstone now pass.

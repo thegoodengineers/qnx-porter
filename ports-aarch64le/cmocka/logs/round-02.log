@@ -172,249 +172,249 @@ $ cmake -S /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/src -B /home/chir
 -- Generating done
 -- Build files have been written to: /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/build
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/build -j 2 -- -k
-Consolidate compiler generated dependencies of target cmocka-static
 Consolidate compiler generated dependencies of target cmocka
+Consolidate compiler generated dependencies of target cmocka-static
 [  1%] Building C object src/CMakeFiles/cmocka-static.dir/cmocka.c.o
-[  1%] Building C object src/CMakeFiles/cmocka.dir/cmocka.c.o
-[  2%] Linking C static library libcmocka-static.a
+[  0%] Building C object src/CMakeFiles/cmocka.dir/cmocka.c.o
+[  1%] Linking C static library libcmocka-static.a
 [  2%] Linking C static library libcmocka.a
 [  2%] Built target cmocka-static
 [  2%] Built target cmocka
-Consolidate compiler generated dependencies of target calculator_test
 Consolidate compiler generated dependencies of target calculator
 [  3%] Building C object example/CMakeFiles/calculator.dir/calculator.c.o
-[  3%] Building C object example/CMakeFiles/calculator_test.dir/calculator.c.o
-[  4%] Linking C executable calculator
-[  4%] Built target calculator
-[  5%] Building C object example/CMakeFiles/calculator_test.dir/calculator_test.c.o
+[  4%] Building C object tests/CMakeFiles/test_alloc.dir/test_alloc.c.o
+[  4%] Linking C executable test_alloc
+[  5%] Linking C executable calculator
+[  5%] Built target test_alloc
+[  5%] Built target calculator
+[  5%] Building C object tests/CMakeFiles/test_buffer.dir/test_buffer.c.o
+[  6%] Building C object tests/CMakeFiles/test_expect_check.dir/test_expect_check.c.o
+[  7%] Linking C executable test_expect_check
+[  7%] Built target test_expect_check
+[  7%] Building C object tests/CMakeFiles/test_expect_check_old_api.dir/test_expect_check_old_api.c.o
+[  8%] Linking C executable test_expect_check_old_api
+[  8%] Built target test_expect_check_old_api
+[  9%] Building C object tests/CMakeFiles/test_expect_check_old_api_fail.dir/test_expect_check_old_api_fail.c.o
+[  9%] Linking C executable test_expect_check_old_api_fail
+[  9%] Built target test_expect_check_old_api_fail
+[ 10%] Building C object tests/CMakeFiles/test_expect_check_new_api.dir/test_expect_check_new_api.c.o
+[ 10%] Linking C executable test_expect_check_new_api
+[ 10%] Built target test_expect_check_new_api
+[ 11%] Building C object tests/CMakeFiles/test_expect_check_new_api_fail.dir/test_expect_check_new_api_fail.c.o
+[ 12%] Linking C executable test_expect_check_new_api_fail
+[ 12%] Built target test_expect_check_new_api_fail
+[ 12%] Building C object tests/CMakeFiles/test_expect_u_int_in_set.dir/test_expect_u_int_in_set.c.o
+[ 13%] Linking C executable test_expect_u_int_in_set
+[ 13%] Built target test_expect_u_int_in_set
+[ 13%] Building C object tests/CMakeFiles/test_expect_u_int_not_in_set.dir/test_expect_u_int_not_in_set.c.o
+[ 14%] Linking C executable test_expect_u_int_not_in_set
+[ 14%] Built target test_expect_u_int_not_in_set
+[ 15%] Building C object tests/CMakeFiles/test_expect_value.dir/test_expect_value.c.o
+[ 15%] Linking C executable test_expect_value
+[ 15%] Built target test_expect_value
+[ 15%] Building C object tests/CMakeFiles/test_expect_check_fail.dir/test_expect_check_fail.c.o
+[ 16%] Linking C executable test_expect_check_fail
+[ 16%] Built target test_expect_check_fail
+[ 17%] Building C object tests/CMakeFiles/test_expect_in_range.dir/test_expect_in_range.c.o
+[ 18%] Linking C executable test_expect_in_range
+[ 18%] Built target test_expect_in_range
+[ 19%] Building C object tests/CMakeFiles/test_group_setup_assert.dir/test_group_setup_assert.c.o
+[ 20%] Linking C executable test_group_setup_assert
+[ 20%] Built target test_group_setup_assert
+[ 20%] Building C object tests/CMakeFiles/test_group_setup_fail.dir/test_group_setup_fail.c.o
+[ 21%] Linking C executable test_group_setup_fail
+[ 21%] Built target test_group_setup_fail
+[ 22%] Building C object tests/CMakeFiles/test_fixtures.dir/test_fixtures.c.o
+[ 23%] Linking C executable test_fixtures
+[ 23%] Built target test_fixtures
+[ 24%] Building C object tests/CMakeFiles/test_group_fixtures.dir/test_group_fixtures.c.o
+[ 24%] Linking C executable test_group_fixtures
+[ 25%] Linking C executable test_buffer
+[ 25%] Built target test_group_fixtures
+[ 25%] Built target test_buffer
+[ 25%] Building C object tests/CMakeFiles/test_groups.dir/test_groups.c.o
+[ 25%] Building C object tests/CMakeFiles/test_float_macros.dir/test_float_macros.c.o
+[ 26%] Linking C executable test_groups
+[ 27%] Linking C executable test_float_macros
+[ 27%] Built target test_groups
+[ 27%] Built target test_float_macros
+[ 28%] Building C object tests/CMakeFiles/test_double_macros.dir/test_double_macros.c.o
+[ 29%] Building C object tests/CMakeFiles/test_assert_double_float.dir/test_assert_double_float.c.o
+[ 29%] Linking C executable test_double_macros
+[ 30%] Linking C executable test_assert_double_float
+[ 30%] Built target test_double_macros
+[ 30%] Built target test_assert_double_float
+[ 30%] Building C object tests/CMakeFiles/test_assert_double_float_fail.dir/test_assert_double_float_fail.c.o
+[ 31%] Building C object tests/CMakeFiles/test_assert_true.dir/test_assert_true.c.o
+[ 32%] Linking C executable test_assert_double_float_fail
+[ 32%] Linking C executable test_assert_true
+[ 32%] Built target test_assert_double_float_fail
+[ 32%] Built target test_assert_true
+[ 33%] Building C object tests/CMakeFiles/test_assert_true_fail.dir/test_assert_true_fail.c.o
+[ 33%] Building C object tests/CMakeFiles/test_assert_false.dir/test_assert_false.c.o
+[ 34%] Linking C executable test_assert_true_fail
+[ 35%] Linking C executable test_assert_false
+[ 35%] Built target test_assert_true_fail
+[ 35%] Built target test_assert_false
+[ 36%] Building C object tests/CMakeFiles/test_assert_false_fail.dir/test_assert_false_fail.c.o
+[ 36%] Building C object tests/CMakeFiles/test_assert_macros.dir/test_assert_macros.c.o
+[ 36%] Linking C executable test_assert_false_fail
+[ 37%] Linking C executable test_assert_macros
+[ 37%] Built target test_assert_false_fail
+[ 37%] Built target test_assert_macros
+[ 38%] Building C object tests/CMakeFiles/test_assert_macros_fail.dir/test_assert_macros_fail.c.o
+[ 39%] Building C object tests/CMakeFiles/test_assert_memory.dir/test_assert_memory.c.o
+[ 39%] Linking C executable test_assert_macros_fail
+[ 40%] Linking C executable test_assert_memory
+[ 40%] Built target test_assert_macros_fail
+[ 40%] Built target test_assert_memory
+[ 40%] Building C object tests/CMakeFiles/test_assert_memory_fail.dir/test_assert_memory_fail.c.o
+[ 40%] Building C object tests/CMakeFiles/test_assert_ptr.dir/test_assert_ptr.c.o
+[ 41%] Linking C executable test_assert_memory_fail
+[ 42%] Linking C executable test_assert_ptr
+[ 42%] Built target test_assert_memory_fail
+[ 43%] Building C object tests/CMakeFiles/test_assert_ptr_fail.dir/test_assert_ptr_fail.c.o
+[ 43%] Built target test_assert_ptr
+[ 44%] Building C object tests/CMakeFiles/test_assert_ptr_msg.dir/test_assert_ptr_msg.c.o
+[ 44%] Linking C executable test_assert_ptr_fail
+[ 45%] Linking C executable test_assert_ptr_msg
+[ 45%] Built target test_assert_ptr_fail
+[ 45%] Built target test_assert_ptr_msg
+[ 45%] Building C object tests/CMakeFiles/test_assert_ptr_msg_fail.dir/test_assert_ptr_msg_fail.c.o
+[ 46%] Building C object tests/CMakeFiles/test_assert_funcptr.dir/test_assert_funcptr.c.o
+[ 47%] Linking C executable test_assert_ptr_msg_fail
+[ 48%] Linking C executable test_assert_funcptr
+[ 48%] Built target test_assert_ptr_msg_fail
+[ 48%] Building C object tests/CMakeFiles/test_assert_u_int.dir/test_assert_u_int.c.o
+[ 48%] Built target test_assert_funcptr
+[ 49%] Building C object tests/CMakeFiles/test_assert_u_int_fail.dir/test_assert_u_int_fail.c.o
+[ 50%] Linking C executable test_assert_u_int
+[ 50%] Linking C executable test_assert_u_int_fail
+[ 50%] Built target test_assert_u_int
+[ 51%] Building C object tests/CMakeFiles/test_assert_range.dir/test_assert_range.c.o
+[ 51%] Built target test_assert_u_int_fail
+[ 52%] Building C object tests/CMakeFiles/test_assert_range_fail.dir/test_assert_range_fail.c.o
+[ 52%] Linking C executable test_assert_range
+[ 53%] Linking C executable test_assert_range_fail
+[ 53%] Built target test_assert_range
+[ 53%] Built target test_assert_range_fail
+[ 53%] Building C object tests/CMakeFiles/test_assert_set.dir/test_assert_set.c.o
+[ 54%] Building C object tests/CMakeFiles/test_assert_set_fail.dir/test_assert_set_fail.c.o
+[ 54%] Linking C executable test_assert_set_fail
+[ 54%] Built target test_assert_set_fail
+[ 55%] Linking C executable test_assert_set
+[ 56%] Building C object tests/CMakeFiles/test_basics.dir/test_basics.c.o
+[ 56%] Built target test_assert_set
+[ 57%] Building C object tests/CMakeFiles/test_has_mock.dir/test_has_mock.c.o
+[ 58%] Linking C executable test_basics
+[ 58%] Built target test_basics
+[ 59%] Building C object tests/CMakeFiles/test_log.dir/test_log.c.o
+[ 59%] Linking C executable test_has_mock
+[ 59%] Built target test_has_mock
+[ 59%] Building C object tests/CMakeFiles/test_skip.dir/test_skip.c.o
+[ 60%] Linking C executable test_skip
+[ 60%] Built target test_skip
+[ 61%] Building C object tests/CMakeFiles/test_stop.dir/test_stop.c.o
+[ 62%] Linking C executable test_stop
+[ 62%] Built target test_stop
+[ 62%] Building C object tests/CMakeFiles/test_stop_fail.dir/test_stop_fail.c.o
+[ 63%] Linking C executable test_stop_fail
+[ 63%] Built target test_stop_fail
+[ 64%] Building C object tests/CMakeFiles/test_strmatch.dir/test_strmatch.c.o
+[ 65%] Linking C executable test_log
+[ 65%] Built target test_log
+[ 65%] Building C object tests/CMakeFiles/test_strreplace.dir/test_strreplace.c.o
+[ 66%] Linking C executable test_strmatch
+[ 66%] Built target test_strmatch
+[ 67%] Building C object tests/CMakeFiles/test_setup_fail.dir/test_setup_fail.c.o
+[ 68%] Linking C executable test_setup_fail
+[ 68%] Built target test_setup_fail
+[ 69%] Building C object tests/CMakeFiles/test_ordering.dir/test_ordering.c.o
+[ 69%] Linking C executable test_ordering
+[ 69%] Built target test_ordering
+[ 70%] Building C object tests/CMakeFiles/test_ordering_fail.dir/test_ordering_fail.c.o
+[ 71%] Linking C executable test_ordering_fail
+[ 71%] Built target test_ordering_fail
+[ 71%] Building C object tests/CMakeFiles/test_returns.dir/test_returns.c.o
+[ 72%] Linking C executable test_returns
+[ 72%] Built target test_returns
+[ 73%] Building C object tests/CMakeFiles/test_returns_fail.dir/test_returns_fail.c.o
+[ 73%] Linking C executable test_returns_fail
+[ 73%] Built target test_returns_fail
+[ 73%] Building C object tests/CMakeFiles/test_set_parameter.dir/test_set_parameter.c.o
+[ 74%] Linking C executable test_set_parameter
+[ 74%] Built target test_set_parameter
+[ 75%] Building C object tests/CMakeFiles/test_set_parameter_fail.dir/test_set_parameter_fail.c.o
+[ 75%] Linking C executable test_set_parameter_fail
+[ 75%] Built target test_set_parameter_fail
+[ 76%] Building C object tests/CMakeFiles/test_set_errno.dir/test_set_errno.c.o
+[ 76%] Linking C executable test_set_errno
+[ 76%] Built target test_set_errno
+[ 77%] Building C object tests/CMakeFiles/test_set_errno_fail.dir/test_set_errno_fail.c.o
+[ 78%] Linking C executable test_set_errno_fail
+[ 78%] Built target test_set_errno_fail
+[ 79%] Building C object tests/CMakeFiles/test_string.dir/test_string.c.o
+[ 79%] Linking C executable test_string
+[ 79%] Built target test_string
+[ 80%] Building C object tests/CMakeFiles/test_wildcard.dir/test_wildcard.c.o
+[ 81%] Linking C executable test_wildcard
+[ 81%] Built target test_wildcard
+[ 82%] Building C object tests/CMakeFiles/test_skip_filter.dir/test_skip_filter.c.o
+[ 83%] Linking C executable test_strreplace
+[ 83%] Linking C executable test_skip_filter
+[ 83%] Built target test_strreplace
+[ 83%] Built target test_skip_filter
+[ 84%] Building C object tests/CMakeFiles/test_skip_filter_env.dir/test_skip_filter_env.c.o
+[ 84%] Building C object tests/CMakeFiles/test_mock_exit.dir/test_mock_exit.c.o
+[ 84%] Linking C executable test_skip_filter_env
+[ 85%] Linking C executable test_mock_exit
+[ 85%] Built target test_skip_filter_env
+[ 85%] Built target test_mock_exit
+[ 87%] Building C object tests/CMakeFiles/test_tap14.dir/test_tap14.c.o
+[ 87%] Building C object tests/CMakeFiles/test_exception_handler.dir/test_exception_handler.c.o
+[ 87%] Linking C executable test_exception_handler
+[ 87%] Linking C executable test_tap14
+[ 87%] Built target test_exception_handler
+Consolidate compiler generated dependencies of target calculator_test
+[ 87%] Built target test_tap14
+[ 87%] Building C object example/CMakeFiles/calculator_test.dir/calculator.c.o
 Consolidate compiler generated dependencies of target simple_test
-[  5%] Building C object example/CMakeFiles/simple_test.dir/simple_test.c.o
-[  6%] Linking C executable simple_test
-[  6%] Built target simple_test
+[ 87%] Building C object example/CMakeFiles/simple_test.dir/simple_test.c.o
+[ 88%] Linking C executable simple_test
+[ 88%] Built target simple_test
 Consolidate compiler generated dependencies of target assert_macro_test
-[  6%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro.c.o
-[  7%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro_test.c.o
-[  8%] Linking C executable calculator_test
-[  8%] Linking C executable assert_macro_test
-[  8%] Built target calculator_test
+[ 88%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro.c.o
+[ 89%] Building C object example/CMakeFiles/calculator_test.dir/calculator_test.c.o
+[ 90%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro_test.c.o
+[ 90%] Linking C executable assert_macro_test
+[ 90%] Built target assert_macro_test
 Consolidate compiler generated dependencies of target assert_module_test
-[  9%] Building C object example/CMakeFiles/assert_module_test.dir/assert_module.c.o
-[  9%] Built target assert_macro_test
+[ 91%] Building C object example/CMakeFiles/assert_module_test.dir/assert_module.c.o
+[ 92%] Building C object example/CMakeFiles/assert_module_test.dir/assert_module_test.c.o
+[ 93%] Linking C executable calculator_test
+[ 93%] Linking C executable assert_module_test
+[ 93%] Built target calculator_test
 Consolidate compiler generated dependencies of target set_parameters_test
-[ 10%] Building C object example/CMakeFiles/set_parameters_test.dir/set_parameters.c.o
-[ 11%] Building C object example/CMakeFiles/assert_module_test.dir/assert_module_test.c.o
-[ 11%] Linking C executable assert_module_test
-[ 12%] Linking C executable set_parameters_test
-[ 12%] Built target set_parameters_test
-[ 12%] Built target assert_module_test
+[ 93%] Built target assert_module_test
+[ 94%] Building C object example/CMakeFiles/set_parameters_test.dir/set_parameters.c.o
 Consolidate compiler generated dependencies of target set_errno_tests
+[ 95%] Building C object example/CMakeFiles/set_errno_tests.dir/set_errno.c.o
+[ 96%] Linking C executable set_parameters_test
+[ 96%] Linking C executable set_errno_tests
+[ 96%] Built target set_parameters_test
+[ 96%] Built target set_errno_tests
 Consolidate compiler generated dependencies of target output_override_test
-[ 13%] Building C object example/CMakeFiles/set_errno_tests.dir/set_errno.c.o
-[ 13%] Building C object example/CMakeFiles/output_override_test.dir/output_override_test.c.o
-[ 14%] Linking C executable output_override_test
-[ 14%] Linking C executable set_errno_tests
-[ 14%] Built target output_override_test
-[ 14%] Built target set_errno_tests
 Consolidate compiler generated dependencies of target expect_check_data_example
+[ 96%] Building C object example/CMakeFiles/output_override_test.dir/output_override_test.c.o
+[ 97%] Building C object example/CMakeFiles/expect_check_data_example.dir/expect_check_data_example.c.o
+[ 98%] Linking C executable output_override_test
+[ 98%] Built target output_override_test
 Consolidate compiler generated dependencies of target expect_check_data_advanced
-[ 15%] Building C object example/CMakeFiles/expect_check_data_advanced.dir/expect_check_data_advanced.c.o
-[ 16%] Building C object example/CMakeFiles/expect_check_data_example.dir/expect_check_data_example.c.o
-[ 17%] Linking C executable expect_check_data_example
-[ 17%] Linking C executable expect_check_data_advanced
-[ 17%] Built target expect_check_data_example
-[ 17%] Built target expect_check_data_advanced
-[ 18%] Building C object tests/CMakeFiles/test_alloc.dir/test_alloc.c.o
-[ 18%] Building C object tests/CMakeFiles/test_buffer.dir/test_buffer.c.o
-[ 18%] Linking C executable test_alloc
-[ 18%] Built target test_alloc
-[ 19%] Building C object tests/CMakeFiles/test_expect_check.dir/test_expect_check.c.o
-[ 20%] Linking C executable test_expect_check
-[ 20%] Built target test_expect_check
-[ 20%] Building C object tests/CMakeFiles/test_expect_check_old_api.dir/test_expect_check_old_api.c.o
-[ 21%] Linking C executable test_expect_check_old_api
-[ 21%] Built target test_expect_check_old_api
-[ 22%] Building C object tests/CMakeFiles/test_expect_check_old_api_fail.dir/test_expect_check_old_api_fail.c.o
-[ 22%] Linking C executable test_expect_check_old_api_fail
-[ 22%] Built target test_expect_check_old_api_fail
-[ 23%] Building C object tests/CMakeFiles/test_expect_check_new_api.dir/test_expect_check_new_api.c.o
-[ 23%] Linking C executable test_expect_check_new_api
-[ 23%] Built target test_expect_check_new_api
-[ 24%] Building C object tests/CMakeFiles/test_expect_check_new_api_fail.dir/test_expect_check_new_api_fail.c.o
-[ 25%] Linking C executable test_expect_check_new_api_fail
-[ 25%] Built target test_expect_check_new_api_fail
-[ 25%] Building C object tests/CMakeFiles/test_expect_u_int_in_set.dir/test_expect_u_int_in_set.c.o
-[ 26%] Linking C executable test_expect_u_int_in_set
-[ 26%] Built target test_expect_u_int_in_set
-[ 26%] Building C object tests/CMakeFiles/test_expect_u_int_not_in_set.dir/test_expect_u_int_not_in_set.c.o
-[ 27%] Linking C executable test_expect_u_int_not_in_set
-[ 27%] Built target test_expect_u_int_not_in_set
-[ 28%] Building C object tests/CMakeFiles/test_expect_value.dir/test_expect_value.c.o
-[ 28%] Linking C executable test_expect_value
-[ 28%] Built target test_expect_value
-[ 28%] Building C object tests/CMakeFiles/test_expect_check_fail.dir/test_expect_check_fail.c.o
-[ 29%] Linking C executable test_expect_check_fail
-[ 29%] Built target test_expect_check_fail
-[ 30%] Building C object tests/CMakeFiles/test_expect_in_range.dir/test_expect_in_range.c.o
-[ 31%] Linking C executable test_expect_in_range
-[ 31%] Built target test_expect_in_range
-[ 32%] Building C object tests/CMakeFiles/test_group_setup_assert.dir/test_group_setup_assert.c.o
-[ 33%] Linking C executable test_group_setup_assert
-[ 33%] Built target test_group_setup_assert
-[ 33%] Building C object tests/CMakeFiles/test_group_setup_fail.dir/test_group_setup_fail.c.o
-[ 34%] Linking C executable test_group_setup_fail
-[ 34%] Built target test_group_setup_fail
-[ 35%] Building C object tests/CMakeFiles/test_fixtures.dir/test_fixtures.c.o
-[ 36%] Linking C executable test_buffer
-[ 37%] Linking C executable test_fixtures
-[ 37%] Built target test_buffer
-[ 37%] Built target test_fixtures
-[ 38%] Building C object tests/CMakeFiles/test_group_fixtures.dir/test_group_fixtures.c.o
-[ 38%] Building C object tests/CMakeFiles/test_groups.dir/test_groups.c.o
-[ 38%] Linking C executable test_group_fixtures
-[ 39%] Linking C executable test_groups
-[ 39%] Built target test_group_fixtures
-[ 39%] Built target test_groups
-[ 39%] Building C object tests/CMakeFiles/test_float_macros.dir/test_float_macros.c.o
-[ 40%] Building C object tests/CMakeFiles/test_double_macros.dir/test_double_macros.c.o
-[ 41%] Linking C executable test_float_macros
-[ 41%] Linking C executable test_double_macros
-[ 41%] Built target test_float_macros
-[ 41%] Built target test_double_macros
-[ 42%] Building C object tests/CMakeFiles/test_assert_double_float.dir/test_assert_double_float.c.o
-[ 42%] Building C object tests/CMakeFiles/test_assert_double_float_fail.dir/test_assert_double_float_fail.c.o
-[ 43%] Linking C executable test_assert_double_float
-[ 44%] Linking C executable test_assert_double_float_fail
-[ 44%] Built target test_assert_double_float
-[ 44%] Built target test_assert_double_float_fail
-[ 45%] Building C object tests/CMakeFiles/test_assert_true.dir/test_assert_true.c.o
-[ 46%] Building C object tests/CMakeFiles/test_assert_true_fail.dir/test_assert_true_fail.c.o
-[ 46%] Linking C executable test_assert_true
-[ 47%] Linking C executable test_assert_true_fail
-[ 47%] Built target test_assert_true
-[ 47%] Built target test_assert_true_fail
-[ 47%] Building C object tests/CMakeFiles/test_assert_false.dir/test_assert_false.c.o
-[ 48%] Building C object tests/CMakeFiles/test_assert_false_fail.dir/test_assert_false_fail.c.o
-[ 49%] Linking C executable test_assert_false
-[ 49%] Linking C executable test_assert_false_fail
-[ 49%] Built target test_assert_false
-[ 49%] Built target test_assert_false_fail
-[ 49%] Building C object tests/CMakeFiles/test_assert_macros.dir/test_assert_macros.c.o
-[ 50%] Building C object tests/CMakeFiles/test_assert_macros_fail.dir/test_assert_macros_fail.c.o
-[ 50%] Linking C executable test_assert_macros_fail
-[ 51%] Linking C executable test_assert_macros
-[ 51%] Built target test_assert_macros_fail
-[ 51%] Built target test_assert_macros
-[ 52%] Building C object tests/CMakeFiles/test_assert_memory_fail.dir/test_assert_memory_fail.c.o
-[ 52%] Building C object tests/CMakeFiles/test_assert_memory.dir/test_assert_memory.c.o
-[ 54%] Linking C executable test_assert_memory_fail
-[ 54%] Linking C executable test_assert_memory
-[ 54%] Built target test_assert_memory_fail
-[ 54%] Built target test_assert_memory
-[ 54%] Building C object tests/CMakeFiles/test_assert_ptr.dir/test_assert_ptr.c.o
-[ 55%] Building C object tests/CMakeFiles/test_assert_ptr_fail.dir/test_assert_ptr_fail.c.o
-[ 55%] Linking C executable test_assert_ptr_fail
-[ 56%] Linking C executable test_assert_ptr
-[ 56%] Built target test_assert_ptr
-[ 56%] Built target test_assert_ptr_fail
-[ 56%] Building C object tests/CMakeFiles/test_assert_ptr_msg_fail.dir/test_assert_ptr_msg_fail.c.o
-[ 57%] Building C object tests/CMakeFiles/test_assert_ptr_msg.dir/test_assert_ptr_msg.c.o
-[ 58%] Linking C executable test_assert_ptr_msg_fail
-[ 59%] Linking C executable test_assert_ptr_msg
-[ 59%] Built target test_assert_ptr_msg
-[ 59%] Built target test_assert_ptr_msg_fail
-[ 60%] Building C object tests/CMakeFiles/test_assert_funcptr.dir/test_assert_funcptr.c.o
-[ 60%] Building C object tests/CMakeFiles/test_assert_u_int.dir/test_assert_u_int.c.o
-[ 61%] Linking C executable test_assert_funcptr
-[ 61%] Built target test_assert_funcptr
-[ 62%] Building C object tests/CMakeFiles/test_assert_u_int_fail.dir/test_assert_u_int_fail.c.o
-[ 63%] Linking C executable test_assert_u_int
-[ 63%] Linking C executable test_assert_u_int_fail
-[ 63%] Built target test_assert_u_int
-[ 63%] Built target test_assert_u_int_fail
-[ 64%] Building C object tests/CMakeFiles/test_assert_range.dir/test_assert_range.c.o
-[ 65%] Building C object tests/CMakeFiles/test_assert_range_fail.dir/test_assert_range_fail.c.o
-[ 65%] Linking C executable test_assert_range
-[ 66%] Linking C executable test_assert_range_fail
-[ 66%] Built target test_assert_range
-[ 66%] Built target test_assert_range_fail
-[ 66%] Building C object tests/CMakeFiles/test_assert_set.dir/test_assert_set.c.o
-[ 67%] Building C object tests/CMakeFiles/test_assert_set_fail.dir/test_assert_set_fail.c.o
-[ 67%] Linking C executable test_assert_set_fail
-[ 67%] Built target test_assert_set_fail
-[ 68%] Linking C executable test_assert_set
-[ 69%] Building C object tests/CMakeFiles/test_basics.dir/test_basics.c.o
-[ 69%] Built target test_assert_set
-[ 70%] Linking C executable test_basics
-[ 71%] Building C object tests/CMakeFiles/test_has_mock.dir/test_has_mock.c.o
-[ 71%] Built target test_basics
-[ 72%] Building C object tests/CMakeFiles/test_log.dir/test_log.c.o
-[ 72%] Linking C executable test_has_mock
-[ 72%] Built target test_has_mock
-[ 72%] Building C object tests/CMakeFiles/test_skip.dir/test_skip.c.o
-[ 73%] Linking C executable test_skip
-[ 73%] Built target test_skip
-[ 74%] Building C object tests/CMakeFiles/test_stop.dir/test_stop.c.o
-[ 75%] Linking C executable test_stop
-[ 75%] Built target test_stop
-[ 75%] Building C object tests/CMakeFiles/test_stop_fail.dir/test_stop_fail.c.o
-[ 76%] Linking C executable test_stop_fail
-[ 76%] Built target test_stop_fail
-[ 77%] Building C object tests/CMakeFiles/test_strmatch.dir/test_strmatch.c.o
-[ 78%] Linking C executable test_log
-[ 78%] Built target test_log
-[ 78%] Building C object tests/CMakeFiles/test_strreplace.dir/test_strreplace.c.o
-[ 79%] Linking C executable test_strmatch
-[ 79%] Built target test_strmatch
-[ 80%] Building C object tests/CMakeFiles/test_setup_fail.dir/test_setup_fail.c.o
-[ 81%] Linking C executable test_setup_fail
-[ 81%] Built target test_setup_fail
-[ 82%] Building C object tests/CMakeFiles/test_ordering.dir/test_ordering.c.o
-[ 82%] Linking C executable test_ordering
-[ 82%] Built target test_ordering
-[ 83%] Building C object tests/CMakeFiles/test_ordering_fail.dir/test_ordering_fail.c.o
-[ 84%] Linking C executable test_ordering_fail
-[ 84%] Built target test_ordering_fail
-[ 84%] Building C object tests/CMakeFiles/test_returns.dir/test_returns.c.o
-[ 85%] Linking C executable test_returns
-[ 85%] Built target test_returns
-[ 86%] Building C object tests/CMakeFiles/test_returns_fail.dir/test_returns_fail.c.o
-[ 86%] Linking C executable test_returns_fail
-[ 86%] Built target test_returns_fail
-[ 86%] Building C object tests/CMakeFiles/test_set_parameter.dir/test_set_parameter.c.o
-[ 87%] Linking C executable test_set_parameter
-[ 87%] Built target test_set_parameter
-[ 88%] Building C object tests/CMakeFiles/test_set_parameter_fail.dir/test_set_parameter_fail.c.o
-[ 88%] Linking C executable test_set_parameter_fail
-[ 88%] Built target test_set_parameter_fail
-[ 89%] Building C object tests/CMakeFiles/test_set_errno.dir/test_set_errno.c.o
-[ 89%] Linking C executable test_set_errno
-[ 89%] Built target test_set_errno
-[ 90%] Building C object tests/CMakeFiles/test_set_errno_fail.dir/test_set_errno_fail.c.o
-[ 91%] Linking C executable test_set_errno_fail
-[ 91%] Built target test_set_errno_fail
-[ 92%] Building C object tests/CMakeFiles/test_string.dir/test_string.c.o
-[ 93%] Linking C executable test_strreplace
-[ 93%] Linking C executable test_string
-[ 93%] Built target test_string
-[ 93%] Built target test_strreplace
-[ 94%] Building C object tests/CMakeFiles/test_wildcard.dir/test_wildcard.c.o
-[ 95%] Building C object tests/CMakeFiles/test_skip_filter.dir/test_skip_filter.c.o
-[ 95%] Linking C executable test_skip_filter
-[ 96%] Linking C executable test_wildcard
-[ 96%] Built target test_wildcard
-[ 96%] Built target test_skip_filter
-[ 97%] Building C object tests/CMakeFiles/test_skip_filter_env.dir/test_skip_filter_env.c.o
-[ 97%] Building C object tests/CMakeFiles/test_mock_exit.dir/test_mock_exit.c.o
-[ 98%] Linking C executable test_mock_exit
-[ 98%] Linking C executable test_skip_filter_env
-[ 98%] Built target test_skip_filter_env
-[ 98%] Built target test_mock_exit
-[100%] Building C object tests/CMakeFiles/test_exception_handler.dir/test_exception_handler.c.o
-[100%] Building C object tests/CMakeFiles/test_tap14.dir/test_tap14.c.o
-[100%] Linking C executable test_exception_handler
-[100%] Linking C executable test_tap14
-[100%] Built target test_exception_handler
-[100%] Built target test_tap14
+[ 99%] Building C object example/CMakeFiles/expect_check_data_advanced.dir/expect_check_data_advanced.c.o
+[100%] Linking C executable expect_check_data_example
+[100%] Built target expect_check_data_example
+[100%] Linking C executable expect_check_data_advanced
+[100%] Built target expect_check_data_advanced
 /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/src/tests/test_expect_check_old_api.c: In function 'mock_test_a':
 /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/src/tests/test_expect_check_old_api.c:32:5: warning: 'cmocka_macro' is deprecated: check_expected: use check_expected_int or check_expected_uint instead [-Wdeprecated-declarations]
    32 |     check_expected(value);

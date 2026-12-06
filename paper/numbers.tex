@@ -2,7 +2,9 @@
 \makeatletter
 \newcommand{\N}[1]{\@ifundefined{num@#1}{\errmessage{paper/build.py defines no number #1}}{\csname num@#1\endcsname}}
 \expandafter\def\csname num@a-allpass-libs\endcsname{24}
-\expandafter\def\csname num@a-built\endcsname{58}
+\expandafter\def\csname num@a-built\endcsname{59}
+\expandafter\def\csname num@a-cases-passed\endcsname{53963}
+\expandafter\def\csname num@a-cases-total\endcsname{54248}
 \expandafter\def\csname num@a-crate-pass-pct\endcsname{99.6}
 \expandafter\def\csname num@a-crate-tests-passed\endcsname{2721}
 \expandafter\def\csname num@a-crate-tests-total\endcsname{2733}
@@ -11,39 +13,47 @@
 \expandafter\def\csname num@a-crates-built\endcsname{21}
 \expandafter\def\csname num@a-crates-failed-list\endcsname{nix}
 \expandafter\def\csname num@a-crates-tested\endcsname{18}
-\expandafter\def\csname num@a-distinct-rules\endcsname{16}
+\expandafter\def\csname num@a-distinct-rules\endcsname{17}
 \expandafter\def\csname num@a-equiv-list\endcsname{can-utils and libgpiod}
 \expandafter\def\csname num@a-failed\endcsname{3}
 \expandafter\def\csname num@a-failed-list\endcsname{libwebsockets}
 \expandafter\def\csname num@a-first-day\endcsname{2026-11-13}
-\expandafter\def\csname num@a-hours\endcsname{10.1}
-\expandafter\def\csname num@a-last-day\endcsname{2026-11-14}
-\expandafter\def\csname num@a-libs\endcsname{61}
+\expandafter\def\csname num@a-hours\endcsname{8.9}
+\expandafter\def\csname num@a-last-day\endcsname{2026-12-06}
+\expandafter\def\csname num@a-libs\endcsname{62}
 \expandafter\def\csname num@a-model-patches\endcsname{0}
 \expandafter\def\csname num@a-new-built\endcsname{28}
 \expandafter\def\csname num@a-new-libs\endcsname{30}
-\expandafter\def\csname num@a-notests-libs\endcsname{11}
-\expandafter\def\csname num@a-notrun-libs\endcsname{4}
-\expandafter\def\csname num@a-oss-libs\endcsname{31}
-\expandafter\def\csname num@a-pass-pct\endcsname{94.2}
+\expandafter\def\csname num@a-nng-cases-passed\endcsname{56}
+\expandafter\def\csname num@a-nng-cases-total\endcsname{64}
+\expandafter\def\csname num@a-nng-passed\endcsname{56}
+\expandafter\def\csname num@a-nng-total\endcsname{64}
+\expandafter\def\csname num@a-notests-libs\endcsname{10}
+\expandafter\def\csname num@a-notrun-libs\endcsname{5}
+\expandafter\def\csname num@a-open62541-cases-passed\endcsname{5071}
+\expandafter\def\csname num@a-open62541-cases-total\endcsname{5228}
+\expandafter\def\csname num@a-open62541-passed\endcsname{129}
+\expandafter\def\csname num@a-open62541-total\endcsname{146}
+\expandafter\def\csname num@a-oss-libs\endcsname{32}
+\expandafter\def\csname num@a-pass-pct\endcsname{96.6}
 \expandafter\def\csname num@a-patched-libs\endcsname{24}
-\expandafter\def\csname num@a-patches\endcsname{32}
+\expandafter\def\csname num@a-patches\endcsname{35}
 \expandafter\def\csname num@a-printf-null-count\endcsname{4}
 \expandafter\def\csname num@a-printf-null-libs\endcsname{capstone, json-c, libconfig and tinyxml2}
-\expandafter\def\csname num@a-rule-patches\endcsname{32}
-\expandafter\def\csname num@a-somefail-libs\endcsname{19}
+\expandafter\def\csname num@a-rule-patches\endcsname{35}
+\expandafter\def\csname num@a-somefail-libs\endcsname{20}
 \expandafter\def\csname num@a-target\endcsname{QNX qnx-porter-aarch64le 8.0.0 2026/06/05-16:21:14EDT QEMU\_virt aarch64le}
-\expandafter\def\csname num@a-tested-libs\endcsname{43}
-\expandafter\def\csname num@a-tests-failed\endcsname{96}
-\expandafter\def\csname num@a-tests-passed\endcsname{1546}
-\expandafter\def\csname num@a-tests-total\endcsname{1642}
+\expandafter\def\csname num@a-tested-libs\endcsname{44}
+\expandafter\def\csname num@a-tests-failed\endcsname{60}
+\expandafter\def\csname num@a-tests-passed\endcsname{1728}
+\expandafter\def\csname num@a-tests-total\endcsname{1788}
 \expandafter\def\csname num@a-top-rule\endcsname{link-libsocket}
-\expandafter\def\csname num@a-top-rule-count\endcsname{6}
-\expandafter\def\csname num@a-unpatched-libs\endcsname{34}
+\expandafter\def\csname num@a-top-rule-count\endcsname{7}
+\expandafter\def\csname num@a-unpatched-libs\endcsname{35}
 \expandafter\def\csname num@aarch-hang-seconds\endcsname{1800}
 \expandafter\def\csname num@aarch-only-rules\endcsname{signed-char}
 \expandafter\def\csname num@all-libs\endcsname{62}
-\expandafter\def\csname num@built-same\endcsname{58 libraries built on both architectures, 1 on only one (check)}
+\expandafter\def\csname num@built-same\endcsname{the same 59 libraries built on both architectures}
 \expandafter\def\csname num@campaign-file\endcsname{the latest upstream releases in campaign.yaml}
 \expandafter\def\csname num@cand-libs\endcsname{10}
 \expandafter\def\csname num@cand-new\endcsname{10}
@@ -94,8 +104,8 @@
 \expandafter\def\csname num@model-tries\endcsname{2}
 \expandafter\def\csname num@pugixml-strtod-fail\endcsname{7}
 \expandafter\def\csname num@pugixml-tests\endcsname{962}
-\expandafter\def\csname num@py-lines\endcsname{3365}
-\expandafter\def\csname num@pytest-count\endcsname{182}
+\expandafter\def\csname num@py-lines\endcsname{3670}
+\expandafter\def\csname num@pytest-count\endcsname{186}
 \expandafter\def\csname num@qcc-version\endcsname{12.2.0}
 \expandafter\def\csname num@qsort-bad\endcsname{480}
 \expandafter\def\csname num@qsort-calls\endcsname{2000}
@@ -168,11 +178,13 @@
 \expandafter\def\csname num@strtod-pct\endcsname{51.05}
 \expandafter\def\csname num@strtod-worst\endcsname{4}
 \expandafter\def\csname num@strtod-wrong\endcsname{51051}
-\expandafter\def\csname num@tests-passed-both\endcsname{3295}
+\expandafter\def\csname num@tests-passed-both\endcsname{3477}
 \expandafter\def\csname num@timeout-cap\endcsname{300}
 \expandafter\def\csname num@upstream-drafts\endcsname{6}
 \expandafter\def\csname num@x-allpass-libs\endcsname{25}
 \expandafter\def\csname num@x-built\endcsname{59}
+\expandafter\def\csname num@x-cases-passed\endcsname{53993}
+\expandafter\def\csname num@x-cases-total\endcsname{54271}
 \expandafter\def\csname num@x-crate-pass-pct\endcsname{99.5}
 \expandafter\def\csname num@x-crate-tests-passed\endcsname{2751}
 \expandafter\def\csname num@x-crate-tests-total\endcsname{2764}
@@ -192,8 +204,16 @@
 \expandafter\def\csname num@x-model-patches\endcsname{0}
 \expandafter\def\csname num@x-new-built\endcsname{28}
 \expandafter\def\csname num@x-new-libs\endcsname{30}
+\expandafter\def\csname num@x-nng-cases-passed\endcsname{59}
+\expandafter\def\csname num@x-nng-cases-total\endcsname{64}
+\expandafter\def\csname num@x-nng-passed\endcsname{59}
+\expandafter\def\csname num@x-nng-total\endcsname{64}
 \expandafter\def\csname num@x-notests-libs\endcsname{10}
 \expandafter\def\csname num@x-notrun-libs\endcsname{5}
+\expandafter\def\csname num@x-open62541-cases-passed\endcsname{5072}
+\expandafter\def\csname num@x-open62541-cases-total\endcsname{5228}
+\expandafter\def\csname num@x-open62541-passed\endcsname{130}
+\expandafter\def\csname num@x-open62541-total\endcsname{146}
 \expandafter\def\csname num@x-oss-libs\endcsname{32}
 \expandafter\def\csname num@x-pass-pct\endcsname{97.0}
 \expandafter\def\csname num@x-patched-libs\endcsname{23}

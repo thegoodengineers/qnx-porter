@@ -34,59 +34,59 @@ Consolidate compiler generated dependencies of target gtest
 [ 15%] Building CXX object CMakeFiles/yaml-cpp.dir/src/emitter.cpp.o
 [ 17%] Building CXX object CMakeFiles/yaml-cpp.dir/src/emitterstate.cpp.o
 [ 19%] Building CXX object CMakeFiles/yaml-cpp.dir/src/emitterutils.cpp.o
-[ 20%] Building CXX object CMakeFiles/yaml-cpp.dir/src/exceptions.cpp.o
-[ 22%] Building CXX object CMakeFiles/yaml-cpp.dir/src/exp.cpp.o
-[ 23%] Building CXX object CMakeFiles/yaml-cpp.dir/src/fptostring.cpp.o
-[ 25%] Linking CXX static library ../../../lib/libgtest.a
+[ 20%] Linking CXX static library ../../../lib/libgtest.a
+[ 22%] Building CXX object CMakeFiles/yaml-cpp.dir/src/exceptions.cpp.o
+[ 23%] Building CXX object CMakeFiles/yaml-cpp.dir/src/exp.cpp.o
+[ 25%] Building CXX object CMakeFiles/yaml-cpp.dir/src/fptostring.cpp.o
+[ 25%] Built target gtest
 [ 26%] Building CXX object CMakeFiles/yaml-cpp.dir/src/memory.cpp.o
 [ 28%] Building CXX object CMakeFiles/yaml-cpp.dir/src/node.cpp.o
 [ 30%] Building CXX object CMakeFiles/yaml-cpp.dir/src/node_data.cpp.o
-[ 30%] Built target gtest
-[ 31%] Building CXX object CMakeFiles/yaml-cpp.dir/src/nodebuilder.cpp.o
-[ 33%] Building CXX object CMakeFiles/yaml-cpp.dir/src/nodeevents.cpp.o
-[ 34%] Building CXX object CMakeFiles/yaml-cpp.dir/src/null.cpp.o
-[ 36%] Building CXX object CMakeFiles/yaml-cpp.dir/src/ostream_wrapper.cpp.o
-[ 38%] Building CXX object CMakeFiles/yaml-cpp.dir/src/parse.cpp.o
-[ 39%] Building CXX object CMakeFiles/yaml-cpp.dir/src/parser.cpp.o
-[ 41%] Building CXX object CMakeFiles/yaml-cpp.dir/src/regex_yaml.cpp.o
-[ 42%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scanner.cpp.o
-[ 44%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scanscalar.cpp.o
-[ 46%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scantag.cpp.o
-[ 47%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scantoken.cpp.o
-[ 49%] Building CXX object CMakeFiles/yaml-cpp.dir/src/simplekey.cpp.o
-[ 50%] Building CXX object CMakeFiles/yaml-cpp.dir/src/singledocparser.cpp.o
-[ 52%] Building CXX object CMakeFiles/yaml-cpp.dir/src/stream.cpp.o
-[ 53%] Building CXX object CMakeFiles/yaml-cpp.dir/src/tag.cpp.o
 Consolidate compiler generated dependencies of target gmock
-[ 55%] Building CXX object test/prefix/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
-[ 57%] Linking CXX static library libyaml-cpp.a
-[ 57%] Built target yaml-cpp
+[ 31%] Building CXX object test/prefix/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[ 33%] Building CXX object CMakeFiles/yaml-cpp.dir/src/nodebuilder.cpp.o
+[ 34%] Building CXX object CMakeFiles/yaml-cpp.dir/src/nodeevents.cpp.o
+[ 36%] Building CXX object CMakeFiles/yaml-cpp.dir/src/null.cpp.o
+[ 38%] Building CXX object CMakeFiles/yaml-cpp.dir/src/ostream_wrapper.cpp.o
+[ 39%] Building CXX object CMakeFiles/yaml-cpp.dir/src/parse.cpp.o
+[ 41%] Linking CXX static library ../../../lib/libgmock.a
+[ 41%] Built target gmock
 Consolidate compiler generated dependencies of target gtest_main
-[ 58%] Building CXX object test/prefix/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
-[ 60%] Linking CXX static library ../../../lib/libgtest_main.a
-[ 60%] Built target gtest_main
-Consolidate compiler generated dependencies of target yaml-cpp-sandbox
-[ 61%] Building CXX object util/CMakeFiles/yaml-cpp-sandbox.dir/sandbox.cpp.o
-[ 63%] Linking CXX static library ../../../lib/libgmock.a
-[ 65%] Linking CXX executable sandbox
-[ 65%] Built target gmock
-Consolidate compiler generated dependencies of target yaml-cpp-parse
-[ 66%] Building CXX object util/CMakeFiles/yaml-cpp-parse.dir/parse.cpp.o
-[ 66%] Built target yaml-cpp-sandbox
-Consolidate compiler generated dependencies of target yaml-cpp-read
-[ 68%] Building CXX object util/CMakeFiles/yaml-cpp-read.dir/read.cpp.o
-[ 69%] Linking CXX executable parse
-[ 71%] Linking CXX executable read
-[ 71%] Built target yaml-cpp-parse
-Consolidate compiler generated dependencies of target yaml-cpp-tests
-[ 73%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/binary_test.cpp.o
-[ 73%] Built target yaml-cpp-read
+[ 42%] Building CXX object test/prefix/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[ 44%] Building CXX object CMakeFiles/yaml-cpp.dir/src/parser.cpp.o
+[ 46%] Linking CXX static library ../../../lib/libgtest_main.a
+[ 46%] Built target gtest_main
+[ 47%] Building CXX object CMakeFiles/yaml-cpp.dir/src/regex_yaml.cpp.o
+[ 49%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scanner.cpp.o
+[ 50%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scanscalar.cpp.o
+[ 52%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scantag.cpp.o
+[ 53%] Building CXX object CMakeFiles/yaml-cpp.dir/src/scantoken.cpp.o
+[ 55%] Building CXX object CMakeFiles/yaml-cpp.dir/src/simplekey.cpp.o
+[ 57%] Building CXX object CMakeFiles/yaml-cpp.dir/src/singledocparser.cpp.o
+[ 58%] Building CXX object CMakeFiles/yaml-cpp.dir/src/stream.cpp.o
 Consolidate compiler generated dependencies of target gmock_main
-[ 74%] Building CXX object test/prefix/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
-[ 76%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/fptostring_test.cpp.o
-[ 77%] Linking CXX static library ../../../lib/libgmock_main.a
-[ 77%] Built target gmock_main
-[ 79%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/integration/emitter_test.cpp.o
+[ 60%] Building CXX object test/prefix/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+[ 61%] Building CXX object CMakeFiles/yaml-cpp.dir/src/tag.cpp.o
+[ 63%] Linking CXX static library ../../../lib/libgmock_main.a
+[ 63%] Built target gmock_main
+[ 65%] Linking CXX static library libyaml-cpp.a
+[ 65%] Built target yaml-cpp
+Consolidate compiler generated dependencies of target yaml-cpp-sandbox
+[ 66%] Building CXX object util/CMakeFiles/yaml-cpp-sandbox.dir/sandbox.cpp.o
+Consolidate compiler generated dependencies of target yaml-cpp-tests
+[ 68%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/binary_test.cpp.o
+[ 69%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/fptostring_test.cpp.o
+[ 71%] Linking CXX executable sandbox
+[ 71%] Built target yaml-cpp-sandbox
+Consolidate compiler generated dependencies of target yaml-cpp-parse
+[ 73%] Building CXX object util/CMakeFiles/yaml-cpp-parse.dir/parse.cpp.o
+[ 74%] Linking CXX executable parse
+[ 74%] Built target yaml-cpp-parse
+Consolidate compiler generated dependencies of target yaml-cpp-read
+[ 76%] Building CXX object util/CMakeFiles/yaml-cpp-read.dir/read.cpp.o
+[ 77%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/integration/emitter_test.cpp.o
+[ 79%] Linking CXX executable read
+[ 79%] Built target yaml-cpp-read
 [ 80%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/integration/encoding_test.cpp.o
 [ 82%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/integration/error_messages_test.cpp.o
 [ 84%] Building CXX object test/CMakeFiles/yaml-cpp-tests.dir/integration/gen_emitter_test.cpp.o
@@ -151,11 +151,11 @@ cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
 /home/chirag/qnx-porter/ports-aarch64le/yaml-cpp/work/src/test/integration/gen_emitter_test.cpp: In function 'void __static_initialization_and_destruction_0(int, int)':
 /home/chirag/qnx-porter/ports-aarch64le/yaml-cpp/work/src/test/integration/gen_emitter_test.cpp:9936:1: note: variable tracking size limit exceeded with '-fvar-tracking-assignments', retrying without
  9936 | }  // namespace YAML
       | ^
-cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated

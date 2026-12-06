@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite name="qnx-target" tests="1" failures="1" skipped="0"><testcase name="pugixml::test" classname="qnx-target"><failure message="exit 7">Test xpath_xalan_string_8 failed: "string(98.7654321012345)" does not evaluate to "98.7654321012345" in context c at /home/chirag/qnx-porter/ports-aarch64le/pugixml/work/src/tests/test_xpath_xalan_2.cpp:298
+<testsuite name="qnx-target" tests="1" failures="1" skipped="0"><testcase name="pugixml::test" classname="qnx-target"><failure message="exit 7; its own cases: 982/989 passed">Test xpath_xalan_string_8 failed: "string(98.7654321012345)" does not evaluate to "98.7654321012345" in context c at /home/chirag/qnx-porter/ports-aarch64le/pugixml/work/src/tests/test_xpath_xalan_2.cpp:298
 Test xpath_string_string failed: "string(0.5678)" does not evaluate to "0.5678" in context c at /home/chirag/qnx-porter/ports-aarch64le/pugixml/work/src/tests/test_xpath_functions.cpp:284
 Test xpath_long_numbers_stringize failed: test_xpath_string_prefix(c, str_dbl_max, str_dbl_max, 15) is false at /home/chirag/qnx-porter/ports-aarch64le/pugixml/work/src/tests/test_xpath.cpp:273
 Test xpath_long_numbers_parse failed: str_dbl_max does not evaluate to std::numeric_limits&lt;double&gt;::max() in context c at /home/chirag/qnx-porter/ports-aarch64le/pugixml/work/src/tests/test_xpath.cpp:244

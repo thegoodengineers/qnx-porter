@@ -32,22 +32,22 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/spdlog/work/build -j 2 -
 [  1%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/catch_chronometer.cpp.o
 [  2%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_analyse.cpp.o
 [  3%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_benchmark_function.cpp.o
-[  3%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_run_for_at_least.cpp.o
 [  4%] Building CXX object CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o
+[  4%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_run_for_at_least.cpp.o
 [  5%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_stats.cpp.o
+[  5%] Building CXX object CMakeFiles/spdlog.dir/src/color_sinks.cpp.o
 [  6%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generator_exception.cpp.o
 [  6%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators.cpp.o
-[  6%] Building CXX object CMakeFiles/spdlog.dir/src/color_sinks.cpp.o
-[  7%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators_random.cpp.o
-[  8%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_automake.cpp.o
-[  8%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_common_base.cpp.o
-[  9%] Building CXX object CMakeFiles/spdlog.dir/src/file_sinks.cpp.o
-[ 10%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_compact.cpp.o
-[ 11%] Building CXX object CMakeFiles/spdlog.dir/src/async.cpp.o
+[  7%] Building CXX object CMakeFiles/spdlog.dir/src/file_sinks.cpp.o
+[  8%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators_random.cpp.o
+[  9%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_automake.cpp.o
+[ 10%] Building CXX object CMakeFiles/spdlog.dir/src/async.cpp.o
+[ 10%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_common_base.cpp.o
+[ 11%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_compact.cpp.o
+[ 11%] Building CXX object CMakeFiles/spdlog.dir/src/cfg.cpp.o
 [ 12%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_console.cpp.o
-[ 12%] Building CXX object CMakeFiles/spdlog.dir/src/cfg.cpp.o
-[ 13%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_cumulative_base.cpp.o
-[ 14%] Building CXX object CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o
+[ 13%] Building CXX object CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o
+[ 14%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_cumulative_base.cpp.o
 [ 14%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_event_listener.cpp.o
 [ 15%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_helpers.cpp.o
 [ 16%] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_json.cpp.o
@@ -148,6 +148,7 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/spdlog/work/build -j 2 -
 [ 80%] Built target Catch2WithMain
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
 In file included from /home/chirag/qnx-porter/ports-aarch64le/spdlog/work/src/src/spdlog.cpp:13:
 /home/chirag/qnx-porter/ports-aarch64le/spdlog/work/src/include/spdlog/details/os-inl.h: In function 'bool spdlog::details::os::path_exists(const spdlog::filename_t&)':
 /home/chirag/qnx-porter/ports-aarch64le/spdlog/work/src/include/spdlog/details/os-inl.h:187:45: error: no matching function for call to 'stat::stat(const std::__2::basic_string<char>::value_type*, stat*)'
@@ -184,8 +185,6 @@ In file included from /home/chirag/qnx-porter/ports-aarch64le/spdlog/work/src/in
   548 | SPDLOG_INLINE bool fsync(FILE *fp) {
       |                    ^~~~~
 cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
 gmake[2]: *** [CMakeFiles/spdlog.dir/build.make:76: CMakeFiles/spdlog.dir/src/spdlog.cpp.o] Error 1
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
@@ -207,6 +206,7 @@ cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 gmake[2]: Target 'CMakeFiles/spdlog.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:134: CMakeFiles/spdlog.dir/all] Error 2
+cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated

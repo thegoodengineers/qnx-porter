@@ -1,0 +1,17 @@
+Subject: [qnx-porter 0004] add-include
+Source: deterministic rule
+Reason: `INADDR_ANY` is declared in <netinet/in.h> (that is where QNX declares it); tests/pubsub/check_pubsub_custom_state_machine.c did not include it. glibc pulls it in through other headers, QNX's libc does not.
+Error: /home/chirag/qnx-porter/ports-aarch64le/open62541/work/src/tests/pubsub/check_pubsub_custom_state_machine.c:338:41: error: 'INADDR_ANY' undeclared (first use in this function)
+---
+diff --git a/tests/pubsub/check_pubsub_custom_state_machine.c b/tests/pubsub/check_pubsub_custom_state_machine.c
+index 73e1a0b..4c807c5 100644
+--- a/tests/pubsub/check_pubsub_custom_state_machine.c
++++ b/tests/pubsub/check_pubsub_custom_state_machine.c
+@@ -23,6 +23,7 @@
+ #include <poll.h>
+ #include <unistd.h>
+ #include <fcntl.h>
++#include <netinet/in.h>  /* qnx-porter: needed on QNX */
+ 
+ #define PUBSUB_CONFIG_PUBLISH_CYCLE_MS 100
+ #define PUBSUB_CONFIG_FIELD_COUNT 10
