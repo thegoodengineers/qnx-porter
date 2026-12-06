@@ -172,6 +172,14 @@ def test_libraries_that_are_libc_on_qnx(tmp_path, lib):
     assert f.rule == "stub-lib" and f.stubs == [lib]
 
 
+def test_optional_library_the_qnx_build_was_made_without(tmp_path):
+    # the exact line from open62541 v1.5.10's test build on QNX 8.0 (ports/open62541/logs/round-02.log)
+    log = ("/home/chirag/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: cannot find -lsubunit: "
+           "No such file or directory\n")
+    [f] = run(tmp_path, {}, log)
+    assert f.rule == "stub-optional-lib" and f.stubs == ["subunit"]
+
+
 @pytest.mark.parametrize("sym,header", [("gettid", "process.h"), ("dl_iterate_phdr", "sys/link.h"),
                                         ("getopt_long", "getopt.h"), ("memalign", "malloc.h"),
                                         ("strsep", "string.h"), ("pipe2", "unistd.h")])
