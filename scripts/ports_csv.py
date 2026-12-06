@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ["library", "version", "build_system", "arch", "build_result", "tests_passed", "tests_total",
           "patches", "patches_by_rule", "patches_by_model", "rounds", "minutes", "target", "finished", "note",
-          "on_oss_qnx_com", "tests_not_runnable"]
+          "on_oss_qnx_com", "tests_not_runnable", "cases_passed", "cases_total"]
 
 
 def rows(ports: Path) -> list[dict]:
@@ -23,8 +23,12 @@ def rows(ports: Path) -> list[dict]:
         if r["arch"] == "host":
             continue  # self-tests with the host compiler are not QNX ports
         r["patches"] = r["patches_kept"]
+        # cases: what each test program reports itself (googletest, Catch2, doctest, cmocka, Unity, TAP), a program
+        # that reports none counting as one; reports from before this was recorded count programs only
+        r.setdefault("cases_passed", r["tests_passed"])
+        r.setdefault("cases_total", r["tests_total"])
         if not r["tests_ran"]:
-            r["tests_passed"] = r["tests_total"] = ""  # not run is not the same as 0 of 0
+            r["tests_passed"] = r["tests_total"] = r["cases_passed"] = r["cases_total"] = ""  # not run is not 0 of 0
         r["on_oss_qnx_com"] = "" if listed is None else ("yes" if r["library"] in listed else "no")
         nr = r.get("tests_not_runnable") or []
         r["tests_not_runnable"] = "; ".join(sorted({f"{sum(x['needs'] == n for x in nr)} need {n}"
@@ -39,6 +43,8 @@ def readme_table(data: list[dict]) -> str:
     for r in data:
         tests = ("not run" if r["tests_total"] == "" else "none built" if r["tests_total"] == 0
                  else f"{r['tests_passed']}/{r['tests_total']}")
+        if r["tests_total"] not in ("", 0) and r["cases_total"] != r["tests_total"]:
+            tests += f" ({r['cases_passed']}/{r['cases_total']} cases)"
         folder = "ports" if r["arch"] == "x86_64" else f"ports-{r['arch']}"
         lines.append(f"| [{r['library']}]({folder}/{r['library']}/REPORT.md) | {r['version']} | {r['arch']} | {r['build_result']} "
                      f"| {tests} | {r['patches']} ({r['patches_by_rule']} / {r['patches_by_model']}) "
@@ -54,7 +60,9 @@ def headline(data: list[dict]) -> str:
         tested = [r for r in rs if r["tests_total"] not in ("", 0)]
         parts.append(f"{arch}: {sum(r['build_result'] == 'built' for r in rs)} of {len(rs)} libraries built for QNX 8.0; "
                      f"{sum(r['tests_passed'] for r in tested)} of {sum(r['tests_total'] for r in tested)} of their own "
-                     f"tests passed on a QNX 8.0 target ({len(tested)} libraries with tests that ran); "
+                     f"tests passed on a QNX 8.0 target ({len(tested)} libraries with tests that ran; "
+                     f"{sum(r['cases_passed'] for r in tested)} of {sum(r['cases_total'] for r in tested)} individual "
+                     f"test cases); "
                      f"{sum(int(r['patches']) for r in rs)} patches, {sum(int(r['patches_by_rule']) for r in rs)} by rules")
         new = [r for r in rs if r.get("on_oss_qnx_com") == "no"]
         if new:

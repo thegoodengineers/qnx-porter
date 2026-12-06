@@ -46,7 +46,8 @@ def clone(url: str, tag: str, src: Path, log=print, waits=(60, 300, 900)) -> Non
 
 def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target: Target | None = None,
          max_rounds: int = 15, use_llm: bool = True, extra_args: tuple[str, ...] = (), name: str = "",
-         log=print, note: str = "", subdir: str = "", deps: list[Path] = ()) -> dict:
+         log=print, note: str = "", subdir: str = "", deps: list[Path] = (),
+         upstream_patches: list[Path] = ()) -> dict:
     t0 = time.time()
     for k in llm.USAGE:
         llm.USAGE[k] = 0
@@ -65,8 +66,16 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
         patches.git(src, "clean", "-qfdx")
     else:
         clone(url, tag, src, log)
+        # Fixes already sent upstream but not yet in this release (e.g. our own PR): applied before the port and
+        # named in the report, so they are part of the source being ported, not patches qnx-porter made.
+        for up in upstream_patches:
+            patches.git(src, "apply", str(Path(up).resolve()))
+            patches.git(src, "-c", "user.name=qnx-porter", "-c", "user.email=qnx-porter@localhost", "commit",
+                        "-qam", f"upstream patch: {Path(up).name}")
+            log(f"      upstream patch applied: {Path(up).name}")
         patches.git(src, "tag", "qnx-porter-base")
     base = patches.git(src, "rev-parse", "HEAD").strip()
+    upstream_commit = patches.git(src, "rev-parse", f"HEAD~{len(upstream_patches)}").strip()
     shutil.rmtree(bdir, ignore_errors=True)
     bdir.mkdir()
 
@@ -153,10 +162,11 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
     crashes: list[dict] = []
     not_runnable: list[dict] = []
     hangs: list[dict] = []
+    cases = (0, 0)
     if ok and target and job.test_cmd():
         uname = target.uname()
         log(f"[4/5] tests on target {target.host}:{target.port} ({uname or 'uname failed'})")
-        tests_passed, tests_total, crashes, not_runnable, hangs = _run_tests(job, target, src, bdir, work, env, logs)
+        tests_passed, tests_total, crashes, not_runnable, hangs, cases = _run_tests(job, target, src, bdir, work, env, logs)
         log(f"      {tests_passed}/{tests_total} tests passed")
         # A crash the backtrace explains mechanically gets a patch; it stays only if the re-run is better.
         crash_fixes = []
@@ -174,7 +184,7 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
                 errors.Diagnostic("crash", f"Memory fault (SIGSEGV) in {deep}, deep recursion"),
                 ldflags=[STACK_FLAG])
         if crash_fixes or stack_fix:
-            before = (tests_passed, tests_total, crashes, not_runnable, hangs)
+            before = (tests_passed, tests_total, crashes, not_runnable, hangs, cases)
             first = len(applied)
             for rel, reason, text in crash_fixes:
                 patches.write_source(src / rel, text)
@@ -187,7 +197,7 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
                 log(f"      fix {len(applied):04d} [main-stack] {stack_fix.reason}"[:200])
             rebuilt, _ = build.run(job.steps(tests=True), work, env, logs / "rebuild-after-crash-fix.log")
             if rebuilt:
-                tests_passed, tests_total, crashes, not_runnable, hangs = _run_tests(job, target, src, bdir, work, env, logs)
+                tests_passed, tests_total, crashes, not_runnable, hangs, cases = _run_tests(job, target, src, bdir, work, env, logs)
                 log(f"      after crash fixes: {tests_passed}/{tests_total} tests passed")
             if not rebuilt or tests_passed <= before[0]:
                 for p in applied[first:]:
@@ -197,7 +207,7 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
                     else:
                         patches.revert_last(src)
                     p.kept = False
-                tests_passed, tests_total, crashes, not_runnable, hangs = before
+                tests_passed, tests_total, crashes, not_runnable, hangs, cases = before
                 log("      crash fixes did not help: reverted")
     elif ok:
         log("[4/5] tests skipped: " + (note or ("no --target given" if not target
@@ -207,11 +217,13 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
     advice = None if ok else advisor.advise(blocked, src)
     patches.export_series(src, base, out)
     report = {
-        "library": name, "url": url, "version": tag or base[:12], "commit": base, "build_system": system,
+        "library": name, "url": url, "version": tag or upstream_commit[:12], "commit": upstream_commit,
+        "upstream_patches": [Path(u).name for u in upstream_patches], "build_system": system,
         "arch": arch or "host", "sdp": "QNX SDP 8.0" if arch else "none (host self-test)",
         "host": f"{platform.system()} {platform.release()}", "target": uname,
         "build_result": "built" if ok else advisor.NEEDS if advice else "failed", "rounds": rounds,
-        "tests_passed": tests_passed, "tests_total": tests_total, "tests_ran": bool(ok and target and uname),
+        "tests_passed": tests_passed, "tests_total": tests_total,
+        "cases_passed": cases[0], "cases_total": cases[1], "tests_ran": bool(ok and target and uname),
         "patches_kept": len(kept), "patches_by_rule": sum(p.source == "rule" for p in kept),
         "patches_by_model": sum(p.source == "model" for p in kept),
         "patches": [p.to_dict() for p in applied], "blocked_on": blocked, "linux_interfaces": advice,
@@ -232,7 +244,7 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
 
 
 def _run_tests(job: build.Job, target: Target, src: Path, bdir: Path, work: Path, env: dict,
-               logs: Path) -> tuple[int, int, list[dict], list[dict], list[dict]]:
+               logs: Path) -> tuple[int, int, list[dict], list[dict], list[dict], tuple[int, int]]:
     """Copy the trees to the target, run the library's tests there, and collect any core dumps."""
     if job.pretest_cmd():  # automake builds its test programs only in `make check`: build them first
         build.run([job.pretest_cmd()], work, env, logs / "tests-build.log")
@@ -247,6 +259,7 @@ def _run_tests(job: build.Job, target: Target, src: Path, bdir: Path, work: Path
         r = (ctest_on_target(target, bdir, work, job.emulator, same, logs / "tests.log", target.test_timeout)
              if job.system == "cmake" else meson_on_target(target, bdir, work, same, logs / "tests.log", target.test_timeout))
         passed, total, not_runnable, hangs = r["passed"], r["total"], r["not_runnable"], r["hangs"]
+        cases = (r.get("cases_passed", passed), r.get("cases_total", total))
     else:
         _, ttext = build.run([job.test_cmd()], work, env, logs / "tests.log")
         if job.system == "autotools":  # each test's own log has the QNX output
@@ -254,6 +267,7 @@ def _run_tests(job: build.Job, target: Target, src: Path, bdir: Path, work: Path
                              for p in sorted(bdir.rglob("*.log")) if p.name not in ("config.log", "test-suite.log"))
             (logs / "tests.log").write_text(ttext, encoding="utf-8")
         passed, total = parse_results(job.system, ttext)
+        cases = (passed, total)
     crashes = crash.collect(target, bdir, env, job.arch.triplet, work / "cores") if job.arch else []
     target.remove(trees)
     if crashes:
@@ -264,7 +278,7 @@ def _run_tests(job: build.Job, target: Target, src: Path, bdir: Path, work: Path
         (logs / "hangs.log").write_text("".join(
             f"=== {h['name']}\npidin:\n{h['pidin']}\nkernel trace, per thread:\n{h['trace']}\n\n"
             for h in hangs), encoding="utf-8")
-    return passed, total, crashes, not_runnable, hangs
+    return passed, total, crashes, not_runnable, hangs, cases
 
 
 def _fresh_toolchain(job: build.Job, bdir: Path) -> None:
@@ -378,7 +392,7 @@ def render(r: dict, job: build.Job) -> str:
 
 | | |
 |---|---|
-| Upstream | {r['url']} at `{r['version']}` (`{r['commit'][:12]}`) |
+| Upstream | {r['url']} at `{r['version']}` (`{r['commit'][:12]}`){'; upstream patches applied first: ' + ', '.join(f'`{u}`' for u in r.get('upstream_patches') or []) if r.get('upstream_patches') else ''} |
 | Build system | {r['build_system']} |
 | Toolchain | {r['sdp']}, `{job.toolchain_path().name}` in this folder |
 | Build | **{r['build_result']}** after {r['rounds']} round(s) |

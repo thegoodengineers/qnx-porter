@@ -84,7 +84,8 @@ def test_the_committed_campaign_parses_to_the_readme_headline():
     f = render.campaign(campaign_output(data))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     m = re.search(r"x86_64: (\d+) of (\d+) libraries built for QNX 8\.0; (\d+) of (\d+) of their own tests passed "
-                  r"on a QNX 8\.0 target \((\d+) libraries with tests that ran\); (\d+) patches, (\d+) by rules", readme)
+                  r"on a QNX 8\.0 target \((\d+) libraries with tests that ran[;)][^%]*?(\d+) patches, (\d+) by rules",
+                  readme)
     assert m, "README headline not found"
     assert (f["built"], f["lib"], f["ok"], f["total"], f["ran"]) == m.groups()[:5]
     assert (str(f["patches"]), str(f["by_rule"])) == m.groups()[5:]

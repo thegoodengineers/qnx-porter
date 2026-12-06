@@ -1,0 +1,6 @@
+{
+  "name": "qnx-porter (no QNX licence needed)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq cmake >/dev/null && python3 -m pip install -q -e '.[test]'",
+  "postAttachCommand": "echo 'Try: qnx-porter selftest   then   qnx-porter replay ports/mbedtls   (porting for QNX itself needs the QNX SDP 8.0: SETUP.md)'"
+}
