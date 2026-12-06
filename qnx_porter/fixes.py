@@ -65,6 +65,11 @@ SOCKET_SYMBOLS = {"socket", "bind", "connect", "listen", "accept", "accept4", "s
 # On Linux these are separate libraries; on QNX 8.0 their functions are in libc (the C Library Reference
 # lists "Library: libc" for pthread_*, clock_gettime, timer_create, shm_open, mq_open and dlopen).
 IN_LIBC = {"pthread", "rt", "dl"}
+# Libraries a project links unconditionally on Linux that the QNX build it depends on was built without: open62541's
+# tests add -lsubunit on every Unix but a few BSDs, assuming the distribution's check library uses subunit; our QNX
+# check is built without it, so nothing calls into it. An empty archive satisfies the link; if any symbol from the
+# library were really needed, the link would still fail with an undefined reference.
+UNUSED_OPTIONAL = {"subunit": "the check unit-test library's optional output protocol"}
 
 # a library typedef of (u)intptr_t that disagrees with QNX's <stdint.h> (cmocka on aarch64le)
 # a negative constant put in a plain char: an error only where char is unsigned (yaml-cpp's tests on aarch64le)
@@ -352,6 +357,11 @@ def _rule(d: Diagnostic, src: Path, flags: Flags) -> Fix | None:
     if d.kind == "missing_lib" and d.symbol in IN_LIBC:
         return Fix("stub-lib", f"-l{d.symbol} names a separate library on Linux; on QNX its functions are in "
                    f"libc. An empty lib{d.symbol}.a satisfies the link without editing the build files.",
+                   d, stubs=[d.symbol])
+    if d.kind == "missing_lib" and d.symbol in UNUSED_OPTIONAL:
+        return Fix("stub-optional-lib", f"-l{d.symbol} ({UNUSED_OPTIONAL[d.symbol]}) is linked unconditionally "
+                   f"by the build, but the QNX build of its user was made without it, so nothing calls into it. An "
+                   f"empty lib{d.symbol}.a satisfies the link; a real use would still fail as an undefined reference.",
                    d, stubs=[d.symbol])
     return None
 

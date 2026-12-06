@@ -58,6 +58,7 @@ the error; **hint** = no safe mechanical fix, the model (or a person) gets a QNX
 | 20 | `itoa()`, `ltoa()`, `utoa()` | removed from QNX 8.0 libc: use `snprintf()` | [MIG] | hint | `test_removed_itoa_gets_the_snprintf_hint` |
 | 21 | POSIX/BSD function hidden by `-std=c99` | `-D_QNX_SOURCE` | [LIB] | rule `qnx-source` | `test_header_already_included_means_a_feature_macro_hid_it` |
 | 22 | warnings promoted by `-Werror` | GCC 12 warns about more | [MIG] Toolchain | rule `no-werror` | `test_werror_and_no_repeats` |
+| 23 | `-lsubunit` linked unconditionally (open62541's tests) | Linux distributions build the check library with subunit; the QNX build of check has none, so nothing calls it | the check library's CMakeLists.txt (`HAVE_SUBUNIT` only if found) | rule `stub-optional-lib`: empty archive; a real use still fails as an undefined reference | `test_optional_library_the_qnx_build_was_made_without` |
 
 ## Not turned into rules, on purpose
 - **epoll, sendfile, timerfd, signalfd, eventfd in use:** replacing them changes how the library behaves under
