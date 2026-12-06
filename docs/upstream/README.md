@@ -1,8 +1,8 @@
 # Upstream patches and pull-request drafts
 
 Source fixes from the ports that the original projects could take. Each draft waited for a person to review
-it, sign it as themselves and open it; on 14 Nov 2026 the user sent five of them (open, under review, none
-merged), listed with their links in [`upstream/outbox/README.md`](../../upstream/outbox/README.md). Each draft folder holds the patch
+it, sign it as themselves and open it; on 14 Nov 2026 the user sent five of them (libsrtp PR #841 merged on
+5 Dec 2026; the others open), listed with their links in [`upstream/outbox/README.md`](../../upstream/outbox/README.md). Each draft folder holds the patch
 (`git format-patch` against the tag in [`campaign.yaml`](../../campaign.yaml), checked to apply there) and a
 `PR.md` with the upstream URL, the reason, verification quoted from our logs, and a title and body to paste.
 

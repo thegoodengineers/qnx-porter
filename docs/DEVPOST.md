@@ -64,9 +64,9 @@ on a QNX 8.0 target.
 - **Python on QNX, over our port.** The SDP's CPython 3.13.7 on the QNX target, with our zlib port loaded in
   place of the image's zlib, passes CPython's own `test_zlib` and `test_gzip`: 148 tests, 2 skipped, the same as
   over the image's zlib (`docs/PYTHON_ON_QNX.md`).
-- **Contributions sent upstream** (14 Nov 2026; opened, under review, none merged): the nng fix for the
-  POLLHUP hang (issue #2419, PR #2420) and its `<sys/errno.h>` include (issue #2421, PR #2422), libsrtp's test
-  shuffle (cisco/libsrtp PR #841), the googletest `fchdir()` report (issue #5170), and qnx-porter's yyjson
+- **Merged upstream:** libsrtp's test shuffle (cisco/libsrtp PR #841, merged 5 Dec 2026).
+- **Contributions sent upstream, open and under review** (sent 14 Nov 2026): the nng fix for the
+  POLLHUP hang (issue #2419, PR #2420) and its `<sys/errno.h>` include (issue #2421, PR #2422), the googletest `fchdir()` report (issue #5170), and qnx-porter's yyjson
   recipe for QNX's own qnx-ports/build-files (PR #343).
 - **No hand-typed numbers.** Every table is written by a script from the per-library reports, and CI fails if
   the README's generated sections differ from what the script writes.
@@ -221,8 +221,8 @@ submission period.
 - Run on real hardware. Every result so far is from QEMU, and the real-time numbers above mean little until
   they are measured on a board.
 - Follow the five contributions sent upstream on 14 Nov 2026 through review (nng issues #2419 and #2421 with
-  PRs #2420 and #2422, cisco/libsrtp PR #841, google/googletest issue #5170, qnx-ports/build-files PR #343 for
-  yyjson; all open, none merged), and send the drafted QNX libc reports if the team decides to.
+  PRs #2420 and #2422, google/googletest issue #5170, qnx-ports/build-files PR #343 for yyjson; libsrtp PR #841
+  is merged), and send the drafted QNX libc reports if the team decides to.
 - build-files recipes for the autotools, Meson and Make ports, which the recipe generator does not write yet.
 
 ## Built with
