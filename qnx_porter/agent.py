@@ -61,11 +61,14 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
     src, bdir = work / "src", work / "build"
 
     log(f"[1/5] fetch {url} @ {tag or 'default branch'}")
+    if (src / ".git").exists() and not patches.git(src, "tag", "-l", "qnx-porter-upstream", check=False).strip():
+        shutil.rmtree(src)  # cloned by an older qnx-porter, without the tag that marks the published release
     if (src / ".git").exists():
         patches.git(src, "reset", "-q", "--hard", "qnx-porter-base")
         patches.git(src, "clean", "-qfdx")
     else:
         clone(url, tag, src, log)
+        patches.git(src, "tag", "qnx-porter-upstream")  # the release as published, before any upstream patch
         # Fixes already sent upstream but not yet in this release (e.g. our own PR): applied before the port and
         # named in the report, so they are part of the source being ported, not patches qnx-porter made.
         for up in upstream_patches:
@@ -75,7 +78,7 @@ def port(url: str, tag: str, out_root: Path, arch: str | None = "x86_64", target
             log(f"      upstream patch applied: {Path(up).name}")
         patches.git(src, "tag", "qnx-porter-base")
     base = patches.git(src, "rev-parse", "HEAD").strip()
-    upstream_commit = patches.git(src, "rev-parse", f"HEAD~{len(upstream_patches)}").strip()
+    upstream_commit = patches.git(src, "rev-parse", "qnx-porter-upstream^{commit}").strip()
     shutil.rmtree(bdir, ignore_errors=True)
     bdir.mkdir()
 
