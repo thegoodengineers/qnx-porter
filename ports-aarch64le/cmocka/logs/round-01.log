@@ -172,8 +172,8 @@ $ cmake -S /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/src -B /home/chir
 -- Generating done
 -- Build files have been written to: /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/build
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/build -j 2 -- -k
-[  0%] Building C object src/CMakeFiles/cmocka.dir/cmocka.c.o
 [  1%] Building C object src/CMakeFiles/cmocka-static.dir/cmocka.c.o
+[  1%] Building C object src/CMakeFiles/cmocka.dir/cmocka.c.o
 [  2%] Building C object example/CMakeFiles/calculator.dir/calculator.c.o
 [  3%] Linking C executable calculator
 [  3%] Built target calculator
@@ -199,8 +199,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/build -j 2 -
 [ 13%] Linking C executable set_parameters_test
 [ 13%] Linking C executable set_errno_tests
 [ 13%] Built target set_parameters_test
-[ 13%] Building C object example/CMakeFiles/output_override_test.dir/output_override_test.c.o
 [ 13%] Built target set_errno_tests
+[ 13%] Building C object example/CMakeFiles/output_override_test.dir/output_override_test.c.o
 [ 14%] Building C object example/CMakeFiles/expect_check_data_example.dir/expect_check_data_example.c.o
 [ 15%] Linking C executable output_override_test
 [ 15%] Built target output_override_test

@@ -31,7 +31,7 @@ CMake Warning:
 
 
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/fmt/work/build -j 2 -- -k
-[  2%] Building CXX object test/gtest/CMakeFiles/gtest.dir/gmock-gtest-all.cc.o
+[  1%] Building CXX object test/gtest/CMakeFiles/gtest.dir/gmock-gtest-all.cc.o
 [  2%] Building CXX object CMakeFiles/fmt.dir/src/format.cc.o
 [  3%] Building CXX object CMakeFiles/fmt.dir/src/os.cc.o
 [  5%] Linking CXX static library libfmt.a
@@ -55,26 +55,26 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/fmt/work/build -j 2 -- -
 [ 20%] Built target test-main
 [ 22%] Building CXX object test/CMakeFiles/no-builtin-types-test.dir/no-builtin-types-test.cc.o
 [ 23%] Building CXX object test/CMakeFiles/no-builtin-types-test.dir/test-main.cc.o
-[ 24%] Building CXX object test/CMakeFiles/format-impl-test.dir/header-only-test.cc.o
-[ 25%] Building CXX object test/CMakeFiles/no-builtin-types-test.dir/gtest-extra.cc.o
-[ 27%] Building CXX object test/CMakeFiles/format-impl-test.dir/test-main.cc.o
-[ 28%] Building CXX object test/CMakeFiles/no-builtin-types-test.dir/util.cc.o
+[ 24%] Building CXX object test/CMakeFiles/no-builtin-types-test.dir/gtest-extra.cc.o
+[ 25%] Building CXX object test/CMakeFiles/format-impl-test.dir/header-only-test.cc.o
+[ 27%] Building CXX object test/CMakeFiles/no-builtin-types-test.dir/util.cc.o
+[ 28%] Building CXX object test/CMakeFiles/format-impl-test.dir/test-main.cc.o
 [ 29%] Building CXX object test/CMakeFiles/format-impl-test.dir/gtest-extra.cc.o
 [ 31%] Building CXX object test/CMakeFiles/no-builtin-types-test.dir/__/src/os.cc.o
 [ 32%] Building CXX object test/CMakeFiles/format-impl-test.dir/util.cc.o
 [ 33%] Linking CXX executable ../bin/no-builtin-types-test
-[ 35%] Building CXX object test/CMakeFiles/scan-test.dir/scan-test.cc.o
-[ 36%] Building CXX object test/CMakeFiles/format-impl-test.dir/__/src/os.cc.o
+[ 35%] Building CXX object test/CMakeFiles/format-impl-test.dir/__/src/os.cc.o
+[ 36%] Building CXX object test/CMakeFiles/scan-test.dir/scan-test.cc.o
 [ 37%] Linking CXX executable ../bin/format-impl-test
 [ 38%] Building CXX object test/CMakeFiles/std-test.dir/std-test.cc.o
 [ 40%] Building CXX object test/CMakeFiles/scan-test.dir/test-main.cc.o
 [ 41%] Building CXX object test/CMakeFiles/scan-test.dir/gtest-extra.cc.o
-[ 42%] Building CXX object test/CMakeFiles/scan-test.dir/util.cc.o
-[ 44%] Linking CXX executable ../bin/std-test
+[ 42%] Linking CXX executable ../bin/std-test
+[ 44%] Building CXX object test/CMakeFiles/scan-test.dir/util.cc.o
 [ 45%] Building CXX object test/CMakeFiles/unicode-test.dir/unicode-test.cc.o
 [ 46%] Building CXX object test/CMakeFiles/scan-test.dir/__/src/os.cc.o
-[ 48%] Linking CXX executable ../bin/scan-test
-[ 49%] Building CXX object test/CMakeFiles/unicode-test.dir/test-main.cc.o
+[ 48%] Building CXX object test/CMakeFiles/unicode-test.dir/test-main.cc.o
+[ 49%] Linking CXX executable ../bin/scan-test
 [ 50%] Building CXX object test/CMakeFiles/xchar-test.dir/xchar-test.cc.o
 [ 51%] Building CXX object test/CMakeFiles/unicode-test.dir/gtest-extra.cc.o
 [ 53%] Building CXX object test/CMakeFiles/unicode-test.dir/util.cc.o
@@ -169,7 +169,6 @@ cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
-cc: warning - lang-c++ is deprecated
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: gtest/libgtest.a(gmock-gtest-all.cc.o): in function `testing::internal::RE::~RE()':
 /home/chirag/qnx-porter/ports-aarch64le/fmt/work/src/test/gtest/gmock-gtest-all.cc:11045:(.text+0xb42c): undefined reference to `regfree'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/fmt/work/src/test/gtest/gmock-gtest-all.cc:11046:(.text+0xb434): undefined reference to `regfree'
@@ -183,6 +182,7 @@ cc: warning - lang-c++ is deprecated
 gmake[2]: *** [test/CMakeFiles/std-test.dir/build.make:100: bin/std-test] Error 1
 gmake[2]: Target 'test/CMakeFiles/std-test.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:630: test/CMakeFiles/std-test.dir/all] Error 2
+cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
@@ -238,8 +238,7 @@ cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
-/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: cc: warning - lang-c++ is deprecated
-gtest/libgtest.a(gmock-gtest-all.cc.o): in function `testing::internal::RE::~RE()':
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: gtest/libgtest.a(gmock-gtest-all.cc.o): in function `testing::internal::RE::~RE()':
 /home/chirag/qnx-porter/ports-aarch64le/fmt/work/src/test/gtest/gmock-gtest-all.cc:11045:(.text+0xb42c): undefined reference to `regfree'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/fmt/work/src/test/gtest/gmock-gtest-all.cc:11046:(.text+0xb434): undefined reference to `regfree'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: gtest/libgtest.a(gmock-gtest-all.cc.o): in function `testing::internal::RE::FullMatch(char const*, testing::internal::RE const&)':
@@ -252,6 +251,7 @@ gtest/libgtest.a(gmock-gtest-all.cc.o): in function `testing::internal::RE::~RE(
 gmake[2]: *** [test/CMakeFiles/os-test.dir/build.make:100: bin/os-test] Error 1
 gmake[2]: Target 'test/CMakeFiles/os-test.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:792: test/CMakeFiles/os-test.dir/all] Error 2
+cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated
 cc: warning - lang-c++ is deprecated

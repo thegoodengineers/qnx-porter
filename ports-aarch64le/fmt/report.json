@@ -3,6 +3,7 @@
   "url": "https://github.com/fmtlib/fmt.git",
   "version": "12.2.1",
   "commit": "208219daff58f2a7438f6931cc2ddc358acf33ef",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "aarch64le",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 2,
   "tests_passed": 20,
   "tests_total": 21,
+  "cases_passed": 569,
+  "cases_total": 571,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,12 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 21.8,
+  "linux_interfaces": null,
+  "minutes": 13.4,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-14T01:32:55+00:00"
+  "hangs": [],
+  "finished": "2026-12-06T13:27:06+00:00"
 }

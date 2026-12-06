@@ -1,75 +1,75 @@
 $ ctest --show-only=json-v1 (in /home/chirag/qnx-porter/ports-aarch64le/cmocka/work/build); every test command runs on root@172.31.1.12 over ssh
-PASS  test_alloc (exit 0)
-PASS  test_buffer (exit 0)
-PASS  test_expect_check (exit 0)
-PASS  test_expect_check_old_api (exit 0)
-PASS  test_expect_check_old_api_fail (exit 5)
-PASS  test_expect_check_new_api (exit 0)
-PASS  test_expect_check_new_api_fail (exit 8)
-PASS  test_expect_u_int_in_set (exit 0)
-PASS  test_expect_u_int_not_in_set (exit 0)
-PASS  test_expect_value (exit 0)
-PASS  test_expect_check_fail (exit 3)
-PASS  test_expect_in_range (exit 0)
-PASS  test_group_setup_assert (exit 1)
-PASS  test_group_setup_fail (exit 1)
-PASS  test_fixtures (exit 0)
-PASS  test_group_fixtures (exit 0)
-PASS  test_groups (exit 0)
-PASS  test_float_macros (exit 0)
-PASS  test_double_macros (exit 0)
-PASS  test_assert_double_float (exit 0)
-PASS  test_assert_double_float_fail (exit 4)
-PASS  test_assert_true (exit 0)
-PASS  test_assert_true_fail (exit 1)
-PASS  test_assert_false (exit 0)
-PASS  test_assert_false_fail (exit 1)
-PASS  test_assert_macros (exit 0)
-PASS  test_assert_macros_fail (exit 1)
-PASS  test_assert_memory (exit 0)
-PASS  test_assert_memory_fail (exit 1)
-PASS  test_assert_ptr (exit 0)
-PASS  test_assert_ptr_fail (exit 4)
-PASS  test_assert_ptr_msg (exit 0)
-PASS  test_assert_ptr_msg_fail (exit 4)
-PASS  test_assert_funcptr (exit 0)
-PASS  test_assert_u_int (exit 0)
-PASS  test_assert_u_int_fail (exit 4)
-PASS  test_assert_range (exit 0)
-PASS  test_assert_range_fail (exit 12)
-PASS  test_assert_set (exit 0)
-PASS  test_assert_set_fail (exit 7)
-PASS  test_basics (exit 0)
-PASS  test_has_mock (exit 0)
-PASS  test_log (exit 0)
-PASS  test_skip (exit 0)
-PASS  test_stop (exit 0)
+PASS  test_alloc (exit 0); its own cases: 4/4 passed
+PASS  test_buffer (exit 0); its own cases: 1/1 passed
+PASS  test_expect_check (exit 0); its own cases: 30/30 passed
+PASS  test_expect_check_old_api (exit 0); its own cases: 10/10 passed
+PASS  test_expect_check_old_api_fail (exit 5); its own cases: 0/0 passed
+PASS  test_expect_check_new_api (exit 0); its own cases: 16/16 passed
+PASS  test_expect_check_new_api_fail (exit 8); its own cases: 0/0 passed
+PASS  test_expect_u_int_in_set (exit 0); its own cases: 3/3 passed
+PASS  test_expect_u_int_not_in_set (exit 0); its own cases: 2/2 passed
+PASS  test_expect_value (exit 0); its own cases: 14/14 passed
+PASS  test_expect_check_fail (exit 3); its own cases: 0/0 passed
+PASS  test_expect_in_range (exit 0); its own cases: 16/16 passed
+PASS  test_group_setup_assert (exit 1); its own cases: 0/0 passed
+PASS  test_group_setup_fail (exit 1); its own cases: 0/0 passed
+PASS  test_fixtures (exit 0); its own cases: 8/8 passed
+PASS  test_group_fixtures (exit 0); its own cases: 3/3 passed
+PASS  test_groups (exit 0); its own cases: 1/1 passed
+PASS  test_float_macros (exit 0); its own cases: 1/1 passed
+PASS  test_double_macros (exit 0); its own cases: 1/1 passed
+PASS  test_assert_double_float (exit 0); its own cases: 4/4 passed
+PASS  test_assert_double_float_fail (exit 4); its own cases: 0/0 passed
+PASS  test_assert_true (exit 0); its own cases: 1/1 passed
+PASS  test_assert_true_fail (exit 1); its own cases: 0/0 passed
+PASS  test_assert_false (exit 0); its own cases: 1/1 passed
+PASS  test_assert_false_fail (exit 1); its own cases: 0/0 passed
+PASS  test_assert_macros (exit 0); its own cases: 1/1 passed
+PASS  test_assert_macros_fail (exit 1); its own cases: 0/0 passed
+PASS  test_assert_memory (exit 0); its own cases: 1/1 passed
+PASS  test_assert_memory_fail (exit 1); its own cases: 0/0 passed
+PASS  test_assert_ptr (exit 0); its own cases: 4/4 passed
+PASS  test_assert_ptr_fail (exit 4); its own cases: 0/0 passed
+PASS  test_assert_ptr_msg (exit 0); its own cases: 4/4 passed
+PASS  test_assert_ptr_msg_fail (exit 4); its own cases: 0/0 passed
+PASS  test_assert_funcptr (exit 0); its own cases: 6/6 passed
+PASS  test_assert_u_int (exit 0); its own cases: 4/4 passed
+PASS  test_assert_u_int_fail (exit 4); its own cases: 0/0 passed
+PASS  test_assert_range (exit 0); its own cases: 7/7 passed
+PASS  test_assert_range_fail (exit 12); its own cases: 0/0 passed
+PASS  test_assert_set (exit 0); its own cases: 11/11 passed
+PASS  test_assert_set_fail (exit 7); its own cases: 0/0 passed
+PASS  test_basics (exit 0); its own cases: 2/2 passed
+PASS  test_has_mock (exit 0); its own cases: 6/6 passed
+PASS  test_log (exit 0); its own cases: 1/1 passed
+PASS  test_skip (exit 0); its own cases: 0/0 passed
+PASS  test_stop (exit 0); its own cases: 1/1 passed
 FAIL  test_stop_fail (exit 1)
     [==========] tests: Running 3 test(s).
     [ RUN      ] test_stop_fails_when_not_returned_values_exist
     Has remaining non-returned values: mock_test_b_will_return
     Test failed with exception: segmentation violation(11)
-PASS  test_strmatch (exit 0)
-PASS  test_strreplace (exit 0)
-PASS  test_setup_fail (exit 1)
-PASS  test_ordering (exit 0)
-PASS  test_ordering_fail (exit 8)
-PASS  test_returns (exit 0)
-PASS  test_returns_fail (exit 6)
-PASS  test_set_parameter (exit 0)
-PASS  test_set_parameter_fail (exit 6)
-PASS  test_set_errno (exit 0)
-PASS  test_set_errno_fail (exit 3)
-PASS  test_string (exit 0)
-PASS  test_wildcard (exit 0)
-PASS  test_skip_filter (exit 0)
-PASS  test_skip_filter_env (exit 0)
-PASS  test_mock_exit (exit 1)
-PASS  test_exception_handler (exit 3)
-PASS  test_setup_fail_1_failed (exit 1)
-PASS  test_setup_fail_1_passed (exit 1)
-PASS  test_setup_fail_match_failed (exit 1)
-PASS  test_setup_fail_match_passed (exit 1)
+PASS  test_strmatch (exit 0); its own cases: 4/4 passed
+PASS  test_strreplace (exit 0); its own cases: 3/3 passed
+PASS  test_setup_fail (exit 1); its own cases: 1/1 passed
+PASS  test_ordering (exit 0); its own cases: 8/8 passed
+PASS  test_ordering_fail (exit 8); its own cases: 0/0 passed
+PASS  test_returns (exit 0); its own cases: 23/23 passed
+PASS  test_returns_fail (exit 6); its own cases: 0/0 passed
+PASS  test_set_parameter (exit 0); its own cases: 22/22 passed
+PASS  test_set_parameter_fail (exit 6); its own cases: 0/0 passed
+PASS  test_set_errno (exit 0); its own cases: 6/6 passed
+PASS  test_set_errno_fail (exit 3); its own cases: 0/0 passed
+PASS  test_string (exit 0); its own cases: 2/2 passed
+PASS  test_wildcard (exit 0); its own cases: 2/2 passed
+PASS  test_skip_filter (exit 0); its own cases: 1/1 passed
+PASS  test_skip_filter_env (exit 0); its own cases: 1/1 passed
+PASS  test_mock_exit (exit 1); its own cases: 0/0 passed
+PASS  test_exception_handler (exit 3); its own cases: 0/0 passed
+PASS  test_setup_fail_1_failed (exit 1); its own cases: 1/1 passed
+PASS  test_setup_fail_1_passed (exit 1); its own cases: 1/1 passed
+PASS  test_setup_fail_match_failed (exit 1); its own cases: 1/1 passed
+PASS  test_setup_fail_match_passed (exit 1); its own cases: 1/1 passed
 PASS  test_basics_subunit (exit 0)
 PASS  test_assert_macros_fail_subunit (exit 1)
 PASS  test_groups_subunit (exit 0)
@@ -81,17 +81,17 @@ PASS  test_groups_xml (exit 0)
 PASS  test_skip_xml (exit 0)
 PASS  test_setup_fail_xml (exit 1)
 PASS  test_basics_mixed_tap_subunit (exit 0)
-PASS  test_basics_mixed_standard_tap (exit 0)
+PASS  test_basics_mixed_standard_tap (exit 0); its own cases: 2/2 passed
 PASS  test_tap14 (exit 3); its own subtests (TAP): 1 ok, 3 not ok, 1 skipped
       not ok: test_failure, test_with_setup_error, test_multiline_failure
-PASS  calculator_test (exit 0)
-PASS  simple_test (exit 0)
-PASS  assert_macro_test (exit 3)
-PASS  assert_module_test (exit 2)
-PASS  set_parameters_test (exit 0)
-PASS  set_errno_tests (exit 0)
-PASS  output_override_test (exit 1)
-PASS  expect_check_data_example (exit 0)
-PASS  expect_check_data_advanced (exit 0)
+PASS  calculator_test (exit 0); its own cases: 22/22 passed
+PASS  simple_test (exit 0); its own cases: 1/1 passed
+PASS  assert_macro_test (exit 3); its own cases: 1/1 passed
+PASS  assert_module_test (exit 2); its own cases: 1/1 passed
+PASS  set_parameters_test (exit 0); its own cases: 2/2 passed
+PASS  set_errno_tests (exit 0); its own cases: 2/2 passed
+PASS  output_override_test (exit 1); its own cases: 3/3 passed
+PASS  expect_check_data_example (exit 0); its own cases: 4/4 passed
+PASS  expect_check_data_advanced (exit 0); its own cases: 5/5 passed
 
 88/89 tests passed on the QNX target

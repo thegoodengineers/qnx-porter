@@ -1,0 +1,9 @@
+=== psa_crypto.pbkdf2-suite
+pidin:
+     pid tid name               STATE          Blocked                      kernel call      
+17178645   1 _psa_crypto.pbkdf2 RUNNING                                                      
+
+killed on the target after 300 s
+kernel trace, per thread:
+pid 17178645 tid 1: ran 938 time(s), 0 kernel call(s)
+

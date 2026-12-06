@@ -8,7 +8,7 @@ qnx-porter, QNX Global Hackathon entry <https://github.com/thegoodengineers/qnx-
 
 ## Abstract
 
-Most open-source C and C++ libraries have never been built for QNX 8.0, and a library that merely compiles for a real-time OS has not been shown to work there. We present qnx-porter, a tool that cross-compiles a library with the QNX SDP's `qcc`, fixes what breaks with deterministic rules grounded in documented QNX 8.0 facts, records every change as a numbered patch with its reason and the compiler error it answers, and counts a port only when the library's own test suite runs on a QNX 8.0 target. An optional language-model step proposes a diff for errors no rule covers; the diff is kept only if a rebuild clears the error and is reverted otherwise. Over 62 libraries at the latest upstream releases in campaign.yaml, 59 built for x86_64 and 58 for aarch64 on QEMU; 1749 of 1804 and 1546 of 1642 of their own tests passed on the target (53993 of 54271 and 1546 of 1642 individual test cases), with 0 patches from the model. On the 2 libraries the rules could not build that are not Linux-only by design, the model step built 2, keeping 2 patches and reverting 0; its libuv fix makes the same changes as upstream libuv's later QNX pull request. The same pipeline built 21 of 22 Rust crates and passed 2751 of 2764 of their tests on x86_64. Running tests on the target exposed QNX 8.0 C-library behaviour that glibc-tested code does not expect, including a `strtod()` that misrounds 51.05% of `%.17g` round trips. Every number in this paper is generated from a file in the repository.
+Most open-source C and C++ libraries have never been built for QNX 8.0, and a library that merely compiles for a real-time OS has not been shown to work there. We present qnx-porter, a tool that cross-compiles a library with the QNX SDP's `qcc`, fixes what breaks with deterministic rules grounded in documented QNX 8.0 facts, records every change as a numbered patch with its reason and the compiler error it answers, and counts a port only when the library's own test suite runs on a QNX 8.0 target. An optional language-model step proposes a diff for errors no rule covers; the diff is kept only if a rebuild clears the error and is reverted otherwise. Over 62 libraries at the latest upstream releases in campaign.yaml, 59 built for x86_64 and 59 for aarch64 on QEMU; 1749 of 1804 and 1728 of 1788 of their own tests passed on the target (53993 of 54271 and 53963 of 54248 individual test cases), with 0 patches from the model. On the 2 libraries the rules could not build that are not Linux-only by design, the model step built 2, keeping 2 patches and reverting 0; its libuv fix makes the same changes as upstream libuv's later QNX pull request. The same pipeline built 21 of 22 Rust crates and passed 2751 of 2764 of their tests on x86_64. Running tests on the target exposed QNX 8.0 C-library behaviour that glibc-tested code does not expect, including a `strtod()` that misrounds 51.05% of `%.17g` round trips. Every number in this paper is generated from a file in the repository.
 
 ## 1 Introduction
 
@@ -97,15 +97,15 @@ The campaign ported 62 libraries at the latest upstream releases in campaign.yam
 
 |  | x86_64 (KVM) | aarch64 (emulated) |
 |---|---|---|
-| Libraries | 62 | 61 |
-| Built for QNX 8.0 | 59 | 58 |
-| Libraries whose tests ran | 44 | 43 |
-| Tests passed / total | 1749/1804 | 1546/1642 |
-| Pass rate (%) | 97.0 | 94.2 |
-| Kept patches (rule / model) | 34 / 0 | 32 / 0 |
-| Built with no patch | 36 | 34 |
+| Libraries | 62 | 62 |
+| Built for QNX 8.0 | 59 | 59 |
+| Libraries whose tests ran | 44 | 44 |
+| Tests passed / total | 1749/1804 | 1728/1788 |
+| Pass rate (%) | 97.0 | 96.6 |
+| Kept patches (rule / model) | 34 / 0 | 35 / 0 |
+| Built with no patch | 36 | 35 |
 | Not on oss.qnx.com: built | 28 of 30 | 28 of 30 |
-| Port time, hours | 3.8 | 10.1 |
+| Port time, hours | 3.8 | 8.9 |
 
 ![Figure 2: Outcome per library and architecture (`results/ports.csv`). “Registers no tests”: the default build defines none. “Not run”: the suite needs something the target lacks.](fig/outcomes.png)
 
@@ -115,9 +115,9 @@ The campaign ported 62 libraries at the latest upstream releases in campaign.yam
 
 *Figure 3. Share of each library's own tests that passed on the QNX 8.0 target, for every library whose suite ran at least one test (`results/ports.csv`). Labels give passed/total, x86_64 first where the architectures differ.*
 
-In this run 58 libraries built on both architectures, 1 on only one (check). The library that did not build was libwebsockets on both architectures. Two more, can-utils and libgpiod, stopped on Linux-only kernel interfaces and need a QNX equivalent on both architectures. For those, the porting advisor (`qnx_porter/advisor.py`) acts only when the build stopped on a Linux kernel header: it scans the sources for Linux-only interfaces and names the QNX equivalent of each, with its QNX documentation page (for SocketCAN, a `dev-can-*` driver driven by `CAN_DEVCTL_*` devctl commands; for the GPIO character device, the board's GPIO resource manager). In the 2024-pin run, libuv and libwebsockets stopped on errors no rule covered (`struct qtime_entry` has no `nsec` member in QNX 8.0; `TCPCTL_KEEPCNT`); QNX's own ports of both libraries change exactly those lines (Section 4.2), and the model step builds both (Section 4.3).
+In this run the same 59 libraries built on both architectures. The library that did not build was libwebsockets on both architectures. Two more, can-utils and libgpiod, stopped on Linux-only kernel interfaces and need a QNX equivalent on both architectures. For those, the porting advisor (`qnx_porter/advisor.py`) acts only when the build stopped on a Linux kernel header: it scans the sources for Linux-only interfaces and names the QNX equivalent of each, with its QNX documentation page (for SocketCAN, a `dev-can-*` driver driven by `CAN_DEVCTL_*` devctl commands; for the GPIO character device, the board's GPIO resource manager). In the 2024-pin run, libuv and libwebsockets stopped on errors no rule covered (`struct qtime_entry` has no `nsec` member in QNX 8.0; `TCPCTL_KEEPCNT`); QNX's own ports of both libraries change exactly those lines (Section 4.2), and the model step builds both (Section 4.3).
 
-Figure 4 counts kept patches by rule. The most frequent rule on x86_64 is `link-libsocket` (7 patches); 16 distinct rules fired on x86_64 and 16 on aarch64. The `printf-null` crash repair was kept in 4 libraries on x86_64 (capstone, json-c, libconfig and tinyxml2). Rules that fired only on aarch64 (signed-char) exist because of the architecture (Section 5.8).
+Figure 4 counts kept patches by rule. The most frequent rule on x86_64 is `link-libsocket` (7 patches); 16 distinct rules fired on x86_64 and 17 on aarch64. The `printf-null` crash repair was kept in 4 libraries on x86_64 (capstone, json-c, libconfig and tinyxml2). Rules that fired only on aarch64 (signed-char) exist because of the architecture (Section 5.8).
 
 ![Figure 4: Kept patches by rule, per architecture, from `ports*/*/report.json`.](fig/rules.png)
 

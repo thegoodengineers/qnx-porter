@@ -1,0 +1,5 @@
+Subject: [qnx-porter 0003] stub-optional-lib
+Source: deterministic rule
+Reason: -lsubunit (the check unit-test library's optional output protocol) is linked unconditionally by the build, but the QNX build of its user was made without it, so nothing calls into it. An empty libsubunit.a satisfies the link; a real use would still fail as an undefined reference.
+Error: /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: cannot find -lsubunit: No such file or directory
+---

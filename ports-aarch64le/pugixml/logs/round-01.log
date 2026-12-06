@@ -12,8 +12,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/pugixml/work/build -j 2 
 [  2%] Building CXX object CMakeFiles/pugixml-static.dir/src/pugixml.cpp.o
 [  4%] Linking CXX static library libpugixml.a
 [  4%] Built target pugixml-static
-[  9%] Building CXX object CMakeFiles/pugixml-check.dir/tests/main.cpp.o
 [  6%] Building CXX object CMakeFiles/pugixml-check.dir/tests/allocator.cpp.o
+[  9%] Building CXX object CMakeFiles/pugixml-check.dir/tests/main.cpp.o
 [ 11%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test.cpp.o
 [ 13%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_compact.cpp.o
 [ 16%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_deprecated.cpp.o
@@ -45,8 +45,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/pugixml/work/build -j 2 
 [ 76%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_paths.cpp.o
 [ 79%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_paths_abbrev_w3c.cpp.o
 [ 81%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_paths_w3c.cpp.o
+[ 83%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_variables.cpp.o
 [ 86%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_xalan_1.cpp.o
-[ 86%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_variables.cpp.o
 [ 88%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_xalan_2.cpp.o
 [ 90%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_xalan_3.cpp.o
 [ 93%] Building CXX object CMakeFiles/pugixml-check.dir/tests/test_xpath_xalan_4.cpp.o

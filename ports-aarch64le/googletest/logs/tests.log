@@ -5,46 +5,46 @@ FAIL  googletest-death-test-test (exit 134)
     [----------] Global test environment set-up.
     [----------] 35 tests from TestForDeathTest
     [ RUN      ] TestForDeathTest.SingleStatement
-    [       OK ] TestForDeathTest.SingleStatement (146 ms)
+    [       OK ] TestForDeathTest.SingleStatement (101 ms)
     [ RUN      ] TestForDeathTest.SwitchStatement
-    [       OK ] TestForDeathTest.SwitchStatement (74 ms)
+    [       OK ] TestForDeathTest.SwitchStatement (40 ms)
     [ RUN      ] TestForDeathTest.StaticMemberFunctionFastStyle
-    [       OK ] TestForDeathTest.StaticMemberFunctionFastStyle (51 ms)
+    [       OK ] TestForDeathTest.StaticMemberFunctionFastStyle (32 ms)
     [ RUN      ] TestForDeathTest.MemberFunctionFastStyle
-    [       OK ] TestForDeathTest.MemberFunctionFastStyle (47 ms)
+    [       OK ] TestForDeathTest.MemberFunctionFastStyle (21 ms)
     [ RUN      ] TestForDeathTest.FastDeathTestInChangedDir
-    [       OK ] TestForDeathTest.FastDeathTestInChangedDir (75 ms)
+    [       OK ] TestForDeathTest.FastDeathTestInChangedDir (44 ms)
     [ RUN      ] TestForDeathTest.StaticMemberFunctionThreadsafeStyle
-PASS  gtest_environment_test (exit 0)
-PASS  googletest-filepath-test (exit 0)
-PASS  googletest-listener-test (exit 0)
-PASS  gtest_main_unittest (exit 0)
-PASS  googletest-message-test (exit 0)
-PASS  gtest_no_test_unittest (exit 0)
-PASS  googletest-options-test (exit 0)
-PASS  googletest-param-test-test (exit 0)
-PASS  googletest-port-test (exit 0)
-PASS  gtest_pred_impl_unittest (exit 0)
-PASS  gtest_premature_exit_test (exit 0)
-PASS  googletest-printers-test (exit 0)
-PASS  gtest_prod_test (exit 0)
+PASS  gtest_environment_test (exit 0); its own cases: 0/0 passed
+PASS  googletest-filepath-test (exit 0); its own cases: 57/57 passed
+PASS  googletest-listener-test (exit 0); its own cases: 2/2 passed
+PASS  gtest_main_unittest (exit 0); its own cases: 1/1 passed
+PASS  googletest-message-test (exit 0); its own cases: 17/17 passed
+PASS  gtest_no_test_unittest (exit 0); its own cases: 0/0 passed
+PASS  googletest-options-test (exit 0); its own cases: 12/12 passed
+PASS  googletest-param-test-test (exit 0); its own cases: 93/93 passed
+PASS  googletest-port-test (exit 0); its own cases: 49/49 passed
+PASS  gtest_pred_impl_unittest (exit 0); its own cases: 160/160 passed
+PASS  gtest_premature_exit_test (exit 0); its own cases: 2/2 passed
+PASS  googletest-printers-test (exit 0); its own cases: 160/160 passed
+PASS  gtest_prod_test (exit 0); its own cases: 2/2 passed
 FAIL  gtest_repeat_test (exit 134)
     [==========] Running 13 tests from 3 test suites.
     [----------] Global test environment set-up.
     [----------] 1 test from BarDeathTest
     [ RUN      ] BarDeathTest.ThreadSafeAndFast
-PASS  gtest_sole_header_test (exit 0)
-PASS  gtest_stress_test (exit 0)
-PASS  googletest-test-part-test (exit 0)
+PASS  gtest_sole_header_test (exit 0); its own cases: 2/2 passed
+PASS  gtest_stress_test (exit 0); its own cases: 0/7 passed
+PASS  googletest-test-part-test (exit 0); its own cases: 15/15 passed
 PASS  gtest_throw_on_failure_ex_test (exit 0)
-PASS  gtest-typed-test_test (exit 0)
-PASS  gtest_unittest (exit 0)
-PASS  gtest-unittest-api_test (exit 0)
-PASS  gtest_skip_in_environment_setup_test (exit 0)
-PASS  gtest_skip_test (exit 0)
-PASS  gtest-death-test_ex_nocatch_test (exit 0)
-PASS  gtest-death-test_ex_catch_test (exit 0)
-PASS  gtest_no_rtti_unittest (exit 0)
+PASS  gtest-typed-test_test (exit 0); its own cases: 51/51 passed
+PASS  gtest_unittest (exit 0); its own cases: 427/427 passed
+PASS  gtest-unittest-api_test (exit 0); its own cases: 4/4 passed
+PASS  gtest_skip_in_environment_setup_test (exit 0); its own cases: 1/1 passed
+PASS  gtest_skip_test (exit 0); its own cases: 0/0 passed
+PASS  gtest-death-test_ex_nocatch_test (exit 0); its own cases: 2/2 passed
+PASS  gtest-death-test_ex_catch_test (exit 0); its own cases: 2/2 passed
+PASS  gtest_no_rtti_unittest (exit 0); its own cases: 427/427 passed
 N/A   googletest-break-on-failure-unittest (needs python3.10 on the target)
 N/A   gtest_skip_check_output_test (needs python3.10 on the target)
 N/A   gtest_skip_environment_check_output_test (needs python3.10 on the target)

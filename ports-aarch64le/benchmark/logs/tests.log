@@ -75,64 +75,64 @@ FAIL  locale_impermeability_test (exit 134)
     terminate called after throwing an instance of 'std::runtime_error'
       what():  can not set locale
 PASS  scoped_pause_test (exit 0)
-PASS  benchmark_gtest (exit 0)
-PASS  benchmark_name_gtest (exit 0)
-PASS  benchmark_random_interleaving_gtest (exit 0)
-PASS  commandlineflags_gtest (exit 0)
-PASS  statistics_gtest (exit 0)
-FAIL  string_util_gtest (exit 1)
+PASS  benchmark_gtest (exit 0); its own cases: 28/28 passed
+PASS  benchmark_name_gtest (exit 0); its own cases: 10/10 passed
+PASS  benchmark_random_interleaving_gtest (exit 0); its own cases: 3/3 passed
+PASS  commandlineflags_gtest (exit 0); its own cases: 15/15 passed
+PASS  statistics_gtest (exit 0); its own cases: 4/4 passed
+FAIL  string_util_gtest (exit 1); its own cases: 45/47 passed
     Running main() from gmock_main.cc
     [==========] Running 47 tests from 3 test suites.
     [----------] Global test environment set-up.
     [----------] 4 tests from StringUtilTest
     [ RUN      ] StringUtilTest.stoul
-    [       OK ] StringUtilTest.stoul (12 ms)
+    [       OK ] StringUtilTest.stoul (11 ms)
     [ RUN      ] StringUtilTest.stoi
-    [       OK ] StringUtilTest.stoi (4 ms)
+    [       OK ] StringUtilTest.stoi (1 ms)
     [ RUN      ] StringUtilTest.stod
-    [       OK ] StringUtilTest.stod (6 ms)
+    [       OK ] StringUtilTest.stod (3 ms)
     [ RUN      ] StringUtilTest.StrSplit
-    [       OK ] StringUtilTest.StrSplit (2 ms)
-    [----------] 4 tests from StringUtilTest (33 ms total)
+    [       OK ] StringUtilTest.StrSplit (1 ms)
+    [----------] 4 tests from StringUtilTest (23 ms total)
     
     [----------] 16 tests from HumanReadableTests/HumanReadableFixture
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/0
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/0 (19 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/0 (7 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/1
     [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/1 (1 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/2
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/2 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/2 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/3
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/3 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/3 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/4
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/4 (2 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/4 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/5
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/5 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/5 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/6
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/6 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/6 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/7
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/7 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/7 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/8
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/8 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/8 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/9
     [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/9 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/10
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/10 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/10 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/11
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/11 (1 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/11 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/12
     [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/12 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/13
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/13 (2 ms)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/13 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/14
     [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/14 (0 ms)
     [ RUN      ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/15
-    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/15 (1 ms)
-    [----------] 16 tests from HumanReadableTests/HumanReadableFixture (65 ms total)
+    [       OK ] HumanReadableTests/HumanReadableFixture.HumanReadableNumber/15 (0 ms)
+    [----------] 16 tests from HumanReadableTests/HumanReadableFixture (32 ms total)
     
     [----------] 27 tests from HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture
     [ RUN      ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/0
-    [       OK ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/0 (1 ms)
+    [       OK ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/0 (0 ms)
     [ RUN      ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/1
     [       OK ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/1 (0 ms)
     [ RUN      ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/2
@@ -147,7 +147,7 @@ FAIL  string_util_gtest (exit 1)
       std::get<2>(GetParam())
         Which is: "976.562*2^10"
     
-    [  FAILED  ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/4, where GetParam() = (1e+06, 1024, "976.562*2^10") (12 ms)
+    [  FAILED  ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/4, where GetParam() = (1e+06, 1024, "976.562*2^10") (5 ms)
     [ RUN      ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/5
     [       OK ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/5 (0 ms)
     [ RUN      ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/6
@@ -196,26 +196,26 @@ FAIL  string_util_gtest (exit 1)
       std::get<2>(GetParam())
         Which is: "976.562e-6"
     
-    [  FAILED  ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/25, where GetParam() = (0.0009765625, 1000, "976.562e-6") (2 ms)
+    [  FAILED  ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/25, where GetParam() = (0.0009765625, 1000, "976.562e-6") (0 ms)
     [ RUN      ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/26
     [       OK ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/26 (0 ms)
-    [----------] 27 tests from HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture (90 ms total)
+    [----------] 27 tests from HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture (41 ms total)
     
     [----------] Global test environment tear-down
-    [==========] 47 tests from 3 test suites ran. (208 ms total)
+    [==========] 47 tests from 3 test suites ran. (107 ms total)
     [  PASSED  ] 45 tests.
     [  FAILED  ] 2 tests, listed below:
     [  FAILED  ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/4, where GetParam() = (1e+06, 1024, "976.562*2^10")
     [  FAILED  ] HumanReadableStringifyExponentTests/HumanReadableStringifyExponentFixture.HumanReadableNumberStringifyExponent/25, where GetParam() = (0.0009765625, 1000, "976.562e-6")
     
      2 FAILED TESTS
-PASS  perf_counters_gtest (exit 0)
-PASS  reporter_list_gtest (exit 0)
-PASS  time_unit_gtest (exit 0)
-PASS  min_time_parse_gtest (exit 0)
-PASS  profiler_manager_gtest (exit 0)
-PASS  benchmark_setup_teardown_cb_types_gtest (exit 0)
-PASS  memory_results_gtest (exit 0)
-PASS  memory_manager_ordering_gtest (exit 0)
+PASS  perf_counters_gtest (exit 0); its own cases: 2/2 passed
+PASS  reporter_list_gtest (exit 0); its own cases: 5/5 passed
+PASS  time_unit_gtest (exit 0); its own cases: 3/3 passed
+PASS  min_time_parse_gtest (exit 0); its own cases: 1/1 passed
+PASS  profiler_manager_gtest (exit 0); its own cases: 1/1 passed
+PASS  benchmark_setup_teardown_cb_types_gtest (exit 0); its own cases: 6/6 passed
+PASS  memory_results_gtest (exit 0); its own cases: 2/2 passed
+PASS  memory_manager_ordering_gtest (exit 0); its own cases: 1/1 passed
 
 85/87 tests passed on the QNX target

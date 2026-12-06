@@ -19,14 +19,14 @@ $ cmake -S /home/chirag/qnx-porter/ports-aarch64le/msgpack-c/work/src -B /home/c
 -- Generating done
 -- Build files have been written to: /home/chirag/qnx-porter/ports-aarch64le/msgpack-c/work/build
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/msgpack-c/work/build -j 2 -- -k
-[ 12%] Building C object CMakeFiles/msgpack-c.dir/src/objectc.c.o
+[  6%] Building C object CMakeFiles/msgpack-c.dir/src/objectc.c.o
 [ 12%] Building C object CMakeFiles/msgpack-c.dir/src/unpack.c.o
 [ 18%] Building C object CMakeFiles/msgpack-c.dir/src/version.c.o
 [ 25%] Building C object CMakeFiles/msgpack-c.dir/src/vrefbuffer.c.o
 [ 31%] Building C object CMakeFiles/msgpack-c.dir/src/zone.c.o
 [ 37%] Linking C static library libmsgpack-c.a
 [ 37%] Built target msgpack-c
-[ 50%] Building CXX object test/CMakeFiles/buffer_c.dir/buffer_c.cpp.o
+[ 43%] Building CXX object test/CMakeFiles/buffer_c.dir/buffer_c.cpp.o
 [ 50%] Building CXX object test/CMakeFiles/fixint_c.dir/fixint_c.cpp.o
 [ 56%] Linking CXX executable fixint_c
 [ 56%] Built target fixint_c

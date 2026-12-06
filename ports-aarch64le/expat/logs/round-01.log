@@ -107,16 +107,16 @@ CMake Warning:
 
 
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/expat/work/build -j 2 -- -k
-[  2%] Building C object CMakeFiles/runtests.dir/tests/acc_tests.c.o
-[  4%] Building C object CMakeFiles/expat.dir/lib/xcs.c.o
+[  2%] Building C object CMakeFiles/expat.dir/lib/xcs.c.o
+[  4%] Building C object CMakeFiles/runtests.dir/tests/acc_tests.c.o
 [  6%] Building C object CMakeFiles/expat.dir/lib/xmlparse.c.o
 [  9%] Building C object CMakeFiles/runtests.dir/tests/alloc_tests.c.o
 [ 11%] Building C object CMakeFiles/runtests.dir/tests/basic_tests.c.o
 [ 13%] Building C object CMakeFiles/runtests.dir/tests/chardata.c.o
-[ 15%] Building C object CMakeFiles/expat.dir/lib/xmlrole.c.o
-[ 18%] Building C object CMakeFiles/runtests.dir/tests/common.c.o
-[ 20%] Building C object CMakeFiles/runtests.dir/tests/dummy.c.o
-[ 22%] Building C object CMakeFiles/runtests.dir/tests/handlers.c.o
+[ 15%] Building C object CMakeFiles/runtests.dir/tests/common.c.o
+[ 18%] Building C object CMakeFiles/runtests.dir/tests/dummy.c.o
+[ 20%] Building C object CMakeFiles/runtests.dir/tests/handlers.c.o
+[ 22%] Building C object CMakeFiles/expat.dir/lib/xmlrole.c.o
 [ 25%] Building C object CMakeFiles/expat.dir/lib/xmltok.c.o
 [ 27%] Building C object CMakeFiles/runtests.dir/tests/hash_tests.c.o
 [ 29%] Building C object CMakeFiles/runtests.dir/tests/entities_tests.c.o
@@ -138,26 +138,26 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/expat/work/build -j 2 --
 [ 63%] Building C object CMakeFiles/runtests.dir/lib/xmltok.c.o
 [ 65%] Building C object CMakeFiles/runtests.dir/lib/random_dev_urandom.c.o
 [ 68%] Building C object CMakeFiles/xmlwf.dir/lib/xcs.c.o
-[ 70%] Building C object CMakeFiles/xmlwf.dir/xmlwf/codepage.c.o
-[ 72%] Building C object CMakeFiles/xmlwf.dir/xmlwf/readfilemap.c.o
-[ 75%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlfile.c.o
-[ 77%] Linking C executable tests/runtests
-[ 79%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlwf.c.o
-[ 79%] Built target runtests
-[ 81%] Building C object CMakeFiles/element_declarations.dir/examples/element_declarations.c.o
-[ 84%] Linking C executable examples/element_declarations
+[ 70%] Linking C executable tests/runtests
+[ 72%] Building C object CMakeFiles/xmlwf.dir/xmlwf/codepage.c.o
+[ 75%] Building C object CMakeFiles/xmlwf.dir/xmlwf/readfilemap.c.o
+[ 75%] Built target runtests
+[ 77%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlfile.c.o
+[ 79%] Building C object CMakeFiles/element_declarations.dir/examples/element_declarations.c.o
+[ 81%] Linking C executable examples/element_declarations
+[ 84%] Building C object CMakeFiles/xmlwf.dir/xmlwf/xmlwf.c.o
 [ 84%] Built target element_declarations
 [ 86%] Building C object CMakeFiles/elements.dir/examples/elements.c.o
 [ 88%] Linking C executable examples/elements
 [ 88%] Built target elements
 [ 90%] Building C object CMakeFiles/outline.dir/examples/outline.c.o
 [ 93%] Linking C executable examples/outline
-[ 95%] Linking C executable xmlwf/xmlwf
-[ 95%] Built target outline
-[ 97%] Building C object CMakeFiles/benchmark.dir/tests/benchmark/benchmark.c.o
-[ 97%] Built target xmlwf
-[100%] Linking C executable tests/benchmark/benchmark
-[100%] Built target benchmark
+[ 93%] Built target outline
+[ 95%] Building C object CMakeFiles/benchmark.dir/tests/benchmark/benchmark.c.o
+[ 97%] Linking C executable tests/benchmark/benchmark
+[ 97%] Built target benchmark
+[100%] Linking C executable xmlwf/xmlwf
+[100%] Built target xmlwf
 /home/chirag/qnx-porter/ports-aarch64le/expat/work/src/expat/lib/xmlparse.c: In function 'generate_hash_secret_salt':
 /home/chirag/qnx-porter/ports-aarch64le/expat/work/src/expat/lib/xmlparse.c:1179:19: warning: implicit declaration of function 'getpid' [-Wimplicit-function-declaration]
  1179 |   entropy.k[1] ^= getpid();

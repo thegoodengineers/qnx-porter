@@ -18,17 +18,17 @@ CMake Warning:
 
 
 $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 -- -k
-[  0%] Generating tests/include/test/test_keys.h
 [  0%] Generating tests/include/test/test_certs.h
+[  0%] Generating tests/include/test/test_keys.h
 [  0%] Built target mbedtls_test_keys_header
 [  1%] Generating /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/tests/opt-testcases/handshake-generated.sh
 [  1%] Built target mbedtls_test_certs_header
-[  1%] Built target handshake-generated.sh
 [  1%] Generating /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/tests/opt-testcases/tls13-compat.sh
+[  1%] Built target handshake-generated.sh
 [  1%] Generating tests/include/test/test_keys.h
 [  1%] Built target tls13-compat.sh
-[  1%] Built target tf_psa_crypto_test_keys_header
 [  1%] Generating psa_crypto_driver_wrappers.h, psa_crypto_driver_wrappers_no_static.c
+[  1%] Built target tf_psa_crypto_test_keys_header
 [  1%] Building C object tf-psa-crypto/extras/CMakeFiles/extras.dir/lmots.c.o
 [  1%] Generating tf_psa_crypto_config_check_before.h, tf_psa_crypto_config_check_user.h, tf_psa_crypto_config_check_final.h
 [  1%] Built target libtfpsacrypto_generated_files_target
@@ -56,8 +56,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [  4%] Built target extras
 [  4%] Generating psa_constant_names_generated.c
 [  4%] Built target utilities
+[  4%] Built target generate_psa_constant_names_generated_c
 [  5%] Generating suites/test_suite_psa_crypto_generate_key.generated.data, suites/test_suite_psa_crypto_low_hash.generated.data, suites/test_suite_psa_crypto_not_supported.generated.data, suites/test_suite_psa_crypto_op_fail.generated.data, suites/test_suite_psa_crypto_storage_format.current.data, suites/test_suite_psa_crypto_storage_format.v0.data
-[  5%] Built target generate_psa_constant_names_generated_c
 [  5%] Generating suites/test_suite_bignum.generated.data, suites/test_suite_bignum_core.generated.data, suites/test_suite_bignum_mod.generated.data, suites/test_suite_bignum_mod_raw.generated.data
 [  5%] Built target test_suite_bignum_generated_data
 [  5%] Generating suites/test_suite_config.psa_boolean.data
@@ -75,78 +75,78 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [  7%] Generating suites/test_suite_config.mbedtls_boolean.data
 [  7%] Built target test_suite_config_generated_data
 [  7%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/asn1_helpers.c.o
-[  7%] Built target test_suite_psa_generated_data
-[  7%] Building C object CMakeFiles/mbedtls_test_helpers.dir/tests/src/certs.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/bignum_codepath_check.c.o
-[  8%] Building C object CMakeFiles/mbedtls_test_helpers.dir/tests/src/ssl_context_reset_verifier.c.o
+[  8%] Built target test_suite_psa_generated_data
+[  8%] Building C object CMakeFiles/mbedtls_test_helpers.dir/tests/src/certs.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/bignum_helpers.c.o
+[  8%] Building C object CMakeFiles/mbedtls_test_helpers.dir/tests/src/ssl_context_reset_verifier.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/hash.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/platform_builtin_keys.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_aead.c.o
-[  8%] Building C object CMakeFiles/mbedtls_test_helpers.dir/tests/src/test_helpers/ssl_helpers.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_asymmetric_encryption.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_cipher.c.o
 [  8%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_key_agreement.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_key_management.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_mac.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_pake.c.o
+[  9%] Building C object CMakeFiles/mbedtls_test_helpers.dir/tests/src/test_helpers/ssl_helpers.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/test_driver_signature.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/drivers/xof.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/fake_external_rng_for_test.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/fork_helpers.c.o
 [  9%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/helpers.c.o
-[  9%] Built target mbedtls_test_helpers
 [ 10%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/pk_helpers.c.o
+[ 10%] Built target mbedtls_test_helpers
+[ 10%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/asn1_helpers.c.o
+[ 10%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/bignum_codepath_check.c.o
 [ 10%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/psa_crypto_helpers.c.o
-[ 10%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/psa_crypto_stubs.c.o
-[ 10%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/psa_exercise_key.c.o
-[ 10%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/psa_memory_poisoning_wrappers.c.o
-[ 10%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/random.c.o
-[ 10%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/test_memory.c.o
-[ 11%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/threading_helpers.c.o
-[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/asn1_helpers.c.o
-[ 11%] Built target mbedtls_test
-[ 11%] Building C object tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/x25519.c.o
-[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/bignum_codepath_check.c.o
-[ 11%] Building C object tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.o
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/bignum_helpers.c.o
-[ 12%] Built target everest
-[ 12%] Building C object tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m_driver_entrypoints.c.o
-[ 12%] Building C object tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m/p256-m.c.o
-[ 12%] Built target p256-m
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/hash.c.o
-[ 12%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aes.c.o
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/platform_builtin_keys.c.o
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_aead.c.o
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_asymmetric_encryption.c.o
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_cipher.c.o
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_key_agreement.c.o
-[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_key_management.c.o
-[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_mac.c.o
-[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_pake.c.o
-[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_signature.c.o
-[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/xof.c.o
-[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/fake_external_rng_for_test.c.o
-[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/fork_helpers.c.o
-[ 13%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesce.c.o
-[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/helpers.c.o
-[ 13%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesni.c.o
-[ 14%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aria.c.o
-[ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/pk_helpers.c.o
-[ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_crypto_helpers.c.o
-[ 15%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum.c.o
-[ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_crypto_stubs.c.o
-[ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_exercise_key.c.o
-[ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_memory_poisoning_wrappers.c.o
-[ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/random.c.o
-[ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/test_memory.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/bignum_helpers.c.o
+[ 11%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/psa_crypto_stubs.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/hash.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/platform_builtin_keys.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_aead.c.o
+[ 11%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/psa_exercise_key.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_asymmetric_encryption.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_cipher.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_key_agreement.c.o
+[ 11%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_key_management.c.o
+[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_mac.c.o
+[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_pake.c.o
+[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/test_driver_signature.c.o
+[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/drivers/xof.c.o
+[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/fake_external_rng_for_test.c.o
+[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/fork_helpers.c.o
+[ 12%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/psa_memory_poisoning_wrappers.c.o
+[ 12%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/helpers.c.o
+[ 12%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/random.c.o
+[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/pk_helpers.c.o
+[ 13%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/test_memory.c.o
+[ 13%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_crypto_helpers.c.o
+[ 14%] Building C object CMakeFiles/mbedtls_test.dir/framework/tests/src/threading_helpers.c.o
+[ 14%] Built target mbedtls_test
+[ 14%] Building C object tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/x25519.c.o
+[ 14%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_crypto_stubs.c.o
+[ 14%] Building C object tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.o
+[ 14%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_exercise_key.c.o
+[ 14%] Built target everest
+[ 14%] Building C object tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m_driver_entrypoints.c.o
+[ 14%] Building C object tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m/p256-m.c.o
+[ 14%] Built target p256-m
+[ 14%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aes.c.o
+[ 14%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/psa_memory_poisoning_wrappers.c.o
+[ 14%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesce.c.o
+[ 14%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/random.c.o
+[ 14%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesni.c.o
+[ 14%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/test_memory.c.o
+[ 15%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aria.c.o
 [ 15%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/framework/tests/src/threading_helpers.c.o
-[ 15%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_core.c.o
 [ 16%] Building C object tf-psa-crypto/CMakeFiles/tf_psa_crypto_test.dir/tests/src/psa_test_wrappers.c.o
 [ 16%] Built target tf_psa_crypto_test
 [ 16%] Building C object tf-psa-crypto/drivers/pqcp/CMakeFiles/pqcp.dir/src/psa_crypto_mldsa.c.o
 [ 16%] Building C object tf-psa-crypto/drivers/pqcp/CMakeFiles/pqcp.dir/src/wrap_mldsa_native.c.o
 [ 16%] Built target pqcp
+[ 16%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum.c.o
+[ 16%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_core.c.o
 [ 16%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_mod.c.o
 [ 16%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_mod_raw.c.o
 [ 16%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/block_cipher.c.o
@@ -187,8 +187,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 21%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha3.c.o
 [ 21%] Building C object tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha512.c.o
 [ 21%] Built target builtin
-[ 21%] Building C object tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto.c.o
 [ 21%] Building C object tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_client.c.o
+[ 21%] Building C object tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto.c.o
 [ 22%] Building C object tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_random.c.o
 [ 22%] Building C object tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_slot_management.c.o
 [ 22%] Building C object tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_storage.c.o
@@ -199,13 +199,13 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 23%] Building C object tf-psa-crypto/core/CMakeFiles/tfpsacrypto.dir/psa_crypto_driver_wrappers_no_static.c.o
 [ 23%] Linking C static library libtfpsacrypto.a
 [ 23%] Built target tfpsacrypto
-[ 23%] Building C object tf-psa-crypto/programs/psa/CMakeFiles/crypto_examples.dir/crypto_examples.c.o
 [ 23%] Building C object tf-psa-crypto/programs/psa/CMakeFiles/aead_demo.dir/aead_demo.c.o
+[ 23%] Building C object tf-psa-crypto/programs/psa/CMakeFiles/crypto_examples.dir/crypto_examples.c.o
 [ 23%] Linking C executable aead_demo
 [ 23%] Linking C executable crypto_examples
 [ 23%] Built target aead_demo
-[ 23%] Built target crypto_examples
 [ 23%] Building C object tf-psa-crypto/programs/psa/CMakeFiles/generate_random_uuid.dir/generate_random_uuid.c.o
+[ 23%] Built target crypto_examples
 [ 23%] Building C object tf-psa-crypto/programs/psa/CMakeFiles/hmac_demo.dir/hmac_demo.c.o
 [ 23%] Linking C executable generate_random_uuid
 [ 23%] Linking C executable hmac_demo
@@ -223,14 +223,14 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 24%] Linking C executable psa_constant_names
 [ 24%] Built target benchmark
 [ 24%] Building C object tf-psa-crypto/programs/test/CMakeFiles/which_aes.dir/which_aes.c.o
-[ 24%] Built target psa_constant_names
 [ 24%] Linking C executable which_aes
-[ 24%] Building C object tf-psa-crypto/programs/test/CMakeFiles/tf_psa_crypto_zeroize.dir/__/__/framework/tests/programs/zeroize.c.o
 [ 24%] Built target which_aes
-[ 24%] Linking C executable tf_psa_crypto_zeroize
+[ 24%] Built target psa_constant_names
+[ 24%] Building C object tf-psa-crypto/programs/test/CMakeFiles/tf_psa_crypto_zeroize.dir/__/__/framework/tests/programs/zeroize.c.o
 [ 24%] Building C object tf-psa-crypto/programs/fuzz/CMakeFiles/fuzz_pubkey.dir/fuzz_pubkey.c.o
-[ 24%] Built target tf_psa_crypto_zeroize
+[ 24%] Linking C executable tf_psa_crypto_zeroize
 [ 24%] Building C object tf-psa-crypto/programs/fuzz/CMakeFiles/fuzz_pubkey.dir/fuzz_onefile.c.o
+[ 24%] Built target tf_psa_crypto_zeroize
 [ 24%] Building C object tf-psa-crypto/programs/fuzz/CMakeFiles/fuzz_privkey.dir/fuzz_privkey.c.o
 [ 24%] Linking C executable fuzz_pubkey
 [ 25%] Building C object tf-psa-crypto/programs/fuzz/CMakeFiles/fuzz_privkey.dir/fuzz_onefile.c.o
@@ -261,15 +261,15 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 27%] Linking C executable test_suite_aes.ofb
 [ 27%] Built target test_suite_aes.ofb
 [ 27%] Generating test_suite_aes.xts.c
-[ 27%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_aes.xts.dir/test_suite_aes.xts.c.o
 [ 27%] Linking C executable test_suite_aes.rest
+[ 27%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_aes.xts.dir/test_suite_aes.xts.c.o
 [ 27%] Built target test_suite_aes.rest
 [ 28%] Generating test_suite_alignment.c
 [ 28%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_alignment.dir/test_suite_alignment.c.o
 [ 28%] Linking C executable test_suite_aes.xts
+[ 28%] Linking C executable test_suite_alignment
 [ 28%] Built target test_suite_aes.xts
 [ 28%] Generating test_suite_aria.c
-[ 28%] Linking C executable test_suite_alignment
 [ 28%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_aria.dir/test_suite_aria.c.o
 [ 28%] Built target test_suite_alignment
 [ 28%] Generating test_suite_asn1parse.c
@@ -285,17 +285,17 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 29%] Linking C executable test_suite_base64
 [ 29%] Linking C executable test_suite_asn1write
 [ 29%] Built target test_suite_base64
-[ 29%] Built target test_suite_asn1write
 [ 30%] Generating test_suite_bignum.generated.c
+[ 30%] Built target test_suite_asn1write
 [ 30%] Generating test_suite_bignum.misc.c
-[ 30%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_bignum.misc.dir/test_suite_bignum.misc.c.o
 [ 30%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_bignum.generated.dir/test_suite_bignum.generated.c.o
+[ 30%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_bignum.misc.dir/test_suite_bignum.misc.c.o
 [ 30%] Linking C executable test_suite_bignum.misc
 [ 30%] Linking C executable test_suite_bignum.generated
 [ 30%] Built target test_suite_bignum.misc
+[ 30%] Generating test_suite_bignum_core.generated.c
 [ 30%] Built target test_suite_bignum.generated
 [ 30%] Generating test_suite_bignum_core.misc.c
-[ 30%] Generating test_suite_bignum_core.generated.c
 [ 30%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_bignum_core.misc.dir/test_suite_bignum_core.misc.c.o
 [ 30%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_bignum_core.generated.dir/test_suite_bignum_core.generated.c.o
 [ 30%] Linking C executable test_suite_bignum_core.misc
@@ -323,10 +323,10 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 33%] Generating test_suite_block_cipher.c
 [ 33%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_block_cipher.dir/test_suite_block_cipher.c.o
 [ 34%] Linking C executable test_suite_bignum_random
-[ 33%] Linking C executable test_suite_block_cipher
-[ 34%] Built target test_suite_block_cipher
+[ 34%] Linking C executable test_suite_block_cipher
 [ 34%] Built target test_suite_bignum_random
 [ 34%] Generating test_suite_camellia.c
+[ 34%] Built target test_suite_block_cipher
 [ 35%] Generating test_suite_ccm.c
 [ 35%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_camellia.dir/test_suite_camellia.c.o
 [ 35%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ccm.dir/test_suite_ccm.c.o
@@ -393,56 +393,56 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 41%] Linking C executable test_suite_config.crypto_combinations
 [ 41%] Built target test_suite_config.crypto_combinations
 [ 41%] Generating test_suite_config.psa_boolean.c
-[ 41%] Linking C executable test_suite_common
 [ 42%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_config.psa_boolean.dir/test_suite_config.psa_boolean.c.o
+[ 42%] Linking C executable test_suite_common
 [ 42%] Built target test_suite_common
 [ 42%] Generating test_suite_config.psa_combinations.c
 [ 42%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_config.psa_combinations.dir/test_suite_config.psa_combinations.c.o
 [ 42%] Linking C executable test_suite_config.psa_boolean
 [ 42%] Built target test_suite_config.psa_boolean
 [ 42%] Generating test_suite_constant_time.c
-[ 42%] Linking C executable test_suite_config.psa_combinations
 [ 42%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_constant_time.dir/test_suite_constant_time.c.o
+[ 42%] Linking C executable test_suite_config.psa_combinations
 [ 42%] Built target test_suite_config.psa_combinations
 [ 43%] Generating test_suite_ctr_drbg.c
 [ 43%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ctr_drbg.dir/test_suite_ctr_drbg.c.o
 [ 43%] Linking C executable test_suite_constant_time
-[ 43%] Linking C executable test_suite_ctr_drbg
 [ 43%] Built target test_suite_constant_time
 [ 43%] Generating test_suite_dispatch_transparent.dilithium_py.c
+[ 43%] Linking C executable test_suite_ctr_drbg
+[ 43%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_dispatch_transparent.dilithium_py.dir/test_suite_dispatch_transparent.dilithium_py.c.o
 [ 43%] Built target test_suite_ctr_drbg
 [ 43%] Generating test_suite_dispatch_transparent.key.c
-[ 43%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_dispatch_transparent.dilithium_py.dir/test_suite_dispatch_transparent.dilithium_py.c.o
 [ 43%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_dispatch_transparent.key.dir/test_suite_dispatch_transparent.key.c.o
 [ 44%] Linking C executable test_suite_dispatch_transparent.dilithium_py
-[ 44%] Linking C executable test_suite_dispatch_transparent.key
 [ 44%] Built target test_suite_dispatch_transparent.dilithium_py
-[ 44%] Built target test_suite_dispatch_transparent.key
 [ 44%] Generating test_suite_dispatch_transparent.mldsa_multipart.c
+[ 44%] Linking C executable test_suite_dispatch_transparent.key
+[ 44%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_dispatch_transparent.mldsa_multipart.dir/test_suite_dispatch_transparent.mldsa_multipart.c.o
+[ 44%] Built target test_suite_dispatch_transparent.key
 [ 45%] Generating test_suite_dispatch_transparent.sign.c
 [ 45%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_dispatch_transparent.sign.dir/test_suite_dispatch_transparent.sign.c.o
-[ 45%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_dispatch_transparent.mldsa_multipart.dir/test_suite_dispatch_transparent.mldsa_multipart.c.o
-[ 45%] Linking C executable test_suite_dispatch_transparent.sign
 [ 45%] Linking C executable test_suite_dispatch_transparent.mldsa_multipart
-[ 45%] Built target test_suite_dispatch_transparent.sign
 [ 45%] Built target test_suite_dispatch_transparent.mldsa_multipart
 [ 45%] Generating test_suite_ecdsa.c
+[ 45%] Linking C executable test_suite_dispatch_transparent.sign
+[ 45%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ecdsa.dir/test_suite_ecdsa.c.o
+[ 45%] Built target test_suite_dispatch_transparent.sign
 [ 45%] Generating test_suite_ecjpake.c
 [ 45%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ecjpake.dir/test_suite_ecjpake.c.o
-[ 45%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ecdsa.dir/test_suite_ecdsa.c.o
+[ 45%] Linking C executable test_suite_ecdsa
 [ 46%] Linking C executable test_suite_ecjpake
 [ 46%] Built target test_suite_ecjpake
-[ 46%] Linking C executable test_suite_ecdsa
-[ 46%] Generating test_suite_ecp.c
-[ 46%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ecp.dir/test_suite_ecp.c.o
 [ 46%] Built target test_suite_ecdsa
+[ 46%] Generating test_suite_ecp.c
 [ 46%] Generating test_suite_ecp.generated.c
+[ 46%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ecp.dir/test_suite_ecp.c.o
 [ 46%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_ecp.generated.dir/test_suite_ecp.generated.c.o
-[ 46%] Linking C executable test_suite_ecp
 [ 46%] Linking C executable test_suite_ecp.generated
+[ 46%] Linking C executable test_suite_ecp
+[ 46%] Built target test_suite_ecp.generated
 [ 46%] Built target test_suite_ecp
 [ 46%] Generating test_suite_entropy.c
-[ 46%] Built target test_suite_ecp.generated
 [ 47%] Generating test_suite_gcm.aes128_de.c
 [ 47%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_entropy.dir/test_suite_entropy.c.o
 [ 47%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_gcm.aes128_de.dir/test_suite_gcm.aes128_de.c.o
@@ -478,13 +478,13 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 49%] Built target test_suite_gcm.camellia
 [ 49%] Generating test_suite_hmac_drbg.misc.c
 [ 49%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_hmac_drbg.misc.dir/test_suite_hmac_drbg.misc.c.o
+[ 49%] Linking C executable test_suite_hmac_drbg.misc
 [ 50%] Linking C executable test_suite_gcm.misc
-[ 50%] Linking C executable test_suite_hmac_drbg.misc
-[ 50%] Built target test_suite_gcm.misc
-[ 50%] Generating test_suite_hmac_drbg.no_reseed.c
-[ 50%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_hmac_drbg.no_reseed.dir/test_suite_hmac_drbg.no_reseed.c.o
 [ 50%] Built target test_suite_hmac_drbg.misc
+[ 50%] Generating test_suite_hmac_drbg.no_reseed.c
+[ 50%] Built target test_suite_gcm.misc
 [ 50%] Generating test_suite_hmac_drbg.nopr.c
+[ 50%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_hmac_drbg.no_reseed.dir/test_suite_hmac_drbg.no_reseed.c.o
 [ 51%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_hmac_drbg.nopr.dir/test_suite_hmac_drbg.nopr.c.o
 [ 51%] Linking C executable test_suite_hmac_drbg.no_reseed
 [ 51%] Linking C executable test_suite_hmac_drbg.nopr
@@ -511,20 +511,20 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 53%] Generating test_suite_memory_buffer_alloc.c
 [ 53%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_memory_buffer_alloc.dir/test_suite_memory_buffer_alloc.c.o
 [ 53%] Linking C executable test_suite_mdx
-[ 53%] Linking C executable test_suite_memory_buffer_alloc
 [ 53%] Built target test_suite_mdx
 [ 53%] Generating test_suite_nist_kw.c
 [ 53%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_nist_kw.dir/test_suite_nist_kw.c.o
+[ 53%] Linking C executable test_suite_memory_buffer_alloc
 [ 53%] Built target test_suite_memory_buffer_alloc
 [ 53%] Generating test_suite_oid.c
 [ 54%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_oid.dir/test_suite_oid.c.o
-[ 54%] Linking C executable test_suite_oid
 [ 54%] Linking C executable test_suite_nist_kw
+[ 54%] Linking C executable test_suite_oid
 [ 54%] Built target test_suite_nist_kw
-[ 54%] Built target test_suite_oid
 [ 54%] Generating test_suite_pem.c
-[ 54%] Generating test_suite_pk.c
 [ 54%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_pem.dir/test_suite_pem.c.o
+[ 54%] Built target test_suite_oid
+[ 54%] Generating test_suite_pk.c
 [ 54%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_pk.dir/test_suite_pk.c.o
 [ 54%] Linking C executable test_suite_pem
 [ 54%] Built target test_suite_pem
@@ -555,28 +555,28 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 56%] Generating test_suite_platform_threading.c
 [ 56%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_platform_threading.dir/test_suite_platform_threading.c.o
 [ 56%] Linking C executable test_suite_platform_printf
+[ 56%] Built target test_suite_platform_printf
+[ 56%] Generating test_suite_platform_unix.c
+[ 56%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_platform_unix.dir/test_suite_platform_unix.c.o
 [ 57%] Linking C executable test_suite_platform_threading
-[ 57%] Built target test_suite_platform_printf
-[ 57%] Generating test_suite_platform_unix.c
 [ 57%] Built target test_suite_platform_threading
-[ 57%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_platform_unix.dir/test_suite_platform_unix.c.o
 [ 57%] Generating test_suite_platform_util.c
 [ 57%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_platform_util.dir/test_suite_platform_util.c.o
 [ 57%] Linking C executable test_suite_platform_unix
 [ 57%] Built target test_suite_platform_unix
-[ 57%] Linking C executable test_suite_platform_util
 [ 57%] Generating test_suite_poly1305.c
 [ 58%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_poly1305.dir/test_suite_poly1305.c.o
+[ 58%] Linking C executable test_suite_platform_util
 [ 58%] Built target test_suite_platform_util
 [ 58%] Generating test_suite_pqcp_mldsa.dilithium_py.c
 [ 58%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_pqcp_mldsa.dilithium_py.dir/test_suite_pqcp_mldsa.dilithium_py.c.o
 [ 58%] Linking C executable test_suite_poly1305
+[ 58%] Built target test_suite_poly1305
+[ 58%] Generating test_suite_pqcp_mldsa.misc.c
+[ 58%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_pqcp_mldsa.misc.dir/test_suite_pqcp_mldsa.misc.c.o
 [ 58%] Linking C executable test_suite_pqcp_mldsa.dilithium_py
 [ 58%] Built target test_suite_pqcp_mldsa.dilithium_py
-[ 58%] Generating test_suite_pqcp_mldsa.misc.c
-[ 58%] Built target test_suite_poly1305
 [ 58%] Generating test_suite_psa_crypto.concurrent.c
-[ 58%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_pqcp_mldsa.misc.dir/test_suite_pqcp_mldsa.misc.c.o
 [ 58%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto.concurrent.dir/test_suite_psa_crypto.concurrent.c.o
 [ 59%] Linking C executable test_suite_pqcp_mldsa.misc
 [ 59%] Built target test_suite_pqcp_mldsa.misc
@@ -618,29 +618,29 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 62%] Built target test_suite_psa_crypto_entropy
 [ 63%] Generating test_suite_psa_crypto_generate_key.generated.c
 [ 63%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_generate_key.generated.dir/test_suite_psa_crypto_generate_key.generated.c.o
+[ 63%] Linking C executable test_suite_psa_crypto_generate_key.generated
+[ 63%] Built target test_suite_psa_crypto_generate_key.generated
+[ 63%] Generating test_suite_psa_crypto_hash.c
+[ 63%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_hash.dir/test_suite_psa_crypto_hash.c.o
 [ 63%] Linking C executable test_suite_psa_crypto.pkcs1_v15_constant_time
 [ 63%] Built target test_suite_psa_crypto.pkcs1_v15_constant_time
-[ 63%] Generating test_suite_psa_crypto_hash.c
-[ 63%] Linking C executable test_suite_psa_crypto_generate_key.generated
-[ 63%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_hash.dir/test_suite_psa_crypto_hash.c.o
-[ 63%] Built target test_suite_psa_crypto_generate_key.generated
 [ 64%] Generating test_suite_psa_crypto_init.c
 [ 64%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_init.dir/test_suite_psa_crypto_init.c.o
 [ 64%] Linking C executable test_suite_psa_crypto_hash
 [ 64%] Built target test_suite_psa_crypto_hash
 [ 64%] Generating test_suite_psa_crypto_low_hash.generated.c
-[ 64%] Linking C executable test_suite_psa_crypto_init
 [ 64%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_low_hash.generated.dir/test_suite_psa_crypto_low_hash.generated.c.o
+[ 64%] Linking C executable test_suite_psa_crypto_init
 [ 64%] Built target test_suite_psa_crypto_init
 [ 64%] Generating test_suite_psa_crypto_memory.c
 [ 65%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_memory.dir/test_suite_psa_crypto_memory.c.o
-[ 65%] Linking C executable test_suite_psa_crypto_memory
 [ 65%] Linking C executable test_suite_psa_crypto_low_hash.generated
-[ 65%] Built target test_suite_psa_crypto_memory
 [ 65%] Built target test_suite_psa_crypto_low_hash.generated
+[ 65%] Linking C executable test_suite_psa_crypto_memory
 [ 65%] Generating test_suite_psa_crypto_metadata.c
-[ 65%] Generating test_suite_psa_crypto_mldsa.dilithium_py.c
 [ 65%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_metadata.dir/test_suite_psa_crypto_metadata.c.o
+[ 65%] Built target test_suite_psa_crypto_memory
+[ 65%] Generating test_suite_psa_crypto_mldsa.dilithium_py.c
 [ 65%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_mldsa.dilithium_py.dir/test_suite_psa_crypto_mldsa.dilithium_py.c.o
 [ 65%] Linking C executable test_suite_psa_crypto_mldsa.dilithium_py
 [ 65%] Built target test_suite_psa_crypto_mldsa.dilithium_py
@@ -649,8 +649,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 66%] Linking C executable test_suite_psa_crypto_metadata
 [ 66%] Built target test_suite_psa_crypto_metadata
 [ 66%] Generating test_suite_psa_crypto_mldsa.multipart.c
-[ 66%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_mldsa.multipart.dir/test_suite_psa_crypto_mldsa.multipart.c.o
 [ 66%] Linking C executable test_suite_psa_crypto_mldsa.misc
+[ 66%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_mldsa.multipart.dir/test_suite_psa_crypto_mldsa.multipart.c.o
 [ 66%] Built target test_suite_psa_crypto_mldsa.misc
 [ 66%] Generating test_suite_psa_crypto_not_supported.generated.c
 [ 66%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_not_supported.generated.dir/test_suite_psa_crypto_not_supported.generated.c.o
@@ -661,18 +661,18 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 66%] Linking C executable test_suite_psa_crypto_not_supported.generated
 [ 67%] Built target test_suite_psa_crypto_not_supported.generated
 [ 67%] Generating test_suite_psa_crypto_op_fail.generated.c
-[ 67%] Linking C executable test_suite_psa_crypto_not_supported.misc
-[ 67%] Built target test_suite_psa_crypto_not_supported.misc
-[ 67%] Generating test_suite_psa_crypto_op_fail.misc.c
 [ 68%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_op_fail.generated.dir/test_suite_psa_crypto_op_fail.generated.c.o
+[ 68%] Linking C executable test_suite_psa_crypto_not_supported.misc
+[ 68%] Built target test_suite_psa_crypto_not_supported.misc
+[ 68%] Generating test_suite_psa_crypto_op_fail.misc.c
 [ 68%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_op_fail.misc.dir/test_suite_psa_crypto_op_fail.misc.c.o
 [ 68%] Linking C executable test_suite_psa_crypto_op_fail.generated
-[ 68%] Linking C executable test_suite_psa_crypto_op_fail.misc
 [ 68%] Built target test_suite_psa_crypto_op_fail.generated
 [ 68%] Generating test_suite_psa_crypto_pake.c
+[ 68%] Linking C executable test_suite_psa_crypto_op_fail.misc
+[ 68%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_pake.dir/test_suite_psa_crypto_pake.c.o
 [ 68%] Built target test_suite_psa_crypto_op_fail.misc
 [ 69%] Generating test_suite_psa_crypto_persistent_key.c
-[ 69%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_pake.dir/test_suite_psa_crypto_pake.c.o
 [ 69%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_persistent_key.dir/test_suite_psa_crypto_persistent_key.c.o
 [ 69%] Linking C executable test_suite_psa_crypto_persistent_key
 [ 69%] Linking C executable test_suite_psa_crypto_pake
@@ -682,13 +682,13 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 69%] Built target test_suite_psa_crypto_pake
 [ 69%] Generating test_suite_psa_crypto_storage_format.current.c
 [ 69%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_storage_format.current.dir/test_suite_psa_crypto_storage_format.current.c.o
-[ 69%] Linking C executable test_suite_psa_crypto_storage_format.current
 [ 69%] Linking C executable test_suite_psa_crypto_slot_management
+[ 69%] Built target test_suite_psa_crypto_slot_management
+[ 69%] Generating test_suite_psa_crypto_storage_format.misc.c
+[ 69%] Linking C executable test_suite_psa_crypto_storage_format.current
+[ 69%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_storage_format.misc.dir/test_suite_psa_crypto_storage_format.misc.c.o
 [ 70%] Built target test_suite_psa_crypto_storage_format.current
-[ 70%] Generating test_suite_psa_crypto_storage_format.misc.c
-[ 70%] Built target test_suite_psa_crypto_slot_management
 [ 70%] Generating test_suite_psa_crypto_storage_format.v0.c
-[ 70%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_storage_format.misc.dir/test_suite_psa_crypto_storage_format.misc.c.o
 [ 71%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_psa_crypto_storage_format.v0.dir/test_suite_psa_crypto_storage_format.v0.c.o
 [ 71%] Linking C executable test_suite_psa_crypto_storage_format.misc
 [ 71%] Built target test_suite_psa_crypto_storage_format.misc
@@ -707,68 +707,68 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 71%] Generating test_suite_random.c
 [ 71%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_random.dir/test_suite_random.c.o
 [ 71%] Linking C executable test_suite_psa_its
-[ 71%] Linking C executable test_suite_random
 [ 71%] Built target test_suite_psa_its
 [ 71%] Generating test_suite_rsa.constant_time.c
-[ 71%] Built target test_suite_random
 [ 71%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_rsa.constant_time.dir/test_suite_rsa.constant_time.c.o
+[ 71%] Linking C executable test_suite_random
+[ 71%] Built target test_suite_random
 [ 72%] Generating test_suite_rsa.c
 [ 72%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_rsa.dir/test_suite_rsa.c.o
-[ 72%] Linking C executable test_suite_rsa
 [ 72%] Linking C executable test_suite_rsa.constant_time
 [ 72%] Built target test_suite_rsa.constant_time
-[ 72%] Built target test_suite_rsa
-[ 72%] Generating test_suite_rsa.pkcs1_v21.c
 [ 72%] Generating test_suite_rsa.pkcs1_v15.c
 [ 72%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_rsa.pkcs1_v15.dir/test_suite_rsa.pkcs1_v15.c.o
+[ 72%] Linking C executable test_suite_rsa
+[ 72%] Built target test_suite_rsa
+[ 72%] Generating test_suite_rsa.pkcs1_v21.c
 [ 72%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_rsa.pkcs1_v21.dir/test_suite_rsa.pkcs1_v21.c.o
 [ 73%] Linking C executable test_suite_rsa.pkcs1_v15
-[ 73%] Linking C executable test_suite_rsa.pkcs1_v21
-[ 73%] Built target test_suite_rsa.pkcs1_v21
 [ 73%] Built target test_suite_rsa.pkcs1_v15
 [ 73%] Generating test_suite_sha1.c
-[ 73%] Generating test_suite_sha256.c
 [ 73%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha1.dir/test_suite_sha1.c.o
+[ 73%] Linking C executable test_suite_rsa.pkcs1_v21
+[ 73%] Built target test_suite_rsa.pkcs1_v21
+[ 73%] Generating test_suite_sha256.c
+[ 73%] Linking C executable test_suite_sha1
 [ 74%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha256.dir/test_suite_sha256.c.o
-[ 74%] Linking C executable test_suite_sha1
-[ 74%] Linking C executable test_suite_sha256
 [ 74%] Built target test_suite_sha1
 [ 74%] Generating test_suite_sha3.kat.c
+[ 74%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha3.kat.dir/test_suite_sha3.kat.c.o
+[ 74%] Linking C executable test_suite_sha256
 [ 74%] Built target test_suite_sha256
 [ 74%] Generating test_suite_sha3.misc.c
-[ 74%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha3.kat.dir/test_suite_sha3.kat.c.o
 [ 74%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha3.misc.dir/test_suite_sha3.misc.c.o
 [ 74%] Linking C executable test_suite_sha3.kat
+[ 74%] Built target test_suite_sha3.kat
+[ 74%] Generating test_suite_sha3.multi.c
+[ 74%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha3.multi.dir/test_suite_sha3.multi.c.o
 [ 75%] Linking C executable test_suite_sha3.misc
 [ 75%] Built target test_suite_sha3.misc
-[ 75%] Built target test_suite_sha3.kat
-[ 75%] Generating test_suite_sha3.multi.c
 [ 75%] Generating test_suite_sha3.shake_py.c
 [ 75%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha3.shake_py.dir/test_suite_sha3.shake_py.c.o
-[ 75%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha3.multi.dir/test_suite_sha3.multi.c.o
-[ 75%] Linking C executable test_suite_sha3.shake_py
 [ 75%] Linking C executable test_suite_sha3.multi
-[ 75%] Built target test_suite_sha3.shake_py
 [ 75%] Built target test_suite_sha3.multi
 [ 75%] Generating test_suite_sha512.c
-[ 75%] Generating test_suite_tf_psa_crypto_version.c
-[ 75%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_tf_psa_crypto_version.dir/test_suite_tf_psa_crypto_version.c.o
 [ 76%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_sha512.dir/test_suite_sha512.c.o
+[ 76%] Linking C executable test_suite_sha3.shake_py
+[ 76%] Built target test_suite_sha3.shake_py
+[ 76%] Generating test_suite_tf_psa_crypto_version.c
+[ 76%] Building C object tf-psa-crypto/tests/CMakeFiles/test_suite_tf_psa_crypto_version.dir/test_suite_tf_psa_crypto_version.c.o
 [ 76%] Linking C executable test_suite_sha512
-[ 76%] Linking C executable test_suite_tf_psa_crypto_version
 [ 76%] Built target test_suite_sha512
 [ 77%] Building C object library/CMakeFiles/mbedx509.dir/error.c.o
-[ 77%] Built target test_suite_tf_psa_crypto_version
+[ 77%] Linking C executable test_suite_tf_psa_crypto_version
 [ 77%] Building C object library/CMakeFiles/mbedx509.dir/mbedtls_config.c.o
 [ 77%] Building C object library/CMakeFiles/mbedx509.dir/pkcs7.c.o
+[ 77%] Built target test_suite_tf_psa_crypto_version
 [ 77%] Building C object library/CMakeFiles/mbedx509.dir/x509.c.o
 [ 77%] Building C object library/CMakeFiles/mbedx509.dir/x509_create.c.o
 [ 77%] Building C object library/CMakeFiles/mbedx509.dir/x509_crl.c.o
 [ 77%] Building C object library/CMakeFiles/mbedx509.dir/x509_crt.c.o
 [ 78%] Building C object library/CMakeFiles/mbedx509.dir/x509_csr.c.o
 [ 78%] Building C object library/CMakeFiles/mbedx509.dir/x509_oid.c.o
-[ 78%] Building C object library/CMakeFiles/mbedx509.dir/x509write_crt.c.o
 [ 78%] Building C object library/CMakeFiles/mbedx509.dir/x509write.c.o
+[ 78%] Building C object library/CMakeFiles/mbedx509.dir/x509write_crt.c.o
 [ 78%] Building C object library/CMakeFiles/mbedx509.dir/x509write_csr.c.o
 [ 78%] Linking C static library libmbedx509.a
 [ 78%] Built target mbedx509
@@ -782,8 +782,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 80%] Building C object library/CMakeFiles/mbedtls.dir/mps_reader.c.o
 [ 80%] Building C object programs/x509/CMakeFiles/cert_req.dir/cert_req.c.o
 [ 80%] Linking C executable cert_req
-[ 80%] Building C object library/CMakeFiles/mbedtls.dir/mps_trace.c.o
 [ 81%] Building C object programs/x509/CMakeFiles/cert_write.dir/cert_write.c.o
+[ 81%] Building C object library/CMakeFiles/mbedtls.dir/mps_trace.c.o
 [ 81%] Building C object library/CMakeFiles/mbedtls.dir/net_sockets.c.o
 [ 81%] Linking C executable cert_write
 [ 81%] Building C object programs/x509/CMakeFiles/crl_app.dir/crl_app.c.o
@@ -811,26 +811,26 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 84%] Building C object library/CMakeFiles/mbedtls.dir/version_features.c.o
 [ 84%] Linking C static library libmbedtls.a
 [ 84%] Built target mbedtls
-[ 84%] Building C object programs/fuzz/CMakeFiles/fuzz_x509crt.dir/fuzz_x509crt.c.o
 [ 84%] Building C object programs/fuzz/CMakeFiles/fuzz_x509crl.dir/fuzz_x509crl.c.o
+[ 84%] Building C object programs/fuzz/CMakeFiles/fuzz_x509crt.dir/fuzz_x509crt.c.o
 [ 84%] Building C object programs/fuzz/CMakeFiles/fuzz_x509crl.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_onefile.c.o
 [ 84%] Building C object programs/fuzz/CMakeFiles/fuzz_x509crt.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_onefile.c.o
 [ 84%] Linking C executable fuzz_x509crl
 [ 85%] Linking C executable fuzz_x509crt
-[ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_x509csr.dir/fuzz_x509csr.c.o
 [ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_pkcs7.dir/fuzz_pkcs7.c.o
+[ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_x509csr.dir/fuzz_x509csr.c.o
 [ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_pkcs7.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_onefile.c.o
 [ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_x509csr.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_onefile.c.o
-[ 85%] Linking C executable fuzz_pkcs7
 [ 85%] Linking C executable fuzz_x509csr
-[ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_client.dir/fuzz_client.c.o
+[ 85%] Linking C executable fuzz_pkcs7
 [ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_dtlsclient.dir/fuzz_dtlsclient.c.o
+[ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_client.dir/fuzz_client.c.o
 [ 85%] Building C object programs/fuzz/CMakeFiles/fuzz_dtlsclient.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_onefile.c.o
 [ 86%] Building C object programs/fuzz/CMakeFiles/fuzz_client.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_onefile.c.o
 [ 86%] Building C object programs/fuzz/CMakeFiles/fuzz_dtlsclient.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_common.c.o
 [ 86%] Building C object programs/fuzz/CMakeFiles/fuzz_client.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_common.c.o
-[ 86%] Linking C executable fuzz_client
 [ 86%] Linking C executable fuzz_dtlsclient
+[ 86%] Linking C executable fuzz_client
 [ 86%] Building C object programs/fuzz/CMakeFiles/fuzz_dtlsserver.dir/fuzz_dtlsserver.c.o
 [ 86%] Building C object programs/fuzz/CMakeFiles/fuzz_server.dir/fuzz_server.c.o
 [ 87%] Building C object programs/fuzz/CMakeFiles/fuzz_dtlsserver.dir/__/__/tf-psa-crypto/programs/fuzz/fuzz_onefile.c.o
@@ -852,13 +852,13 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 90%] Linking C executable ssl_context_info
 [ 90%] Building C object programs/ssl/CMakeFiles/ssl_fork_server.dir/ssl_fork_server.c.o
 [ 90%] Linking C executable ssl_fork_server
-[ 90%] Building C object programs/ssl/CMakeFiles/ssl_client2.dir/ssl_test_lib.c.o
 [ 90%] Building C object programs/ssl/CMakeFiles/ssl_mail_client.dir/ssl_mail_client.c.o
-[ 90%] Building C object programs/ssl/CMakeFiles/ssl_client2.dir/__/test/query_config.c.o
+[ 90%] Building C object programs/ssl/CMakeFiles/ssl_client2.dir/ssl_test_lib.c.o
 [ 90%] Linking C executable ssl_mail_client
+[ 90%] Building C object programs/ssl/CMakeFiles/ssl_client2.dir/__/test/query_config.c.o
 [ 90%] Building C object programs/ssl/CMakeFiles/ssl_server.dir/ssl_server.c.o
+[ 90%] Linking C executable ssl_server
 [ 91%] Linking C executable ssl_client2
-[ 91%] Linking C executable ssl_server
 [ 91%] Building C object programs/ssl/CMakeFiles/ssl_server2.dir/ssl_server2.c.o
 [ 92%] Building C object programs/ssl/CMakeFiles/ssl_pthread_server.dir/ssl_pthread_server.c.o
 [ 92%] Linking C executable ssl_pthread_server
@@ -870,8 +870,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 92%] Linking C executable query_compile_time_config
 [ 92%] Built target query_compile_time_config
 [ 92%] Building C object programs/test/CMakeFiles/query_included_headers.dir/__/__/framework/tests/programs/query_included_headers.c.o
-[ 92%] Linking C executable query_included_headers
 [ 92%] Building C object programs/ssl/CMakeFiles/ssl_server2.dir/ssl_test_lib.c.o
+[ 92%] Linking C executable query_included_headers
 [ 92%] Built target query_included_headers
 [ 92%] Building C object programs/test/CMakeFiles/selftest.dir/selftest.c.o
 [ 92%] Building C object programs/ssl/CMakeFiles/ssl_server2.dir/__/test/query_config.c.o
@@ -881,8 +881,8 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 92%] Linking C executable ssl_server2
 [ 92%] Building C object programs/test/CMakeFiles/zeroize.dir/__/__/framework/tests/programs/zeroize.c.o
 [ 93%] Linking C executable zeroize
-[ 93%] Linking C executable udp_proxy
 [ 93%] Built target zeroize
+[ 93%] Linking C executable udp_proxy
 [ 93%] Building C object programs/x509/CMakeFiles/cert_app.dir/cert_app.c.o
 [ 93%] Building C object programs/x509/CMakeFiles/load_roots.dir/load_roots.c.o
 [ 93%] Linking C executable cert_app
@@ -891,26 +891,26 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 93%] Generating test_suite_config.tls_combinations.c
 [ 93%] Building C object tests/CMakeFiles/test_suite_config.tls_combinations.dir/test_suite_config.tls_combinations.c.o
 [ 93%] Building C object tests/CMakeFiles/test_suite_config.mbedtls_boolean.dir/test_suite_config.mbedtls_boolean.c.o
+[ 93%] Linking C executable test_suite_config.mbedtls_boolean
 [ 94%] Linking C executable test_suite_config.tls_combinations
-[ 94%] Linking C executable test_suite_config.mbedtls_boolean
 [ 94%] Generating test_suite_constant_time_hmac.c
-[ 94%] Building C object tests/CMakeFiles/test_suite_constant_time_hmac.dir/test_suite_constant_time_hmac.c.o
 [ 94%] Generating test_suite_debug.c
+[ 94%] Building C object tests/CMakeFiles/test_suite_constant_time_hmac.dir/test_suite_constant_time_hmac.c.o
 [ 94%] Building C object tests/CMakeFiles/test_suite_debug.dir/test_suite_debug.c.o
 [ 94%] Linking C executable test_suite_constant_time_hmac
+[ 94%] Linking C executable test_suite_debug
 [ 94%] Generating test_suite_error.c
 [ 94%] Building C object tests/CMakeFiles/test_suite_error.dir/test_suite_error.c.o
-[ 94%] Linking C executable test_suite_debug
 [ 94%] Generating test_suite_mps.c
 [ 94%] Building C object tests/CMakeFiles/test_suite_mps.dir/test_suite_mps.c.o
 [ 94%] Linking C executable test_suite_error
 [ 95%] Generating test_suite_net.c
 [ 95%] Building C object tests/CMakeFiles/test_suite_net.dir/test_suite_net.c.o
 [ 95%] Linking C executable test_suite_net
-[ 95%] Generating test_suite_pkcs7.c
 [ 95%] Linking C executable test_suite_mps
-[ 95%] Building C object tests/CMakeFiles/test_suite_pkcs7.dir/test_suite_pkcs7.c.o
+[ 95%] Generating test_suite_pkcs7.c
 [ 95%] Generating test_suite_ssl.c
+[ 95%] Building C object tests/CMakeFiles/test_suite_pkcs7.dir/test_suite_pkcs7.c.o
 [ 95%] Building C object tests/CMakeFiles/test_suite_ssl.dir/test_suite_ssl.c.o
 [ 96%] Linking C executable test_suite_pkcs7
 [ 96%] Generating test_suite_ssl.records.c
@@ -930,15 +930,15 @@ $ cmake --build /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/build -j 2 
 [ 98%] Linking C executable test_suite_ssl.tls-defrag
 [ 99%] Linking C executable test_suite_timing
 [ 99%] Generating test_suite_version.c
-[ 99%] Building C object tests/CMakeFiles/test_suite_version.dir/test_suite_version.c.o
 [ 99%] Generating test_suite_x509_oid.c
+[ 99%] Building C object tests/CMakeFiles/test_suite_version.dir/test_suite_version.c.o
 [ 99%] Building C object tests/CMakeFiles/test_suite_x509_oid.dir/test_suite_x509_oid.c.o
 [ 99%] Linking C executable test_suite_version
 [ 99%] Linking C executable test_suite_x509_oid
-[ 99%] Generating test_suite_x509write.c
 [100%] Generating test_suite_x509parse.c
-[100%] Building C object tests/CMakeFiles/test_suite_x509write.dir/test_suite_x509write.c.o
+[100%] Generating test_suite_x509write.c
 [100%] Building C object tests/CMakeFiles/test_suite_x509parse.dir/test_suite_x509parse.c.o
+[100%] Building C object tests/CMakeFiles/test_suite_x509write.dir/test_suite_x509write.c.o
 [100%] Linking C executable test_suite_x509write
 [100%] Linking C executable test_suite_x509parse
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/tf-psa-crypto/programs/test/benchmark.c: In function 'mbedtls_set_alarm':
@@ -967,28 +967,28 @@ gmake[1]: *** [CMakeFiles/Makefile2:7067: programs/x509/CMakeFiles/cert_req.dir/
 gmake[2]: *** [programs/x509/CMakeFiles/cert_write.dir/build.make:149: programs/x509/cert_write] Error 1
 gmake[2]: Target 'programs/x509/CMakeFiles/cert_write.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:7095: programs/x509/CMakeFiles/cert_write.dir/all] Error 2
-/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6x509_inet_pton_ipv6':
-/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:':
-2846:(.text/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:+0x2846:7d0)(: undefined reference to `.text__inet_pton+0x'
-7d0): undefined reference to `__inet_pton'
-/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o)../../library/libmbedx509.a(x509_crt.c.o): in function `: in function `x509_inet_pton_ipv4x509_inet_pton_ipv4':
-':
-/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:2851:((.text.text+0x+0x830830)): undefined reference to `: undefined reference to `__inet_pton__inet_pton'
-'
-/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: : ../../library/libmbedx509.a(x509_crt.c.o): in function `../../library/libmbedx509.a(x509_crt.c.o)x509_inet_pton_ipv6: in function `':
-x509_inet_pton_ipv6/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:':
-2846:/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:(2846:.text(+0x.text1a6c+0x)1a6c: undefined reference to `)__inet_pton: undefined reference to `'
-__inet_pton'
-/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `../../library/libmbedx509.a(x509_crt.c.o)x509_inet_pton_ipv4: in function `':
-x509_inet_pton_ipv4/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:':
-2851:/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:(2851:.text(+0x.text1a8c+0x)1a8c: undefined reference to `)__inet_pton: undefined reference to `'
-__inet_pton'
-gmake[2]: *** [programs/fuzz/CMakeFiles/fuzz_x509crt.dir/build.make:172: programs/fuzz/fuzz_x509crt] Error 1
-gmake[2]: Target 'programs/fuzz/CMakeFiles/fuzz_x509crt.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:6242: programs/fuzz/CMakeFiles/fuzz_x509crt.dir/all] Error 2
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x830): undefined reference to `__inet_pton'
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
+../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x830): undefined reference to `__inet_pton'
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
+/home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
 gmake[2]: *** [programs/fuzz/CMakeFiles/fuzz_x509crl.dir/build.make:172: programs/fuzz/fuzz_x509crl] Error 1
 gmake[2]: Target 'programs/fuzz/CMakeFiles/fuzz_x509crl.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:6212: programs/fuzz/CMakeFiles/fuzz_x509crl.dir/all] Error 2
+gmake[2]: *** [programs/fuzz/CMakeFiles/fuzz_x509crt.dir/build.make:172: programs/fuzz/fuzz_x509crt] Error 1
+gmake[2]: Target 'programs/fuzz/CMakeFiles/fuzz_x509crt.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:6242: programs/fuzz/CMakeFiles/fuzz_x509crt.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
@@ -1007,9 +1007,9 @@ gmake[1]: *** [CMakeFiles/Makefile2:6212: programs/fuzz/CMakeFiles/fuzz_x509crl.
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
 gmake[2]: *** [programs/fuzz/CMakeFiles/fuzz_x509csr.dir/build.make:172: programs/fuzz/fuzz_x509csr] Error 1
 gmake[2]: Target 'programs/fuzz/CMakeFiles/fuzz_x509csr.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:6272: programs/fuzz/CMakeFiles/fuzz_x509csr.dir/all] Error 2
 gmake[2]: *** [programs/fuzz/CMakeFiles/fuzz_pkcs7.dir/build.make:172: programs/fuzz/fuzz_pkcs7] Error 1
 gmake[2]: Target 'programs/fuzz/CMakeFiles/fuzz_pkcs7.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:6272: programs/fuzz/CMakeFiles/fuzz_x509csr.dir/all] Error 2
 gmake[1]: *** [CMakeFiles/Makefile2:6302: programs/fuzz/CMakeFiles/fuzz_pkcs7.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
@@ -1086,9 +1086,6 @@ gmake[1]: *** [CMakeFiles/Makefile2:6422: programs/fuzz/CMakeFiles/fuzz_server.d
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
-gmake[2]: *** [programs/ssl/CMakeFiles/dtls_client.dir/build.make:156: programs/ssl/dtls_client] Error 1
-gmake[2]: Target 'programs/ssl/CMakeFiles/dtls_client.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:6452: programs/ssl/CMakeFiles/dtls_client.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedtls.a(net_sockets.c.o): in function `mbedtls_net_connect':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:162:(.text+0x80): undefined reference to `getaddrinfo'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:169:(.text+0xa0): undefined reference to `socket'
@@ -1112,6 +1109,9 @@ gmake[1]: *** [CMakeFiles/Makefile2:6452: programs/ssl/CMakeFiles/dtls_client.di
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:382:(.text+0x510): undefined reference to `bind'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedtls.a(net_sockets.c.o): in function `mbedtls_net_free':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:678:(.text+0xb28): undefined reference to `shutdown'
+gmake[2]: *** [programs/ssl/CMakeFiles/dtls_client.dir/build.make:156: programs/ssl/dtls_client] Error 1
+gmake[2]: Target 'programs/ssl/CMakeFiles/dtls_client.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:6452: programs/ssl/CMakeFiles/dtls_client.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
@@ -1311,9 +1311,6 @@ gmake[1]: *** [CMakeFiles/Makefile2:6663: programs/ssl/CMakeFiles/ssl_mail_clien
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
-gmake[2]: *** [programs/ssl/CMakeFiles/ssl_client2.dir/build.make:188: programs/ssl/ssl_client2] Error 1
-gmake[2]: Target 'programs/ssl/CMakeFiles/ssl_client2.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:6573: programs/ssl/CMakeFiles/ssl_client2.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedtls.a(net_sockets.c.o): in function `mbedtls_net_connect':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:162:(.text+0x80): undefined reference to `getaddrinfo'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:169:(.text+0xa0): undefined reference to `socket'
@@ -1337,6 +1334,9 @@ gmake[1]: *** [CMakeFiles/Makefile2:6573: programs/ssl/CMakeFiles/ssl_client2.di
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:382:(.text+0x510): undefined reference to `bind'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedtls.a(net_sockets.c.o): in function `mbedtls_net_free':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:678:(.text+0xb28): undefined reference to `shutdown'
+gmake[2]: *** [programs/ssl/CMakeFiles/ssl_server.dir/build.make:156: programs/ssl/ssl_server] Error 1
+gmake[2]: Target 'programs/ssl/CMakeFiles/ssl_server.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:6693: programs/ssl/CMakeFiles/ssl_server.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
@@ -1345,9 +1345,9 @@ gmake[1]: *** [CMakeFiles/Makefile2:6573: programs/ssl/CMakeFiles/ssl_client2.di
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
-gmake[2]: *** [programs/ssl/CMakeFiles/ssl_server.dir/build.make:156: programs/ssl/ssl_server] Error 1
-gmake[2]: Target 'programs/ssl/CMakeFiles/ssl_server.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:6693: programs/ssl/CMakeFiles/ssl_server.dir/all] Error 2
+gmake[2]: *** [programs/ssl/CMakeFiles/ssl_client2.dir/build.make:188: programs/ssl/ssl_client2] Error 1
+gmake[2]: Target 'programs/ssl/CMakeFiles/ssl_client2.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:6573: programs/ssl/CMakeFiles/ssl_client2.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
@@ -1419,7 +1419,7 @@ gmake[1]: *** [CMakeFiles/Makefile2:6724: programs/ssl/CMakeFiles/ssl_server2.di
 gmake[2]: *** [programs/test/CMakeFiles/udp_proxy.dir/build.make:150: programs/test/udp_proxy] Error 1
 gmake[2]: Target 'programs/test/CMakeFiles/udp_proxy.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:6925: programs/test/CMakeFiles/udp_proxy.dir/all] Error 2
-/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
+/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x830): undefined reference to `__inet_pton'
@@ -1435,7 +1435,7 @@ gmake[1]: *** [CMakeFiles/Makefile2:6925: programs/test/CMakeFiles/udp_proxy.dir
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
-/home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../../library/libmbedtls.a(net_sockets.c.o): in function `mbedtls_net_connect':
+../../library/libmbedtls.a(net_sockets.c.o): in function `mbedtls_net_connect':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:162:(.text+0x80): undefined reference to `getaddrinfo'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:169:(.text+0xa0): undefined reference to `socket'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/net_sockets.c:176:(.text+0xb4): undefined reference to `connect'
@@ -1472,9 +1472,6 @@ gmake[1]: *** [CMakeFiles/Makefile2:7039: programs/x509/CMakeFiles/cert_app.dir/
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
-gmake[2]: *** [tests/CMakeFiles/test_suite_config.tls_combinations.dir/build.make:166: tests/test_suite_config.tls_combinations] Error 1
-gmake[2]: Target 'tests/CMakeFiles/test_suite_config.tls_combinations.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:7320: tests/CMakeFiles/test_suite_config.tls_combinations.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
@@ -1486,6 +1483,9 @@ gmake[1]: *** [CMakeFiles/Makefile2:7320: tests/CMakeFiles/test_suite_config.tls
 gmake[2]: *** [tests/CMakeFiles/test_suite_config.mbedtls_boolean.dir/build.make:170: tests/test_suite_config.mbedtls_boolean] Error 1
 gmake[2]: Target 'tests/CMakeFiles/test_suite_config.mbedtls_boolean.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:7289: tests/CMakeFiles/test_suite_config.mbedtls_boolean.dir/all] Error 2
+gmake[2]: *** [tests/CMakeFiles/test_suite_config.tls_combinations.dir/build.make:166: tests/test_suite_config.tls_combinations] Error 1
+gmake[2]: Target 'tests/CMakeFiles/test_suite_config.tls_combinations.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:7320: tests/CMakeFiles/test_suite_config.tls_combinations.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
@@ -1649,6 +1649,9 @@ gmake[1]: *** [CMakeFiles/Makefile2:7692: tests/CMakeFiles/test_suite_timing.dir
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
+gmake[2]: *** [tests/CMakeFiles/test_suite_version.dir/build.make:166: tests/test_suite_version] Error 1
+gmake[2]: Target 'tests/CMakeFiles/test_suite_version.dir/build' not remade because of errors.
+gmake[1]: *** [CMakeFiles/Makefile2:7723: tests/CMakeFiles/test_suite_version.dir/all] Error 2
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv6':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d0): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
@@ -1657,9 +1660,6 @@ gmake[1]: *** [CMakeFiles/Makefile2:7692: tests/CMakeFiles/test_suite_timing.dir
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x1a6c): undefined reference to `__inet_pton'
 /home/chirag/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ld: ../library/libmbedx509.a(x509_crt.c.o): in function `x509_inet_pton_ipv4':
 /home/chirag/qnx-porter/ports-aarch64le/mbedtls/work/src/library/x509_crt.c:2851:(.text+0x1a8c): undefined reference to `__inet_pton'
-gmake[2]: *** [tests/CMakeFiles/test_suite_version.dir/build.make:166: tests/test_suite_version] Error 1
-gmake[2]: Target 'tests/CMakeFiles/test_suite_version.dir/build' not remade because of errors.
-gmake[1]: *** [CMakeFiles/Makefile2:7723: tests/CMakeFiles/test_suite_version.dir/all] Error 2
 gmake[2]: *** [tests/CMakeFiles/test_suite_x509_oid.dir/build.make:166: tests/test_suite_x509_oid] Error 1
 gmake[2]: Target 'tests/CMakeFiles/test_suite_x509_oid.dir/build' not remade because of errors.
 gmake[1]: *** [CMakeFiles/Makefile2:7754: tests/CMakeFiles/test_suite_x509_oid.dir/all] Error 2

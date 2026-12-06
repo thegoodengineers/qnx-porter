@@ -3,6 +3,7 @@
   "url": "https://github.com/Mbed-TLS/mbedtls.git",
   "version": "v4.2.0",
   "commit": "ece41aa84d7879d7e55c59e955a5884b541f7f3b",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "aarch64le",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 2,
   "tests_passed": 147,
   "tests_total": 148,
+  "cases_passed": 41728,
+  "cases_total": 41729,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,19 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 47.7,
+  "linux_interfaces": null,
+  "minutes": 67.0,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-13T20:20:33+00:00"
+  "hangs": [
+    {
+      "name": "psa_crypto.pbkdf2-suite",
+      "pidin": "     pid tid name               STATE          Blocked                      kernel call      \n17178645   1 _psa_crypto.pbkdf2 RUNNING                                                      \n\nkilled on the target after 300 s",
+      "trace": "pid 17178645 tid 1: ran 938 time(s), 0 kernel call(s)",
+      "kev": "hang-1.kev"
+    }
+  ],
+  "finished": "2026-12-06T11:20:10+00:00"
 }
