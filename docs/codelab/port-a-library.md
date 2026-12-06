@@ -1,9 +1,10 @@
 id: port-a-library
 title: Port a CMake C Library to QNX 8.0 and Run Its Own Tests on a QEMU Target
 summary: Cross-compile an open-source CMake C library with qcc using qnx-porter, run the library's own test suite on a QNX 8.0 target in QEMU, read a QNX core dump with the SDP's gdb, and link sockets from libsocket
-categories: qnx, porting, cmake, qemu
+categories: Porting & Open Source
 tags: intermediate
-difficulty: 2
+platforms: QEMU, Ubuntu, Windows (WSL)
+published: 2026-11-13
 status: published
 authors: The Good Engineers
 feedback_link: https://github.com/thegoodengineers/qnx-porter/issues
@@ -23,7 +24,7 @@ to find out why. Then you port a second library, mbedtls, that needs QNX's `libs
 file, builds, applies reviewable patches, copies the build to the target and runs the tests there. This codelab
 explains what each of those steps does on QNX, so you can do the same by hand.
 
-**What you will learn:**
+**What you'll learn:**
 
 * Why QNX code is cross-compiled with `qcc`, and what a CMake toolchain file for QNX 8.0 contains
 * What `mkqnximage` builds, and how to boot a QNX 8.0 target in QEMU
@@ -31,9 +32,10 @@ explains what each of those steps does on QNX, so you can do the same by hand.
 * How to read a QNX core dump with the SDP's gdb, and what a `printf("%s", NULL)` crash looks like on QNX
 * Why socket code on QNX links with `-l socket`
 
-**Prerequisites:**
+**What you'll need:**
 
 * Ubuntu 22.04 or 24.04, or Windows 11 with WSL2 Ubuntu 22.04. QNX's `mkqnximage` runs QEMU targets on Ubuntu.
+* `sudo` on that machine (for `apt` and for the QEMU network bridge).
 * QNX SDP 8.0 installed at `~/qnx800` with the free non-commercial licence. QNX's codelab
   [Get a non-commercial QNX licence](https://qnx.github.io/codelabs/get-non-commercial-qnx-license/index.html)
   and steps 1 to 3 of our [SETUP.md](https://github.com/thegoodengineers/qnx-porter/blob/main/SETUP.md) cover
@@ -41,12 +43,14 @@ explains what each of those steps does on QNX, so you can do the same by hand.
 * 20 GB of free disk and about 2 GB of free RAM for the QEMU target.
 * You have built a C project with CMake before.
 
-**How to read this codelab:** **[host]** means your Ubuntu (or WSL) terminal, inside your `qnx-porter` clone.
-**[QNX]** means a shell on the QNX target.
+**How to read this codelab:** **[host]** means your Ubuntu (or WSL) terminal, inside your `qnx-porter` clone,
+with the SDP environment loaded and the virtual environment active (step 2). Every hands-on step starts with its goal.
 
 <aside class="positive">
 Every "you should see" block is copied from a real run on QNX 8.0, and each one names the file in the repository
-it comes from. Our paths contain <code>/home/chirag</code>; yours will contain your own home folder.
+it comes from. Our paths contain <code>/home/chirag/qnx-porter</code> (or <code>/home/chirag/codelab-check/qnx-porter</code>
+for our run of this codelab on 6 Dec 2026); yours contain the path of your own clone. Memory
+addresses in backtraces differ in every run.
 </aside>
 
 This is the focused version. The full reference, with every option, the whole 61-library campaign and how to
@@ -56,6 +60,8 @@ write your own porting rule, is the long [qnx-porter codelab](https://github.com
 
 ## Get the cross-compiler and qnx-porter
 Duration: 8:00
+
+Goal: a terminal where `qcc` and `qnx-porter` both run.
 
 ### Why cross-compile
 
@@ -72,13 +78,27 @@ QNX 8.0 docs: [qcc, q++](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neu
 ```bash
 sudo apt update && sudo apt install -y build-essential cmake ninja-build meson autoconf automake libtool \
   pkg-config git python3 python3-pip qemu-system-x86 qemu-utils bridge-utils net-tools openssh-client \
-  protobuf-compiler tcl
+  protobuf-compiler tcl python3-venv
 git clone https://github.com/thegoodengineers/qnx-porter && cd qnx-porter
-python3 -m pip install --user --upgrade pip   # Ubuntu 22.04's pip 22 cannot do editable installs
-python3 -m pip install --user -e ".[test]"
+python3 -m venv ~/qnx-porter-venv && source ~/qnx-porter-venv/bin/activate
+python3 -m pip install --upgrade pip   # Ubuntu 22.04's pip 22 cannot do editable installs
+python3 -m pip install -e ".[test]"
+qnx-porter --help | head -1
 ```
 
-`~/.local/bin` must be on your `PATH` for the `qnx-porter` command after a `--user` install.
+The virtual environment keeps qnx-porter and its Python packages out of your system Python; Ubuntu 24.04's
+Python refuses `pip install --user` outright (`externally-managed-environment`). `-e` installs the clone itself,
+so the `qnx-porter` command runs the code you are reading. In every new terminal, run
+`source ~/qnx-porter-venv/bin/activate` again, or `qnx-porter` is "command not found". The install prints a
+setuptools `BuildBackendWarning: Editable installation` box; it is harmless. The install took 29 s in one of our
+runs and 93 s in another.
+
+You should see the usage line (from
+[`results/runs/codelab-check.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/codelab-check.log),
+our run of this codelab):
+```
+usage: qnx-porter [-h] {port,crate,detect,doctor,selftest} ...
+```
 
 ### Load the SDP environment
 
@@ -88,13 +108,30 @@ source ~/qnx800/qnxsdp-env.sh
 qcc -V
 ```
 
-`qnxsdp-env.sh` sets `QNX_HOST` (the host tools, including `qcc`) and `QNX_TARGET` (the target sysroot). The
-`qcc -V` list must include `gcc_ntox86_64`. Add the `source` line to `~/.bashrc` so every new terminal has it.
+`qnxsdp-env.sh` sets `QNX_HOST` (the host tools, including `qcc`) and `QNX_TARGET` (the target sysroot). Add the
+`source` line to `~/.bashrc` so every new terminal has it.
+
+You should see the two variables, then the list of targets `qcc` can build for, which must include
+`gcc_ntox86_64` (from [`results/runs/codelab-check.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/codelab-check.log)):
+```
+QNX_HOST=/home/chirag/qnx800/host/linux/x86_64
+QNX_TARGET=/home/chirag/qnx800/target/qnx
+...
+cc: targets available in /home/chirag/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntox86_64_gpp
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntoaarch64le_gpp
+```
 
 ---
 
 ## Boot QNX 8.0 in QEMU with mkqnximage
 Duration: 10:00
+
+Goal: a QNX 8.0 x86_64 target running in QEMU at `172.31.1.11` that answers ssh.
 
 ### What mkqnximage builds
 
@@ -115,6 +152,9 @@ not copy into the image. Without it, sshd exits at boot and ssh is refused.
 
 ### Build and boot the target
 
+If you already have a QNX 8.0 target running at `172.31.1.11` (for example from step 4 of SETUP.md), skip these
+three commands and go to the checkpoint.
+
 **[host]**
 ```bash
 sudo scripts/qemu_target.sh net "$USER"   # once per boot (on WSL: after every `wsl --shutdown`)
@@ -122,7 +162,9 @@ scripts/qemu_target.sh build              # makes the image in ~/qnx-images/qemu
 scripts/qemu_target.sh start              # boots headless, waits for ssh, prints the target's uname -a
 ```
 
-`net` creates the `br0` bridge with QNX's own `qemu/net.sh` and starts a DHCP and DNS server on it. `start`
+`net` asks for your sudo password. It creates the `br0` bridge with QNX's own `qemu/net.sh`, starts a DHCP and
+DNS server on it (installing `dnsmasq-base` if it is missing) and adds you to the `kvm` group so QEMU can use
+hardware virtualisation. `build` creates an ssh key at `~/.ssh/id_ed25519` if you have none. `start`
 boots QEMU headless (`mkqnximage --run=-h`) and prints the target's `uname -a` once ssh answers. The target is at
 `172.31.1.11`.
 
@@ -141,7 +183,21 @@ qnx-porter doctor --target root@172.31.1.11
 ```
 
 `doctor` checks the SDP install, the host tools and the target. Every line must start with `ok`, and the last line
-is `all checks passed`. A `BAD` line names what is missing, usually with a `fix:` line under it.
+is `all checks passed`. A `BAD` line names what is missing, usually with a `fix:` line under it. It takes a few
+seconds.
+
+You should see (from [`results/runs/codelab-check.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/codelab-check.log)):
+```
+ok  QNX_HOST         /home/chirag/qnx800/host/linux/x86_64
+ok  QNX_TARGET       /home/chirag/qnx800/target/qnx
+ok  qcc              /home/chirag/qnx800/host/linux/x86_64/usr/bin/qcc
+...
+ok  SDP complete     no empty compiler or libc files
+ok  qcc builds hello ok
+...
+ok  QNX target       QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+all checks passed
+```
 
 <aside class="negative">
 The target takes 2 GB of RAM (<code>--ram=2G</code>). On WSL, QEMU is started with <code>setsid</code> so it
@@ -153,17 +209,25 @@ outlives the shell that started it, and a sleeping laptop pauses WSL, QEMU and e
 ## Port json-c with one command
 Duration: 5:00
 
+Goal: json-c built for QNX 8.0 and its own test suite passing on the target.
+
+We use json-c's 2024 release, `json-c-0.18-20240915`, because the outputs in this codelab come from our campaign at
+the 2024 tags (`campaign-2024.yaml`). Our main campaign (`campaign.yaml`) has since moved to json-c's newest
+release; the same test crashes the same way there.
+
 **[host]**
 ```bash
 qnx-porter port https://github.com/json-c/json-c.git --tag json-c-0.18-20240915 \
   --target root@172.31.1.11 --no-model
 ```
 
-`--no-model` uses only qnx-porter's deterministic rules; no language model is called.
+`--no-model` uses only qnx-porter's deterministic rules; no language model is called. In our run of this
+codelab the port took 3.2 minutes, with 2 build jobs and another campaign sharing the target
+(`export QNX_PORTER_JOBS=2` limits the parallel build jobs on a host with little memory).
 
 You should see (from
-[`results/runs/campaign-7.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/campaign-7.log),
-printed by the same porting function the `port` command calls; long lines are cut in the log itself):
+[`results/runs/codelab-check.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/codelab-check.log);
+qnx-porter cuts long lines itself):
 ```
 [1/5] fetch https://github.com/json-c/json-c.git @ json-c-0.18-20240915
 [2/5] build system: cmake; target: x86_64-pc-nto-qnx8.0.0
@@ -172,7 +236,7 @@ printed by the same porting function the `port` command calls; long lines are cu
       24/25 tests passed
       fix 0001 [printf-null] Crash on QNX: printf() at tests/test_json_patch.c:31 formats a NULL pointer with %s (backtrace: strlen <- printf). glibc prints "(null)" for that, QNX's libc faults; C lea
       after crash fixes: 25/25 tests passed
-[5/5] report: /home/chirag/qnx-porter/ports/json-c/REPORT.md
+[5/5] report: /home/chirag/codelab-check/qnx-porter/ports/json-c/REPORT.md
 ```
 
 What happened, in five stages:
@@ -184,6 +248,10 @@ What happened, in five stages:
    runs the tests again: 25/25.
 5. **report:** everything is in `ports/json-c/`: `REPORT.md`, `qnx.patch`, the toolchain file and `logs/`.
 
+Your clone already held our own json-c port in `ports/json-c/`; your run replaced it, so `git status` now lists
+those files as modified. `git checkout -- ports/json-c` puts ours back, and `ports-2024/json-c/` keeps our port at
+the same tag as yours, for comparison.
+
 The next three steps open up stages 3, 4 and the crash.
 
 ---
@@ -191,16 +259,19 @@ The next three steps open up stages 3, 4 and the crash.
 ## Read the toolchain file: cross-compiling with qcc
 Duration: 5:00
 
+Goal: understand the one file that turns an ordinary CMake build into a QNX cross-compile.
+
 CMake cross-compiles when a *toolchain file* tells it the target system, the compilers and the sysroot. Most
 upstream projects ship none for QNX. qnx-porter wrote one for json-c.
 
 **[host]**
 ```bash
-cat ports-2024/json-c/qnx-toolchain.cmake
+cat ports/json-c/qnx-toolchain.cmake
 ```
 
-The start of ours
-([`ports-2024/json-c/qnx-toolchain.cmake`](https://github.com/thegoodengineers/qnx-porter/blob/main/ports-2024/json-c/qnx-toolchain.cmake)):
+The start of yours is the same as the start of ours
+([`ports-2024/json-c/qnx-toolchain.cmake`](https://github.com/thegoodengineers/qnx-porter/blob/main/ports-2024/json-c/qnx-toolchain.cmake)),
+apart from your home folder:
 ```
 # Generated by qnx-porter for QNX SDP 8.0, x86_64.
 set(CMAKE_SYSTEM_NAME QNX)
@@ -224,10 +295,10 @@ CMake docs: [cmake-toolchains](https://cmake.org/cmake/help/latest/manual/cmake-
 
 Check which compiler CMake used. **[host]**
 ```bash
-grep "C compiler" ports-2024/json-c/logs/round-01.log
+grep "C compiler" ports/json-c/logs/round-01.log
 ```
 
-From our
+You should see the same four lines as in our
 [`ports-2024/json-c/logs/round-01.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/ports-2024/json-c/logs/round-01.log):
 ```
 -- The C compiler identification is QCC 12.2.0
@@ -240,6 +311,8 @@ From our
 
 ## Run the library's own tests on QNX over ssh
 Duration: 7:00
+
+Goal: see how tests built on the host ran on QNX, and confirm the target is the machine that ran them.
 
 ### Why the tests run over ssh
 
@@ -264,19 +337,16 @@ CMake and no `ctest`. So the test list stays on the host and every test command 
 
 **[host]**
 ```bash
-head -3 ports-2024/json-c/logs/tests.log
+head -3 ports/json-c/logs/tests.log
+tail -1 ports/json-c/logs/tests.log
 ```
 
-From our
-[`ports-2024/json-c/logs/tests.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/ports-2024/json-c/logs/tests.log)
-(the log of the last test run, after the crash fix):
+`tests.log` is the log of the last test run, after the crash fix. You should see (from
+[`results/runs/codelab-check.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/codelab-check.log)):
 ```
-$ ctest --show-only=json-v1 (in /home/chirag/qnx-porter/ports/json-c/work/build); every test command runs on root@172.31.1.11 over ssh
+$ ctest --show-only=json-v1 (in /home/chirag/codelab-check/qnx-porter/ports/json-c/work/build); every test command runs on root@172.31.1.11 over ssh
 PASS  test1 (exit 0)
 PASS  test2 (exit 0)
-```
-and its last line is:
-```
 25/25 tests passed on the QNX target
 ```
 
@@ -287,12 +357,20 @@ and its last line is:
 ssh root@172.31.1.11 uname -a
 ```
 
-This prints the same QNX `uname -a` line that `start` printed: the machine that ran the tests is QNX 8.0.
+The first time you connect, ssh shows the target's key fingerprint and asks whether to continue: type `yes`.
+(qnx-porter itself skips this question, so the port worked without it.) You should see the same QNX line that
+`doctor` printed: the machine that ran the tests is QNX 8.0. From
+[`results/runs/codelab-check.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/codelab-check.log):
+```
+QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+```
 
 ---
 
 ## Read a QNX core dump with the SDP's gdb
 Duration: 10:00
+
+Goal: find out, from the core dump alone, why one test crashed on QNX and passes on Linux.
 
 One json-c test, `test_json_patch`, died with a memory fault on QNX. Here is how to find out why.
 
@@ -320,12 +398,19 @@ $QNX_HOST/usr/bin/x86_64-nto-qnx8.0.0-gdb -q -batch \
   -ex "bt 12" <binary> <binary>.core
 ```
 
-qnx-porter saved what gdb printed for json-c. **[host]**
+<aside class="negative">
+Do not point it at json-c's <code>work/build/tests/test_json_patch</code> and <code>work/cores/test_json_patch.core</code>
+now. qnx-porter rebuilt that binary after the fix, so it no longer matches the core: gdb warns
+<code>exec file is newer than core file</code> and every caller of <code>printf</code> (frame #4 on) is <code>?? ()</code>.
+Run gdb before you rebuild, as qnx-porter did.
+</aside>
+
+qnx-porter saved what gdb printed for json-c, before the rebuild. **[host]**
 ```bash
-cat ports-2024/json-c/logs/crashes.log
+cat ports/json-c/logs/crashes.log
 ```
 
-From our
+Yours has the same frames as ours, with your paths and other addresses. From our
 [`ports-2024/json-c/logs/crashes.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/ports-2024/json-c/logs/crashes.log)
 (gdb prints frame #0 twice):
 ```
@@ -362,7 +447,7 @@ behaviour. json-c's library code is fine; the test is glibc-only.
 cat ports/json-c/patches/0001-printf-null-test-json-patch-c.patch
 ```
 
-From our
+Yours is the same as ours,
 [`ports/json-c/patches/0001-printf-null-test-json-patch-c.patch`](https://github.com/thegoodengineers/qnx-porter/blob/main/ports/json-c/patches/0001-printf-null-test-json-patch-c.patch):
 ```
 Subject: [qnx-porter 0001] printf-null
@@ -413,6 +498,8 @@ undefined behaviour, here a test of json-c.
 ## A library that needs libsocket: mbedtls
 Duration: 10:00
 
+Goal: watch a link error that only happens on QNX, and the one-line toolchain fix for it.
+
 ### Sockets live in libsocket on QNX
 
 On Linux, `socket()`, `connect()`, `inet_pton()` and the rest are in glibc, so nobody writes `-lsocket`. On QNX
@@ -428,24 +515,30 @@ A Linux-first CMake project builds every object fine and then fails at the link 
 
 **[host]**
 ```bash
-qnx-porter port https://github.com/Mbed-TLS/mbedtls.git --tag v3.6.2 --arg -DENABLE_PROGRAMS=OFF \
+qnx-porter port https://github.com/Mbed-TLS/mbedtls.git --tag v3.6.2 --arg=-DENABLE_PROGRAMS=OFF \
   --target root@172.31.1.11 --no-model
 ```
 
-`--arg` passes a configure option to CMake; `-DENABLE_PROGRAMS=OFF` is what our campaign uses for mbedtls. Our
-port took 4.6 minutes.
+`--arg` passes a configure option to CMake; `-DENABLE_PROGRAMS=OFF` (do not build mbedtls's example programs) is
+what our 2024 campaign used for mbedtls 3.6.2. Write it with `=`: a value that starts with `-` would otherwise be
+read as another option, and qnx-porter stops with `argument --arg: expected one argument`.
+
+This is the longest step: most of the time goes on running 130 test suites on the target, one ssh session each.
+The port took 4.6 minutes in our campaign (run 7) on an otherwise idle machine, and 35.8 minutes in our run of
+this codelab, with 2 build jobs and another campaign sharing the host and the target.
 
 You should see (from
-[`results/runs/campaign-7.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/campaign-7.log)):
+[`results/runs/codelab-check.log`](https://github.com/thegoodengineers/qnx-porter/blob/main/results/runs/codelab-check.log);
+the number of link errors in round 1 can differ, our campaign run 7 had 26):
 ```
 [1/5] fetch https://github.com/Mbed-TLS/mbedtls.git @ v3.6.2
 [2/5] build system: cmake; target: x86_64-pc-nto-qnx8.0.0
-      round 1: 26 error(s); first: /home/chirag/qnx-porter/ports/mbedtls/work/src/library/x509_crt.c:2867:(.text+0x843): undefined reference to `__inet_pton'
+      round 1: 23 error(s); first: /home/chirag/codelab-check/qnx-porter/ports/mbedtls/work/src/library/x509_crt.c:2867:(.text+0x843): undefined reference to `__inet_pton'
       fix 0001 [link-libsocket] `__inet_pton` is in QNX's libsocket, not in libc as on Linux: link with -lsocket.
 [3/5] build OK after 2 round(s)
 [4/5] tests on target root@172.31.1.11:22 (QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64)
       130/130 tests passed
-[5/5] report: /home/chirag/qnx-porter/ports/mbedtls/REPORT.md
+[5/5] report: /home/chirag/codelab-check/qnx-porter/ports/mbedtls/REPORT.md
 ```
 
 The linker asks for `__inet_pton`, not `inet_pton`: QNX's `<arpa/inet.h>` defines `inet_pton` as
@@ -456,10 +549,10 @@ The linker asks for `__inet_pton`, not `inet_pton`: QNX's `<arpa/inet.h>` define
 
 **[host]**
 ```bash
-cat ports-2024/mbedtls/patches/0001-link-libsocket.patch
+cat ports/mbedtls/patches/0001-link-libsocket.patch
 ```
 
-From our
+Yours is the same as ours apart from the paths. From our
 [`ports-2024/mbedtls/patches/0001-link-libsocket.patch`](https://github.com/thegoodengineers/qnx-porter/blob/main/ports-2024/mbedtls/patches/0001-link-libsocket.patch):
 ```
 Subject: [qnx-porter 0001] link-libsocket
@@ -487,6 +580,8 @@ suites then passed on QNX.
 
 ## Optional: the same port on aarch64 on QEMU
 Duration: 10:00
+
+Goal: the same json-c port, built for 64-bit Arm and tested on an emulated aarch64 QNX target.
 
 QNX 8.0 also runs on 64-bit Arm. The SDP cross-compiles for it (`gcc_ntoaarch64le`), and `mkqnximage` can build an
 aarch64 image for QEMU's `virt` machine. This is aarch64 on QEMU, fully emulated, not hardware, so it is slower.
@@ -531,7 +626,13 @@ Our aarch64 port took 8.1 minutes, against 0.8 minutes on x86_64 under KVM (the 
 | `QNX SDP 8.0 not found` | the SDP environment was not loaded | `source ~/qnx800/qnxsdp-env.sh` |
 | `doctor`: `BAD SDP complete` | an interrupted install left empty files | repair or reinstall SDP 8.0 in the Software Center |
 | `start` prints `QNX target did not answer ssh` | no bridge, or QEMU failed to boot | `sudo scripts/qemu_target.sh net "$USER"`, then read `~/qnx-images/qemu/output/qemu.out` |
-| `ssh: connect ... refused` or a timeout | QEMU is not running or still booting | `scripts/qemu_target.sh status`; if it prints nothing, `scripts/qemu_target.sh start` |
+| `ssh: connect ... refused` or a timeout | QEMU is not running or still booting | `scripts/qemu_target.sh status`; if it prints no `QNX ...` line, `scripts/qemu_target.sh start` |
+| `Host key verification failed` or `REMOTE HOST IDENTIFICATION HAS CHANGED` from `ssh` | the image was rebuilt, so the target has a new host key | `ssh-keygen -R 172.31.1.11`, then `ssh root@172.31.1.11 uname -a` again and type `yes` |
+| `qnx-porter: command not found` | the virtual environment is not active in this terminal | `source ~/qnx-porter-venv/bin/activate` |
+| `error: externally-managed-environment` from `pip` | `pip install` ran outside the virtual environment (Ubuntu 24.04) | activate the venv first, as in step 2 |
+| `argument --arg: expected one argument` | the value of `--arg` starts with `-` | write `--arg=-DNAME=VALUE` |
+| gdb prints `?? ()` frames and `exec file is newer than core file` | the binary was rebuilt after the crash | read the saved `logs/crashes.log`, or run gdb on a core and the binary that produced it |
+| The build is killed or the host runs out of memory | too many parallel compile jobs for your RAM | `export QNX_PORTER_JOBS=2` and run the port again |
 | `Permission denied (publickey)` | the image was built without your key | delete `~/qnx-images/qemu` and run `scripts/qemu_target.sh build` again |
 | Tests fail with "No space left" | `/data` is too small | raise `--data-size` in `scripts/qemu_target.sh`, delete `~/qnx-images/qemu`, run `build` again |
 | A library ends `failed` | something no rule handles | read "Still failing" in its `REPORT.md` |
@@ -553,7 +654,7 @@ You cross-compiled a Linux-first CMake library for QNX 8.0 and ran its own tests
   means a NULL `%s`, which glibc prints as `(null)` and QNX does not.
 * Socket functions are in `libsocket` on QNX: link with `-l socket`.
 
-When you are done, stop the target. **[host]**
+When you are done, stop the target, unless something else of yours still uses it. **[host]**
 ```bash
 scripts/qemu_target.sh stop
 ```
@@ -561,7 +662,7 @@ scripts/qemu_target.sh stop
 **Next steps:**
 
 * Build the port without qnx-porter: `ports/json-c/qnx.patch` applies to the upstream tag with `git apply`, and
-  `ports-2024/json-c/qnx-toolchain.cmake` is a normal CMake toolchain file. Step 5 of the
+  your `ports/json-c/qnx-toolchain.cmake` is a normal CMake toolchain file. Step 5 of the
   [full qnx-porter codelab](https://github.com/thegoodengineers/qnx-porter/blob/main/docs/CODELAB.md) shows how.
 * Port your own library: `qnx-porter port <git URL> --tag <tag> --target root@172.31.1.11`. The full codelab also
   covers teaching qnx-porter a new rule, porting a whole list of libraries with `scripts/run_campaign.py`, and
@@ -571,4 +672,4 @@ scripts/qemu_target.sh stop
 * QNX's own codelab [Cross-compile for QNX Using Open Source Packages](https://qnx.github.io/codelabs/apk-based-cross-compile/index.html)
   shows how to use QNX's prebuilt open-source packages in a `qcc` sysroot.
 
-Questions or problems: open an issue at https://github.com/thegoodengineers/qnx-porter/issues.
+Questions or problems: open an issue at [github.com/thegoodengineers/qnx-porter/issues](https://github.com/thegoodengineers/qnx-porter/issues).
