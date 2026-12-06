@@ -9,6 +9,23 @@ a QNX 8.0 target.**
 Built for the [QNX Global Hackathon](https://qnx.devpost.com/) (Developer Tooling & Host Tools) by
 Chirag, Bhumika, Ayush and Abhijeet (The Good Engineers).
 
+## What qnx-porter does that no other QNX porting tool does together
+- **Proof on QNX, not just a build.** A port counts only when the library's own test suite ran on a QNX 8.0
+  target, on **both x86_64 and aarch64** (QEMU), reported per test program and per individual test case
+  (headline below).
+- **Every change reviewable.** One numbered patch per change, each with its rule, its reason and the exact
+  compiler error it answers. A language model's patch is kept only if a rebuild with `qcc` proves it.
+- **Diagnosis with QNX's own tools.** Crashes read from QNX core dumps with the SDP's gdb; hangs caught with
+  `pidin` and a `tracelogger` kernel trace before the test is killed; Linux-only interfaces mapped to their QNX
+  equivalents ([docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md)).
+- **Fixes that went upstream.** [cisco/libsrtp PR #841](https://github.com/cisco/libsrtp/pull/841) is merged;
+  more are under review, and recipes are written in QNX's own qnx-ports layout.
+- **Beyond one language.** Rust crates' own tests on QNX; CPython's own tests over our zlib port; our SQLite
+  port served as a QNX resource manager at `/dev/sqlite` ([examples/sqlite-resmgr](examples/sqlite-resmgr/README.md)).
+- **Real-time evidence.** Per-library call latency at SCHED_FIFO priority, idle, loaded and isolated with QNX
+  runmasks ([docs/RT_RESULTS.md](docs/RT_RESULTS.md)).
+- **Try it without a QNX licence.** One-click Codespaces, `qnx-porter selftest` and `qnx-porter replay` (below).
+
 ## Results at a glance
 Every target is QNX 8.0 in QEMU: x86_64 under KVM, and aarch64 on QEMU `virt` (emulated). No hardware was used.
 Each line links the generated file its numbers come from.
@@ -127,7 +144,8 @@ CPython's own `test_zlib` and `test_gzip`: 148 tests, 2 skipped, the same as ove
 ## Related work: QNX's own ports
 QNX maintains hand-made build recipes in [qnx-ports](https://github.com/qnx-ports)
 ([build-files](https://github.com/qnx-ports/build-files)): a person adapts each library and writes its recipe.
-qnx-porter generates a port and then tests it:
+Package collections such as [openqnx/oss](https://github.com/openqnx/oss) publish prebuilt QNX 8.0 packages.
+qnx-porter is the porting tool itself, with the evidence for each port. It generates a port and then tests it:
 - it applies documented rules to the compiler's errors;
 - every change is a patch with its reason;
 - a library counts as ported only when its own tests run on a QNX target.

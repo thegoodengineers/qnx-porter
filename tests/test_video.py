@@ -130,10 +130,10 @@ def test_placeholder_shots_go_in_only_with_their_csv(tmp_path):
     (tmp_path / "results" / "crates.csv").write_text("crate\n")
     (tmp_path / "results" / "model_eval.csv").write_text("library\n")
     assert {"crates", "model"} <= {s[0] for s in record.scenes(tmp_path)}
-    (tmp_path / "ports" / "nng").mkdir(parents=True)
-    (tmp_path / "ports" / "nng" / "REPORT.md").write_text("# nng\n")
+    (tmp_path / "results" / "evidence" / "nng-v2.1.0-unpatched").mkdir(parents=True)
+    (tmp_path / "results" / "evidence" / "nng-v2.1.0-unpatched" / "REPORT.md").write_text("# nng\n")
     assert "hang" not in {s[0] for s in record.scenes(tmp_path)}
-    (tmp_path / "ports" / "nng" / "REPORT.md").write_text("# nng\n## Hang on QNX: nng.core.aio_test\n")
+    (tmp_path / "results" / "evidence" / "nng-v2.1.0-unpatched" / "REPORT.md").write_text("# nng\n## Hang on QNX: nng.core.aio_test\n")
     assert "hang" in {s[0] for s in record.scenes(tmp_path)}
 
 
@@ -143,8 +143,8 @@ def test_the_shot_list_stays_in_the_aim(tmp_path, with_placeholders):
         (tmp_path / "results").mkdir()
         (tmp_path / "results" / "crates.csv").write_text("crate\n")
         (tmp_path / "results" / "model_eval.csv").write_text("library\n")
-        (tmp_path / "ports" / "nng").mkdir(parents=True)
-        (tmp_path / "ports" / "nng" / "REPORT.md").write_text("## Hang on QNX: x\n")
+        (tmp_path / "results" / "evidence" / "nng-v2.1.0-unpatched").mkdir(parents=True)
+        (tmp_path / "results" / "evidence" / "nng-v2.1.0-unpatched" / "REPORT.md").write_text("## Hang on QNX: x\n")
     total = sum(s[1] for s in record.scenes(tmp_path))
     assert render.AIM[0] <= total <= render.AIM[1] and total < render.LIMIT
     assert set(s[0] for s in record.scenes(tmp_path)) <= set(render.NARRATION)

@@ -31,7 +31,7 @@ A thread with no kernel calls in the window is waiting, and `pidin` says on what
 nng v2.1.0 builds for QNX, but 61 of its 64 tests run until they are killed (x86_64 target, 14 Nov 2026,
 `campaign.yaml` gives nng a 60 s limit). With the watcher, 60 of those 61 got a snapshot; the 61st,
 `nng.cplusplus_pair`, has a 15 s limit, under the watcher's 20 s minimum. The run is committed:
-[`ports/nng/REPORT.md`](../ports/nng/REPORT.md) and [`ports/nng/logs/hangs.log`](../ports/nng/logs/hangs.log).
+[`results/evidence/nng-v2.1.0-unpatched/REPORT.md`](../results/evidence/nng-v2.1.0-unpatched/REPORT.md) and [`results/evidence/nng-v2.1.0-unpatched/logs/hangs.log`](../results/evidence/nng-v2.1.0-unpatched/logs/hangs.log).
 This is `nng.core.aio_test`, as REPORT.md has it:
 ```
      pid tid name               STATE          Blocked                      kernel call

@@ -62,7 +62,7 @@ published results and `results/runs/campaign-8.log`.
   a second, pauses up to 1 s, 6 s hold after each command) and tightens towards 200 characters a second, 0.05 s
   pauses and a 1 s hold only as far as it must to fit; what is left is held on the last frame.
 - **Length guard.** It fails if the total reaches 179 s and warns outside 140-178 s.
-- **Placeholders by file presence.** The hang shot goes in only when `ports/nng/REPORT.md` has a "Hang on QNX"
+- **Placeholders by file presence.** The hang shot goes in only when `results/evidence/nng-v2.1.0-unpatched/REPORT.md` has a "Hang on QNX"
   section. The crates and model shots go in only when `results/crates.csv` and
   `results/model_eval.csv` exist on the recorded commit. No flag.
 - **Narration.** `NARRATION` has one line per shot. It is drawn as a caption bar at the bottom of every frame of

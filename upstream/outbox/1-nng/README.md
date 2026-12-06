@@ -12,7 +12,7 @@
 
 ## Verification
 - QNX numbers (3/64 before, 60/64 after, v2.1.0) from `docs/upstream/nng-pollhup/PR.md`,
-  `ports/nng/logs/tests.log` and `docs/upstream/nng-pollhup/tests-qnx-x86_64-patched.log`. The reproducer
+  `results/evidence/nng-v2.1.0-unpatched/logs/tests.log` and `docs/upstream/nng-pollhup/tests-qnx-x86_64-patched.log`. The reproducer
   output in `issue.md` is from `docs/qnx-reports/pipe-pollhup.md`.
 - Note on the earlier Linux run in `PR.md` (74/74 with the patch on v2.1.0): Linux uses the epoll poller by
   default, so that run did not compile `posix_pollq_poll.c`. To exercise the change on Linux, a scratch clone of
