@@ -66,6 +66,9 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 - **Demo video (2:58):** [youtu.be/tG_pURc5X6g](https://youtu.be/tG_pURc5X6g), also [`video/out/qnx-porter-demo.mp4`](video/out/qnx-porter-demo.mp4).
   Every command in it ran for real against the QNX 8.0 target; `video/make.sh` re-records it.
 - **Evidence of QNX use:** see [Evidence of QNX use](#evidence-of-qnx-use) below. Every claim points at a file.
+- **A ported library as a QNX service:** [`examples/sqlite-resmgr/`](examples/sqlite-resmgr/README.md) serves our
+  SQLite port as a QNX resource manager at `/dev/sqlite`: `echo "SELECT ..." > /dev/sqlite; cat /dev/sqlite` on
+  the QNX target, with a `ClockCycles()` benchmark of the message-passing cost.
 - **QNX technologies used:** [docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md): qcc, mkqnximage, `ln -sP`, `on -u`,
   dumper, pidin, tracelogger, traceprinter, `ThreadCtl` runmasks, `ClockCycles()`, qnx-ports build-files, each with
   the code that uses it and a committed log that shows it running.
