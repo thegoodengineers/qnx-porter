@@ -3,6 +3,7 @@
   "url": "https://github.com/Mbed-TLS/mbedtls.git",
   "version": "v4.2.0",
   "commit": "ece41aa84d7879d7e55c59e955a5884b541f7f3b",
+  "upstream_patches": [],
   "build_system": "cmake",
   "arch": "x86_64",
   "sdp": "QNX SDP 8.0",
@@ -12,6 +13,8 @@
   "rounds": 2,
   "tests_passed": 148,
   "tests_total": 148,
+  "cases_passed": 41730,
+  "cases_total": 41730,
   "tests_ran": true,
   "patches_kept": 1,
   "patches_by_rule": 1,
@@ -31,10 +34,12 @@
     }
   ],
   "blocked_on": [],
-  "minutes": 12.5,
+  "linux_interfaces": null,
+  "minutes": 16.5,
   "note": "",
   "model_usage": null,
   "tests_not_runnable": [],
   "crashes": [],
-  "finished": "2026-11-13T12:46:34+00:00"
+  "hangs": [],
+  "finished": "2026-12-06T06:49:41+00:00"
 }

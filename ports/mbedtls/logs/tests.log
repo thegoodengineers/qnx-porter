@@ -1,151 +1,151 @@
 $ ctest --show-only=json-v1 (in /home/chirag/qnx-porter/ports/mbedtls/work/build); every test command runs on root@172.31.1.11 over ssh
-PASS  aes.cbc-suite (exit 0)
-PASS  aes.cfb-suite (exit 0)
-PASS  aes.ctr-suite (exit 0)
-PASS  aes.ecb-suite (exit 0)
-PASS  aes.ofb-suite (exit 0)
-PASS  aes.rest-suite (exit 0)
-PASS  aes.xts-suite (exit 0)
-PASS  alignment-suite (exit 0)
-PASS  aria-suite (exit 0)
-PASS  asn1parse-suite (exit 0)
-PASS  asn1write-suite (exit 0)
-PASS  base64-suite (exit 0)
-PASS  bignum.generated-suite (exit 0)
-PASS  bignum.misc-suite (exit 0)
-PASS  bignum_core.generated-suite (exit 0)
-PASS  bignum_core.misc-suite (exit 0)
-PASS  bignum_mod.generated-suite (exit 0)
-PASS  bignum_mod.misc-suite (exit 0)
-PASS  bignum_mod_raw-suite (exit 0)
-PASS  bignum_mod_raw.generated-suite (exit 0)
-PASS  bignum_random-suite (exit 0)
-PASS  block_cipher-suite (exit 0)
-PASS  camellia-suite (exit 0)
-PASS  ccm-suite (exit 0)
-PASS  chacha20-suite (exit 0)
-PASS  chachapoly-suite (exit 0)
-PASS  cipher.aes-suite (exit 0)
-PASS  cipher.aria-suite (exit 0)
-PASS  cipher.camellia-suite (exit 0)
-PASS  cipher.ccm-suite (exit 0)
-PASS  cipher.chacha20-suite (exit 0)
-PASS  cipher.chachapoly-suite (exit 0)
-PASS  cipher.constant_time-suite (exit 0)
-PASS  cipher.gcm-suite (exit 0)
-PASS  cipher.misc-suite (exit 0)
-PASS  cipher.padding-suite (exit 0)
-PASS  cmac-suite (exit 0)
-PASS  common-suite (exit 0)
-PASS  config.crypto_combinations-suite (exit 0)
-PASS  config.psa_boolean-suite (exit 0)
-PASS  config.psa_combinations-suite (exit 0)
-PASS  constant_time-suite (exit 0)
-PASS  ctr_drbg-suite (exit 0)
-PASS  dispatch_transparent.dilithium_py-suite (exit 0)
-PASS  dispatch_transparent.key-suite (exit 0)
-PASS  dispatch_transparent.mldsa_multipart-suite (exit 0)
-PASS  dispatch_transparent.sign-suite (exit 0)
-PASS  ecdsa-suite (exit 0)
-PASS  ecjpake-suite (exit 0)
-PASS  ecp-suite (exit 0)
-PASS  ecp.generated-suite (exit 0)
-PASS  entropy-suite (exit 0)
-PASS  gcm.aes128_de-suite (exit 0)
-PASS  gcm.aes128_en-suite (exit 0)
-PASS  gcm.aes192_de-suite (exit 0)
-PASS  gcm.aes192_en-suite (exit 0)
-PASS  gcm.aes256_de-suite (exit 0)
-PASS  gcm.aes256_en-suite (exit 0)
-PASS  gcm.camellia-suite (exit 0)
-PASS  gcm.misc-suite (exit 0)
-PASS  hmac_drbg.misc-suite (exit 0)
-PASS  hmac_drbg.no_reseed-suite (exit 0)
-PASS  hmac_drbg.nopr-suite (exit 0)
-PASS  hmac_drbg.pr-suite (exit 0)
-PASS  lmots-suite (exit 0)
-PASS  lms-suite (exit 0)
-PASS  md-suite (exit 0)
-PASS  mdx-suite (exit 0)
-PASS  memory_buffer_alloc-suite (exit 0)
-PASS  nist_kw-suite (exit 0)
-PASS  oid-suite (exit 0)
-PASS  pem-suite (exit 0)
-PASS  pk-suite (exit 0)
-PASS  pk.pk_can_do_psa-suite (exit 0)
-PASS  pkcs5-suite (exit 0)
-PASS  pkparse-suite (exit 0)
-PASS  pkwrite-suite (exit 0)
-PASS  platform-suite (exit 0)
-PASS  platform_printf-suite (exit 0)
-PASS  platform_threading-suite (exit 0)
-PASS  platform_unix-suite (exit 0)
-PASS  platform_util-suite (exit 0)
-PASS  poly1305-suite (exit 0)
-PASS  pqcp_mldsa.dilithium_py-suite (exit 0)
-PASS  pqcp_mldsa.misc-suite (exit 0)
-PASS  psa_crypto.concurrent-suite (exit 0)
-PASS  psa_crypto-suite (exit 0)
-PASS  psa_crypto.pbkdf2-suite (exit 0)
-PASS  psa_crypto.persistent-suite (exit 0)
-PASS  psa_crypto.pkcs1_v15_constant_time-suite (exit 0)
-PASS  psa_crypto_attributes-suite (exit 0)
-PASS  psa_crypto_constant_time-suite (exit 0)
-PASS  psa_crypto_driver_wrappers-suite (exit 0)
-PASS  psa_crypto_ecp-suite (exit 0)
-PASS  psa_crypto_entropy-suite (exit 0)
-PASS  psa_crypto_generate_key.generated-suite (exit 0)
-PASS  psa_crypto_hash-suite (exit 0)
-PASS  psa_crypto_init-suite (exit 0)
-PASS  psa_crypto_low_hash.generated-suite (exit 0)
-PASS  psa_crypto_memory-suite (exit 0)
-PASS  psa_crypto_metadata-suite (exit 0)
-PASS  psa_crypto_mldsa.dilithium_py-suite (exit 0)
-PASS  psa_crypto_mldsa.misc-suite (exit 0)
-PASS  psa_crypto_mldsa.multipart-suite (exit 0)
-PASS  psa_crypto_not_supported.generated-suite (exit 0)
-PASS  psa_crypto_not_supported.misc-suite (exit 0)
-PASS  psa_crypto_op_fail.generated-suite (exit 0)
-PASS  psa_crypto_op_fail.misc-suite (exit 0)
-PASS  psa_crypto_pake-suite (exit 0)
-PASS  psa_crypto_persistent_key-suite (exit 0)
-PASS  psa_crypto_slot_management-suite (exit 0)
-PASS  psa_crypto_storage_format.current-suite (exit 0)
-PASS  psa_crypto_storage_format.misc-suite (exit 0)
-PASS  psa_crypto_storage_format.v0-suite (exit 0)
-PASS  psa_crypto_util-suite (exit 0)
-PASS  psa_crypto_xof-suite (exit 0)
-PASS  psa_its-suite (exit 0)
-PASS  random-suite (exit 0)
-PASS  rsa.constant_time-suite (exit 0)
-PASS  rsa-suite (exit 0)
-PASS  rsa.pkcs1_v15-suite (exit 0)
-PASS  rsa.pkcs1_v21-suite (exit 0)
-PASS  sha1-suite (exit 0)
-PASS  sha256-suite (exit 0)
-PASS  sha3.kat-suite (exit 0)
-PASS  sha3.misc-suite (exit 0)
-PASS  sha3.multi-suite (exit 0)
-PASS  sha3.shake_py-suite (exit 0)
-PASS  sha512-suite (exit 0)
-PASS  tf_psa_crypto_version-suite (exit 0)
-PASS  config.mbedtls_boolean-suite (exit 0)
-PASS  config.tls_combinations-suite (exit 0)
-PASS  constant_time_hmac-suite (exit 0)
-PASS  debug-suite (exit 0)
-PASS  error-suite (exit 0)
-PASS  mps-suite (exit 0)
-PASS  net-suite (exit 0)
-PASS  pkcs7-suite (exit 0)
-PASS  ssl-suite (exit 0)
-PASS  ssl.records-suite (exit 0)
-PASS  ssl.tls-defrag-suite (exit 0)
-PASS  ssl_decrypt.misc-suite (exit 0)
-PASS  test_helpers-suite (exit 0)
-PASS  timing-suite (exit 0)
-PASS  version-suite (exit 0)
-PASS  x509_oid-suite (exit 0)
-PASS  x509parse-suite (exit 0)
-PASS  x509write-suite (exit 0)
+PASS  aes.cbc-suite (exit 0); its own cases: 72/72 passed
+PASS  aes.cfb-suite (exit 0); its own cases: 132/132 passed
+PASS  aes.ctr-suite (exit 0); its own cases: 44/44 passed
+PASS  aes.ecb-suite (exit 0); its own cases: 80/80 passed
+PASS  aes.ofb-suite (exit 0); its own cases: 8/8 passed
+PASS  aes.rest-suite (exit 0); its own cases: 7/7 passed
+PASS  aes.xts-suite (exit 0); its own cases: 0/0 passed
+PASS  alignment-suite (exit 0); its own cases: 40/40 passed
+PASS  aria-suite (exit 0); its own cases: 31/31 passed
+PASS  asn1parse-suite (exit 0); its own cases: 225/225 passed
+PASS  asn1write-suite (exit 0); its own cases: 142/142 passed
+PASS  base64-suite (exit 0); its own cases: 94/94 passed
+PASS  bignum.generated-suite (exit 0); its own cases: 1786/1786 passed
+PASS  bignum.misc-suite (exit 0); its own cases: 652/652 passed
+PASS  bignum_core.generated-suite (exit 0); its own cases: 6445/6445 passed
+PASS  bignum_core.misc-suite (exit 0); its own cases: 188/188 passed
+PASS  bignum_mod.generated-suite (exit 0); its own cases: 0/0 passed
+PASS  bignum_mod.misc-suite (exit 0); its own cases: 0/0 passed
+PASS  bignum_mod_raw-suite (exit 0); its own cases: 0/0 passed
+PASS  bignum_mod_raw.generated-suite (exit 0); its own cases: 0/0 passed
+PASS  bignum_random-suite (exit 0); its own cases: 76/76 passed
+PASS  block_cipher-suite (exit 0); its own cases: 0/0 passed
+PASS  camellia-suite (exit 0); its own cases: 60/60 passed
+PASS  ccm-suite (exit 0); its own cases: 459/459 passed
+PASS  chacha20-suite (exit 0); its own cases: 10/10 passed
+PASS  chachapoly-suite (exit 0); its own cases: 9/9 passed
+PASS  cipher.aes-suite (exit 0); its own cases: 496/496 passed
+PASS  cipher.aria-suite (exit 0); its own cases: 88/88 passed
+PASS  cipher.camellia-suite (exit 0); its own cases: 234/234 passed
+PASS  cipher.ccm-suite (exit 0); its own cases: 120/120 passed
+PASS  cipher.chacha20-suite (exit 0); its own cases: 34/34 passed
+PASS  cipher.chachapoly-suite (exit 0); its own cases: 36/36 passed
+PASS  cipher.constant_time-suite (exit 0); its own cases: 59/59 passed
+PASS  cipher.gcm-suite (exit 0); its own cases: 683/683 passed
+PASS  cipher.misc-suite (exit 0); its own cases: 2/2 passed
+PASS  cipher.padding-suite (exit 0); its own cases: 35/35 passed
+PASS  cmac-suite (exit 0); its own cases: 23/23 passed
+PASS  common-suite (exit 0); its own cases: 21/21 passed
+PASS  config.crypto_combinations-suite (exit 0); its own cases: 11/11 passed
+PASS  config.psa_boolean-suite (exit 0); its own cases: 170/170 passed
+PASS  config.psa_combinations-suite (exit 0); its own cases: 0/0 passed
+PASS  constant_time-suite (exit 0); its own cases: 288/288 passed
+PASS  ctr_drbg-suite (exit 0); its own cases: 281/281 passed
+PASS  dispatch_transparent.dilithium_py-suite (exit 0); its own cases: 0/0 passed
+PASS  dispatch_transparent.key-suite (exit 0); its own cases: 3/3 passed
+PASS  dispatch_transparent.mldsa_multipart-suite (exit 0); its own cases: 4/4 passed
+PASS  dispatch_transparent.sign-suite (exit 0); its own cases: 6/6 passed
+PASS  ecdsa-suite (exit 0); its own cases: 66/66 passed
+PASS  ecjpake-suite (exit 0); its own cases: 79/79 passed
+PASS  ecp-suite (exit 0); its own cases: 242/242 passed
+PASS  ecp.generated-suite (exit 0); its own cases: 0/0 passed
+PASS  entropy-suite (exit 0); its own cases: 22/22 passed
+PASS  gcm.aes128_de-suite (exit 0); its own cases: 352/352 passed
+PASS  gcm.aes128_en-suite (exit 0); its own cases: 352/352 passed
+PASS  gcm.aes192_de-suite (exit 0); its own cases: 338/338 passed
+PASS  gcm.aes192_en-suite (exit 0); its own cases: 338/338 passed
+PASS  gcm.aes256_de-suite (exit 0); its own cases: 338/338 passed
+PASS  gcm.aes256_en-suite (exit 0); its own cases: 338/338 passed
+PASS  gcm.camellia-suite (exit 0); its own cases: 54/54 passed
+PASS  gcm.misc-suite (exit 0); its own cases: 4/4 passed
+PASS  hmac_drbg.misc-suite (exit 0); its own cases: 37/37 passed
+PASS  hmac_drbg.no_reseed-suite (exit 0); its own cases: 300/300 passed
+PASS  hmac_drbg.nopr-suite (exit 0); its own cases: 300/300 passed
+PASS  hmac_drbg.pr-suite (exit 0); its own cases: 300/300 passed
+PASS  lmots-suite (exit 0); its own cases: 12/12 passed
+PASS  lms-suite (exit 0); its own cases: 23/23 passed
+PASS  md-suite (exit 0); its own cases: 316/316 passed
+PASS  mdx-suite (exit 0); its own cases: 17/17 passed
+PASS  memory_buffer_alloc-suite (exit 0); its own cases: 0/0 passed
+PASS  nist_kw-suite (exit 0); its own cases: 138/138 passed
+PASS  oid-suite (exit 0); its own cases: 10/10 passed
+PASS  pem-suite (exit 0); its own cases: 18/18 passed
+PASS  pk-suite (exit 0); its own cases: 400/400 passed
+PASS  pk.pk_can_do_psa-suite (exit 0); its own cases: 10752/10752 passed
+PASS  pkcs5-suite (exit 0); its own cases: 59/59 passed
+PASS  pkparse-suite (exit 0); its own cases: 374/374 passed
+PASS  pkwrite-suite (exit 0); its own cases: 60/60 passed
+PASS  platform-suite (exit 0); its own cases: 3/3 passed
+PASS  platform_printf-suite (exit 0); its own cases: 44/44 passed
+PASS  platform_threading-suite (exit 0); its own cases: 0/0 passed
+PASS  platform_unix-suite (exit 0); its own cases: 3/3 passed
+PASS  platform_util-suite (exit 0); its own cases: 16/16 passed
+PASS  poly1305-suite (exit 0); its own cases: 13/13 passed
+PASS  pqcp_mldsa.dilithium_py-suite (exit 0); its own cases: 0/0 passed
+PASS  pqcp_mldsa.misc-suite (exit 0); its own cases: 0/0 passed
+PASS  psa_crypto.concurrent-suite (exit 0); its own cases: 0/0 passed
+PASS  psa_crypto-suite (exit 0); its own cases: 1808/1808 passed
+PASS  psa_crypto.pbkdf2-suite (exit 0); its own cases: 4/4 passed
+PASS  psa_crypto.persistent-suite (exit 0); its own cases: 9/9 passed
+PASS  psa_crypto.pkcs1_v15_constant_time-suite (exit 0); its own cases: 10/10 passed
+PASS  psa_crypto_attributes-suite (exit 0); its own cases: 8/8 passed
+PASS  psa_crypto_constant_time-suite (exit 0); its own cases: 10/10 passed
+PASS  psa_crypto_driver_wrappers-suite (exit 0); its own cases: 0/0 passed
+PASS  psa_crypto_ecp-suite (exit 0); its own cases: 16/16 passed
+PASS  psa_crypto_entropy-suite (exit 0); its own cases: 21/21 passed
+PASS  psa_crypto_generate_key.generated-suite (exit 0); its own cases: 80/80 passed
+PASS  psa_crypto_hash-suite (exit 0); its own cases: 167/167 passed
+PASS  psa_crypto_init-suite (exit 0); its own cases: 7/7 passed
+PASS  psa_crypto_low_hash.generated-suite (exit 0); its own cases: 42/42 passed
+PASS  psa_crypto_memory-suite (exit 0); its own cases: 0/0 passed
+PASS  psa_crypto_metadata-suite (exit 0); its own cases: 115/115 passed
+PASS  psa_crypto_mldsa.dilithium_py-suite (exit 0); its own cases: 0/0 passed
+PASS  psa_crypto_mldsa.misc-suite (exit 0); its own cases: 0/0 passed
+PASS  psa_crypto_mldsa.multipart-suite (exit 0); its own cases: 0/0 passed
+PASS  psa_crypto_not_supported.generated-suite (exit 0); its own cases: 70/70 passed
+PASS  psa_crypto_not_supported.misc-suite (exit 0); its own cases: 4/4 passed
+PASS  psa_crypto_op_fail.generated-suite (exit 0); its own cases: 3458/3458 passed
+PASS  psa_crypto_op_fail.misc-suite (exit 0); its own cases: 2/2 passed
+PASS  psa_crypto_pake-suite (exit 0); its own cases: 69/69 passed
+PASS  psa_crypto_persistent_key-suite (exit 0); its own cases: 51/51 passed
+PASS  psa_crypto_slot_management-suite (exit 0); its own cases: 43/43 passed
+PASS  psa_crypto_storage_format.current-suite (exit 0); its own cases: 1351/1351 passed
+PASS  psa_crypto_storage_format.misc-suite (exit 0); its own cases: 7/7 passed
+PASS  psa_crypto_storage_format.v0-suite (exit 0); its own cases: 1393/1393 passed
+PASS  psa_crypto_util-suite (exit 0); its own cases: 47/47 passed
+PASS  psa_crypto_xof-suite (exit 0); its own cases: 16/16 passed
+PASS  psa_its-suite (exit 0); its own cases: 25/25 passed
+PASS  random-suite (exit 0); its own cases: 11/11 passed
+PASS  rsa.constant_time-suite (exit 0); its own cases: 20/20 passed
+PASS  rsa-suite (exit 0); its own cases: 165/165 passed
+PASS  rsa.pkcs1_v15-suite (exit 0); its own cases: 8/8 passed
+PASS  rsa.pkcs1_v21-suite (exit 0); its own cases: 323/323 passed
+PASS  sha1-suite (exit 0); its own cases: 11/11 passed
+PASS  sha256-suite (exit 0); its own cases: 17/17 passed
+PASS  sha3.kat-suite (exit 0); its own cases: 458/458 passed
+PASS  sha3.misc-suite (exit 0); its own cases: 16/16 passed
+PASS  sha3.multi-suite (exit 0); its own cases: 93/93 passed
+PASS  sha3.shake_py-suite (exit 0); its own cases: 36/36 passed
+PASS  sha512-suite (exit 0); its own cases: 19/19 passed
+PASS  tf_psa_crypto_version-suite (exit 0); its own cases: 2/2 passed
+PASS  config.mbedtls_boolean-suite (exit 0); its own cases: 57/57 passed
+PASS  config.tls_combinations-suite (exit 0); its own cases: 0/0 passed
+PASS  constant_time_hmac-suite (exit 0); its own cases: 0/0 passed
+PASS  debug-suite (exit 0); its own cases: 29/29 passed
+PASS  error-suite (exit 0); its own cases: 5/5 passed
+PASS  mps-suite (exit 0); its own cases: 42/42 passed
+PASS  net-suite (exit 0); its own cases: 3/3 passed
+PASS  pkcs7-suite (exit 0); its own cases: 813/813 passed
+PASS  ssl-suite (exit 0); its own cases: 765/765 passed
+PASS  ssl.records-suite (exit 0); its own cases: 37/37 passed
+PASS  ssl.tls-defrag-suite (exit 0); its own cases: 28/28 passed
+PASS  ssl_decrypt.misc-suite (exit 0); its own cases: 96/96 passed
+PASS  test_helpers-suite (exit 0); its own cases: 0/0 passed
+PASS  timing-suite (exit 0); its own cases: 3/3 passed
+PASS  version-suite (exit 0); its own cases: 5/5 passed
+PASS  x509_oid-suite (exit 0); its own cases: 32/32 passed
+PASS  x509parse-suite (exit 0); its own cases: 835/835 passed
+PASS  x509write-suite (exit 0); its own cases: 96/96 passed
 
 148/148 tests passed on the QNX target

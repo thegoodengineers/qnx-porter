@@ -1,4 +1,4 @@
-$ cmake -S /home/chirag/qnx-porter/ports/cmocka/work/src -B /home/chirag/qnx-porter/ports/cmocka/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports/cmocka/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports/cmocka/work/qnx-run -DUNIT_TESTING=ON
+$ cmake -S /home/chirag/qnx-porter/ports/cmocka/work/src -B /home/chirag/qnx-porter/ports/cmocka/work/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_PROJECT_INCLUDE=/home/chirag/qnx-porter/ports/cmocka/work/enable-testing.cmake -DCMAKE_TOOLCHAIN_FILE=/home/chirag/qnx-porter/ports/cmocka/work/qnx-toolchain.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/chirag/qnx-porter/ports/cmocka/work/qnx-run -DUNIT_TESTING=ON
 -- The C compiler identification is QCC 12.2.0
 -- Detecting C compiler ABI info
 -- Detecting C compiler ABI info - done
@@ -174,20 +174,20 @@ $ cmake -S /home/chirag/qnx-porter/ports/cmocka/work/src -B /home/chirag/qnx-por
 $ cmake --build /home/chirag/qnx-porter/ports/cmocka/work/build -j 2 -- -k
 Consolidate compiler generated dependencies of target cmocka
 Consolidate compiler generated dependencies of target cmocka-static
+[  0%] Building C object src/CMakeFiles/cmocka.dir/cmocka.c.o
 [  1%] Building C object src/CMakeFiles/cmocka-static.dir/cmocka.c.o
-[  1%] Building C object src/CMakeFiles/cmocka.dir/cmocka.c.o
-[  1%] Linking C static library libcmocka-static.a
-[  1%] Built target cmocka-static
+[  2%] Linking C static library libcmocka.a
+[  2%] Linking C static library libcmocka-static.a
+[  2%] Built target cmocka-static
+[  2%] Built target cmocka
 Consolidate compiler generated dependencies of target calculator
-[  2%] Building C object example/CMakeFiles/calculator.dir/calculator.c.o
-[  3%] Linking C static library libcmocka.a
-[  3%] Built target cmocka
+[  3%] Building C object example/CMakeFiles/calculator.dir/calculator.c.o
 [  4%] Building C object tests/CMakeFiles/test_alloc.dir/test_alloc.c.o
+[  4%] Linking C executable test_alloc
 [  5%] Linking C executable calculator
+[  5%] Built target test_alloc
 [  5%] Built target calculator
 [  5%] Building C object tests/CMakeFiles/test_buffer.dir/test_buffer.c.o
-[  5%] Linking C executable test_alloc
-[  5%] Built target test_alloc
 [  6%] Building C object tests/CMakeFiles/test_expect_check.dir/test_expect_check.c.o
 [  7%] Linking C executable test_expect_check
 [  7%] Built target test_expect_check
@@ -237,14 +237,14 @@ Consolidate compiler generated dependencies of target calculator
 [ 26%] Linking C executable test_groups
 [ 27%] Linking C executable test_float_macros
 [ 27%] Built target test_groups
-[ 27%] Built target test_float_macros
 [ 28%] Building C object tests/CMakeFiles/test_double_macros.dir/test_double_macros.c.o
+[ 28%] Built target test_float_macros
 [ 29%] Building C object tests/CMakeFiles/test_assert_double_float.dir/test_assert_double_float.c.o
 [ 29%] Linking C executable test_double_macros
+[ 29%] Built target test_double_macros
 [ 30%] Linking C executable test_assert_double_float
-[ 30%] Built target test_double_macros
-[ 30%] Built target test_assert_double_float
 [ 30%] Building C object tests/CMakeFiles/test_assert_double_float_fail.dir/test_assert_double_float_fail.c.o
+[ 30%] Built target test_assert_double_float
 [ 31%] Building C object tests/CMakeFiles/test_assert_true.dir/test_assert_true.c.o
 [ 32%] Linking C executable test_assert_double_float_fail
 [ 32%] Linking C executable test_assert_true
@@ -255,8 +255,8 @@ Consolidate compiler generated dependencies of target calculator
 [ 34%] Linking C executable test_assert_true_fail
 [ 35%] Linking C executable test_assert_false
 [ 35%] Built target test_assert_true_fail
-[ 35%] Built target test_assert_false
 [ 36%] Building C object tests/CMakeFiles/test_assert_false_fail.dir/test_assert_false_fail.c.o
+[ 36%] Built target test_assert_false
 [ 36%] Building C object tests/CMakeFiles/test_assert_macros.dir/test_assert_macros.c.o
 [ 36%] Linking C executable test_assert_false_fail
 [ 37%] Linking C executable test_assert_macros
@@ -303,13 +303,13 @@ Consolidate compiler generated dependencies of target calculator
 [ 54%] Linking C executable test_assert_set_fail
 [ 55%] Linking C executable test_assert_set
 [ 55%] Built target test_assert_set_fail
-[ 55%] Built target test_assert_set
 [ 56%] Building C object tests/CMakeFiles/test_basics.dir/test_basics.c.o
+[ 56%] Built target test_assert_set
 [ 57%] Building C object tests/CMakeFiles/test_has_mock.dir/test_has_mock.c.o
 [ 58%] Linking C executable test_basics
 [ 58%] Built target test_basics
-[ 58%] Linking C executable test_has_mock
 [ 59%] Building C object tests/CMakeFiles/test_log.dir/test_log.c.o
+[ 59%] Linking C executable test_has_mock
 [ 59%] Built target test_has_mock
 [ 59%] Building C object tests/CMakeFiles/test_skip.dir/test_skip.c.o
 [ 60%] Linking C executable test_skip
@@ -358,62 +358,62 @@ Consolidate compiler generated dependencies of target calculator
 [ 79%] Built target test_string
 [ 80%] Building C object tests/CMakeFiles/test_wildcard.dir/test_wildcard.c.o
 [ 81%] Linking C executable test_wildcard
-[ 81%] Built target test_wildcard
-[ 82%] Building C object tests/CMakeFiles/test_skip_filter.dir/test_skip_filter.c.o
-[ 82%] Linking C executable test_skip_filter
-[ 82%] Built target test_skip_filter
-[ 83%] Building C object tests/CMakeFiles/test_skip_filter_env.dir/test_skip_filter_env.c.o
-[ 83%] Linking C executable test_skip_filter_env
-[ 83%] Built target test_skip_filter_env
-[ 84%] Linking C executable test_strreplace
+[ 82%] Linking C executable test_strreplace
+[ 82%] Built target test_wildcard
+[ 83%] Building C object tests/CMakeFiles/test_skip_filter.dir/test_skip_filter.c.o
+[ 83%] Built target test_strreplace
+[ 84%] Building C object tests/CMakeFiles/test_skip_filter_env.dir/test_skip_filter_env.c.o
+[ 84%] Linking C executable test_skip_filter
+[ 84%] Built target test_skip_filter
+[ 84%] Linking C executable test_skip_filter_env
 [ 84%] Building C object tests/CMakeFiles/test_mock_exit.dir/test_mock_exit.c.o
-[ 85%] Built target test_strreplace
+[ 84%] Built target test_skip_filter_env
 [ 85%] Linking C executable test_mock_exit
 [ 86%] Building C object tests/CMakeFiles/test_exception_handler.dir/test_exception_handler.c.o
 [ 86%] Built target test_mock_exit
+[ 86%] Linking C executable test_exception_handler
 [ 87%] Building C object tests/CMakeFiles/test_tap14.dir/test_tap14.c.o
-[ 87%] Linking C executable test_exception_handler
 [ 87%] Built target test_exception_handler
 Consolidate compiler generated dependencies of target calculator_test
 [ 87%] Building C object example/CMakeFiles/calculator_test.dir/calculator.c.o
 [ 87%] Linking C executable test_tap14
 [ 87%] Built target test_tap14
-[ 88%] Building C object example/CMakeFiles/calculator_test.dir/calculator_test.c.o
 Consolidate compiler generated dependencies of target simple_test
-[ 88%] Building C object example/CMakeFiles/simple_test.dir/simple_test.c.o
-[ 89%] Linking C executable simple_test
+[ 87%] Building C object example/CMakeFiles/simple_test.dir/simple_test.c.o
+[ 88%] Linking C executable simple_test
+[ 89%] Building C object example/CMakeFiles/calculator_test.dir/calculator_test.c.o
 [ 89%] Built target simple_test
 Consolidate compiler generated dependencies of target assert_macro_test
-[ 90%] Linking C executable calculator_test
-[ 90%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro.c.o
-[ 90%] Built target calculator_test
-[ 91%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro_test.c.o
+[ 89%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro.c.o
+[ 90%] Building C object example/CMakeFiles/assert_macro_test.dir/assert_macro_test.c.o
+[ 90%] Linking C executable assert_macro_test
+[ 91%] Built target assert_macro_test
+[ 91%] Linking C executable calculator_test
 Consolidate compiler generated dependencies of target assert_module_test
 [ 92%] Building C object example/CMakeFiles/assert_module_test.dir/assert_module.c.o
-[ 93%] Building C object example/CMakeFiles/assert_module_test.dir/assert_module_test.c.o
-[ 93%] Linking C executable assert_macro_test
-[ 93%] Linking C executable assert_module_test
-[ 93%] Built target assert_macro_test
+[ 92%] Built target calculator_test
 Consolidate compiler generated dependencies of target set_parameters_test
+[ 93%] Building C object example/CMakeFiles/assert_module_test.dir/assert_module_test.c.o
 [ 94%] Building C object example/CMakeFiles/set_parameters_test.dir/set_parameters.c.o
-[ 94%] Built target assert_module_test
+[ 94%] Linking C executable assert_module_test
+[ 95%] Linking C executable set_parameters_test
+[ 95%] Built target assert_module_test
 Consolidate compiler generated dependencies of target set_errno_tests
-[ 95%] Building C object example/CMakeFiles/set_errno_tests.dir/set_errno.c.o
-[ 96%] Linking C executable set_parameters_test
-[ 96%] Linking C executable set_errno_tests
-[ 96%] Built target set_parameters_test
-[ 96%] Built target set_errno_tests
-Consolidate compiler generated dependencies of target expect_check_data_example
-[ 97%] Building C object example/CMakeFiles/expect_check_data_example.dir/expect_check_data_example.c.o
+[ 95%] Built target set_parameters_test
+[ 96%] Building C object example/CMakeFiles/set_errno_tests.dir/set_errno.c.o
 Consolidate compiler generated dependencies of target output_override_test
-[ 97%] Building C object example/CMakeFiles/output_override_test.dir/output_override_test.c.o
-[ 98%] Linking C executable output_override_test
-[ 99%] Linking C executable expect_check_data_example
-[ 99%] Built target output_override_test
+[ 96%] Building C object example/CMakeFiles/output_override_test.dir/output_override_test.c.o
+[ 96%] Linking C executable set_errno_tests
+[ 97%] Linking C executable output_override_test
+[ 97%] Built target set_errno_tests
+[ 97%] Built target output_override_test
+Consolidate compiler generated dependencies of target expect_check_data_example
+[ 98%] Building C object example/CMakeFiles/expect_check_data_example.dir/expect_check_data_example.c.o
 Consolidate compiler generated dependencies of target expect_check_data_advanced
-[100%] Building C object example/CMakeFiles/expect_check_data_advanced.dir/expect_check_data_advanced.c.o
-[100%] Built target expect_check_data_example
+[ 99%] Building C object example/CMakeFiles/expect_check_data_advanced.dir/expect_check_data_advanced.c.o
+[100%] Linking C executable expect_check_data_example
 [100%] Linking C executable expect_check_data_advanced
+[100%] Built target expect_check_data_example
 [100%] Built target expect_check_data_advanced
 /home/chirag/qnx-porter/ports/cmocka/work/src/tests/test_expect_check_old_api.c: In function 'mock_test_a':
 /home/chirag/qnx-porter/ports/cmocka/work/src/tests/test_expect_check_old_api.c:32:5: warning: 'cmocka_macro' is deprecated: check_expected: use check_expected_int or check_expected_uint instead [-Wdeprecated-declarations]

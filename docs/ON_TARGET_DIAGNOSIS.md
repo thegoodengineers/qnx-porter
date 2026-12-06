@@ -66,6 +66,8 @@ on QNX 8.0, `poll()` on a pipe whose writer has closed keeps reporting `POLLIN` 
 thread reads end-of-file, polls again, and never stops, and the main thread's shutdown waits for it forever. The
 snapshot found that from the target alone, with no debugger attached and no change to the test.
 
+The fix we sent upstream ([nanomsg/nng PR #2420](https://github.com/nanomsg/nng/pull/2420), approved by nng's maintainer) stops the poll thread on a flag instead of waiting for `POLLHUP`. With it applied to the same v2.1.0 release, the campaign's nng passes 59 of 64 tests on QNX ([`ports/nng/REPORT.md`](../ports/nng/REPORT.md)); the three tests that still hang were caught by the same watcher.
+
 Two QNX shell details we hit while building this, both checked on the x86_64 target:
 - QNX's `sh` cannot parse a `case` pattern inside `$( )` ("syntax error: `;;' unexpected"); the watcher uses a
   `${e#*path}` test instead.
