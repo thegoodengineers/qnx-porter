@@ -44,7 +44,7 @@ explains what each of those steps does on QNX, so you can do the same by hand.
 * You have built a C project with CMake before.
 
 **How to read this codelab:** **[host]** means your Ubuntu (or WSL) terminal, inside your `qnx-porter` clone,
-with the SDP environment loaded and the virtual environment active (step 2). Every hands-on step starts with its goal.
+with the SDP environment loaded and the virtual environment active (step 3). Every hands-on step starts with its goal.
 
 <aside class="positive">
 Every "you should see" block is copied from a real run on QNX 8.0, and each one names the file in the repository
@@ -57,6 +57,65 @@ This is the focused version. The full reference, with every option, the whole 61
 write your own porting rule, is the long [qnx-porter codelab](https://github.com/thegoodengineers/qnx-porter/blob/main/docs/CODELAB.md).
 
 ---
+
+## Optional: try qnx-porter before installing anything
+Duration: 3:00
+
+Goal: see what qnx-porter does, and what it knows about QNX 8.0, without the QNX SDP or a target. Skip this step
+if you already have the SDP; the rest of the codelab does not depend on it.
+
+Open the repository in [GitHub Codespaces](https://codespaces.new/thegoodengineers/qnx-porter) (it installs
+qnx-porter for you), or in any Linux shell with Python 3.10 or later:
+
+```bash
+git clone --depth 1 https://github.com/thegoodengineers/qnx-porter && cd qnx-porter
+python3 -m venv ~/qnx-porter-venv && source ~/qnx-porter-venv/bin/activate
+python3 -m pip install -e .
+```
+
+Ask which QNX rule answers a build error. `explain` runs the same rules as a port, with no build:
+
+```bash
+qnx-porter explain "x509_crt.c:2846:(.text+0x7d1): undefined reference to \`__inet_pton'"
+```
+
+You should see (from `results/runs/explain-example.log`):
+
+```
+error: x509_crt.c:2846:(.text+0x7d1): undefined reference to `__inet_pton'
+  rule link-libsocket: `__inet_pton` is in QNX's libsocket, not in libc as on Linux: link with -lsocket.
+  change: {'libs': ['-lsocket']}
+  documented in docs/LINUX_ISMS.md row 14: sockets in libc (QNX source: [MIG] Security ("libc, kernel, and libsocket functions") and the BSP buildfile listing `/lib/libsocket.so`)
+```
+
+A Linux-only interface gets QNX's equivalent instead:
+
+```
+error: server.c:12:5: error: implicit declaration of function 'epoll_create1'
+  epoll (<sys/epoll.h>) is Linux-only; on QNX 8.0 use poll() or select(), or ionotify() to have a resource manager deliver a pulse or signal
+  documented in https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/ionotify.html
+```
+
+Then replay one of our real QNX ports from its records: mbedtls, the library you port yourself in step 9 (there at
+its 2024 tag):
+
+```bash
+qnx-porter replay ports/mbedtls
+```
+
+You should see (from `results/runs/no-sdp-try.log`):
+
+```
+replay of a recorded run: mbedtls v4.2.0 on QNX 8.0 (x86_64), finished 2026-11-13T12:46:34+00:00
+[1/5] fetch https://github.com/Mbed-TLS/mbedtls.git @ v4.2.0 (ece41aa84d78)
+[2/5] build system: cmake; QNX SDP 8.0
+      fix 0001 [link-libsocket] (rule, kept) `__inet_pton` is in QNX's libsocket, not in libc as on Linux: link with -lsocket.
+[3/5] build OK after 2 round(s)
+[4/5] tests on QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64: 148/148 passed
+```
+
+Nothing was built or run here: every line comes from the files that real run committed (`ports/mbedtls/`). To
+make ports of your own, you need the SDP: the next step.
 
 ## Get the cross-compiler and qnx-porter
 Duration: 8:00
@@ -628,7 +687,7 @@ Our aarch64 port took 8.1 minutes, against 0.8 minutes on x86_64 under KVM (the 
 | `ssh: connect ... refused` or a timeout | QEMU is not running or still booting | `scripts/qemu_target.sh status`; if it prints no `QNX ...` line, `scripts/qemu_target.sh start` |
 | `Host key verification failed` or `REMOTE HOST IDENTIFICATION HAS CHANGED` from `ssh` | the image was rebuilt, so the target has a new host key | `ssh-keygen -R 172.31.1.11`, then `ssh root@172.31.1.11 uname -a` again and type `yes` |
 | `qnx-porter: command not found` | the virtual environment is not active in this terminal | `source ~/qnx-porter-venv/bin/activate` |
-| `error: externally-managed-environment` from `pip` | `pip install` ran outside the virtual environment (Ubuntu 24.04) | activate the venv first, as in step 2 |
+| `error: externally-managed-environment` from `pip` | `pip install` ran outside the virtual environment (Ubuntu 24.04) | activate the venv first, as in step 3 |
 | gdb prints `?? ()` frames and `exec file is newer than core file` | the binary was rebuilt after the crash | read the saved `logs/crashes.log`, or run gdb on a core and the binary that produced it |
 | The build is killed or the host runs out of memory | too many parallel compile jobs for your RAM | `export QNX_PORTER_JOBS=2` and run the port again |
 | `Permission denied (publickey)` | the image was built without your key | delete `~/qnx-images/qemu` and run `scripts/qemu_target.sh build` again |
