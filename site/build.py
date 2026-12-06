@@ -508,7 +508,7 @@ def sent_upstream() -> str:
             rows.append("<tr>" + "".join(f"<td>{markdown.markdown(c)[3:-4]}</td>" for c in (cells[1], cells[3], cells[5]))
                         + "</tr>")
     return (f"""<div class="table-wrap"><table class="table stack"><thead><tr><th>Repository</th><th>What</th>
-<th>Sent (opened, under review; none merged)</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<th>Sent, and status</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p class="small">Source: <a href="{BLOB}/upstream/outbox/README.md">upstream/outbox/README.md</a>, which also has the
 patches and the exact commands.</p>""")
 
