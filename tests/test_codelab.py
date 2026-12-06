@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CODELAB = ROOT / "docs" / "codelab" / "port-a-library.md"
 QNX_COPY = ROOT / "docs" / "codelab" / "qnx-codelabs-format" / "markdown" / "port-cmake-library-qnx" / \
     "port-cmake-library-qnx.md"
-LOGS = ["results/runs/codelab-check.log", "results/runs/campaign-7.log", "results/runs/campaign-aarch64-2.log",
+LOGS = ["results/runs/codelab-check.log", "results/runs/explain-example.log", "results/runs/no-sdp-try.log", "results/runs/campaign-7.log", "results/runs/campaign-aarch64-2.log",
         "ports-2024/json-c/qnx-toolchain.cmake",
         "ports-2024/json-c/logs/round-01.log", "ports-2024/json-c/logs/tests.log", "ports-2024/json-c/logs/crashes.log",
         "ports/json-c/patches/0001-printf-null-test-json-patch-c.patch",

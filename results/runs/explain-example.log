@@ -1,0 +1,15 @@
+# qnx-porter explain, 6 Dec 2026, in a shell without the QNX SDP (Ubuntu 22.04 in WSL)
+$ qnx-porter explain "ld: cannot find -lrt: No such file or directory"
+error: ld: cannot find -lrt: No such file or directory
+  rule stub-lib: -lrt names a separate library on Linux; on QNX its functions are in libc. An empty librt.a satisfies the link without editing the build files.
+  change: {'stubs': ['rt']}
+  documented in docs/LINUX_ISMS.md row 13: `-ldl`, `-lrt`, `-lpthread` (QNX source: [LIB] "Library: libc")
+$ qnx-porter explain "x509_crt.c:2846:(.text+0x7d1): undefined reference to `__inet_pton'"
+error: x509_crt.c:2846:(.text+0x7d1): undefined reference to `__inet_pton'
+  rule link-libsocket: `__inet_pton` is in QNX's libsocket, not in libc as on Linux: link with -lsocket.
+  change: {'libs': ['-lsocket']}
+  documented in docs/LINUX_ISMS.md row 14: sockets in libc (QNX source: [MIG] Security ("libc, kernel, and libsocket functions") and the BSP buildfile listing `/lib/libsocket.so`)
+$ qnx-porter explain "server.c:12:5: error: implicit declaration of function 'epoll_create1'"
+error: server.c:12:5: error: implicit declaration of function 'epoll_create1'
+  epoll (<sys/epoll.h>) is Linux-only; on QNX 8.0 use poll() or select(), or ionotify() to have a resource manager deliver a pulse or signal
+  documented in https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/ionotify.html

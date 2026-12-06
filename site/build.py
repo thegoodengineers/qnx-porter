@@ -406,6 +406,23 @@ A port only counts when those tests ran there.</p>
 {EVIDENCE_SECTION.format(cards=evidence())}
 
 <section>
+<p class="label">Try it</p>
+<h2 id="try-it">Without a QNX licence, in your browser</h2>
+<p class="intro">Open the repository in <a href="https://codespaces.new/thegoodengineers/qnx-porter">GitHub
+Codespaces</a> (or any Linux shell with Python 3.10+) and run these. None needs the QNX SDP; porting for QNX itself
+does (<a href="setup.html">setup</a>).</p>
+<pre><code>qnx-porter selftest                     # the whole porting loop on a deliberately broken library, host compiler
+qnx-porter replay ports/open62541       # a real QNX 8.0 port retold from its records: errors, rules, tests on QNX
+qnx-porter explain "ld: cannot find -lrt"   # which QNX rule answers a build error, and the QNX docs behind it
+qnx-porter sarif ports/can-utils        # a port's findings as SARIF, for code scanning and editors
+qnx-porter mcp                          # the same tools for coding agents (Model Context Protocol, stdio)</code></pre>
+<p class="small">From <code>git clone</code> to the end of <code>selftest</code> and <code>replay</code>: 41 s on our
+machine (<a href="{BLOB}/results/runs/no-sdp-try.log">log</a>). On a QNX target, a ported library can also become a
+QNX service: our SQLite port as a resource manager at <code>/dev/sqlite</code>
+(<a href="{BLOB}/examples/sqlite-resmgr/README.md">example and benchmark</a>).</p>
+</section>
+
+<section>
 <p class="label">Pipeline</p>
 <h2 id="how-it-works">How it works</h2>
 <p class="intro">The loop for one library, as <a href="{BLOB}/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a> walks
