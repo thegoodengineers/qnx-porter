@@ -28,6 +28,7 @@ and a committed file that shows it running. All targets are QNX 8.0 in QEMU (x86
 | **pidin** (`-F "%a %b %N %J %B %K"`) | 8 s before a test's time limit: each thread's state, what it is blocked on, its last kernel call | [`hang.py`](../qnx_porter/hang.py) `watcher()` | "Hang on QNX" in [`ports/nng/REPORT.md`](../ports/nng/REPORT.md) |
 | **tracelogger** on the instrumented kernel (`procnto-smp-instr`) | a 2 s kernel trace of the stuck test; for nng it showed one thread making 185,539 kernel calls in 2 s | [`hang.py`](../qnx_porter/hang.py) `watcher()` | [`ports/nng/REPORT.md`](../ports/nng/REPORT.md), [`docs/ON_TARGET_DIAGNOSIS.md`](ON_TARGET_DIAGNOSIS.md) |
 | **SCHED_FIFO, `ThreadCtl(_NTO_TCTL_RUNMASK)`, `ClockCycles()`, `SYSPAGE_ENTRY(qtime)->cycles_per_sec`** | a `qcc`-built harness times one call of 14 libraries at priority 60: idle, under load, and with the measuring thread isolated on its own CPU | [`rt_bench.py`](../qnx_porter/rt_bench.py) `BENCH_C` | [`docs/RT_RESULTS.md`](RT_RESULTS.md) |
+| **Resource manager framework and message passing** (`dispatch_create`, `resmgr_attach`, `iofunc_*`, `resmgr_msgget`) | serves our SQLite port as `/dev/sqlite` in QNX's path space; any program or the shell runs SQL with `write()`/`read()`, `echo` and `cat`; a `ClockCycles()` benchmark at SCHED_FIFO 60 measures what the message path costs | [`examples/sqlite-resmgr/`](../examples/sqlite-resmgr/) | [`results/runs/sqlite-resmgr.log`](../results/runs/sqlite-resmgr.log) |
 
 ## Ecosystem: QNX ports, drivers and docs
 
