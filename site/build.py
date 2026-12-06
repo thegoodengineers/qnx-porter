@@ -397,6 +397,7 @@ A port only counts when those tests ran there.</p>
 <p class="cta"><a class="btn primary" href="codelab-port-a-library.html">Try the codelab</a>
 <a class="btn ghost" href="evidence.html">See the evidence</a>
 <a class="btn ghost" href="https://youtu.be/tG_pURc5X6g">Watch the demo (2:58)</a></p>
+{merged_upstream()}
 </header>
 <div class="tiles">{tiles}</div>
 
@@ -497,6 +498,20 @@ are shortened to <code>…/</code> and a backtrace frame drops its address and a
 <p class="label fig">Figure 1 &middot; one crash, one rule, one model fix, Rust, and aarch64 on QEMU</p>
 <div class="evidence">{cards}</div>
 </section>"""
+
+
+def merged_upstream() -> str:
+    """One line for the landing page: the contributions upstream merged, read from upstream/outbox/README.md."""
+    merged = []
+    for ln in read("upstream/outbox/README.md").splitlines():
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cells) == 6 and cells[0].isdigit() and "merged" in cells[5].lower():
+            repo = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", cells[1])
+            merged.append(f"{esc(repo)} {markdown.markdown(cells[5])[3:-4]}")
+    if not merged:
+        return ""
+    return ('<p class="small"><b>Merged upstream:</b> ' + "; ".join(merged)
+            + ' (<a href="evidence.html#sent-upstream">every contribution sent</a>)</p>')
 
 
 def sent_upstream() -> str:
