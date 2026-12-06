@@ -1,0 +1,43 @@
+# examples/opcua-qnx/run.sh root@172.31.1.11, 6 Dec 2026, x86_64 QNX 8.0 target in QEMU/KVM (colour codes removed)
+$ qnx-porter port https://github.com/open62541/open62541.git --tag v1.5.10 --arg=-DUA_ENABLE_ENCRYPTION=OFF --arg=-DUA_BUILD_EXAMPLES=ON
+[1/5] fetch https://github.com/open62541/open62541.git @ v1.5.10
+[2/5] build system: cmake; target: x86_64-pc-nto-qnx8.0.0
+      round 1: 53 error(s); first: /home/chirag/opcua-demo/ports/open62541/work/src/arch/posix/eventloop_posix.h:366:5: error: expected specifier-qualifier-list before 'LIST_ENTRY'
+      fix 0001 [add-include] `LIST_ENTRY` is a BSD list macro from <sys/queue.h>, which QNX 8.0 ships; arch/posix/eventloop_posix.h uses it without including that header.
+      fix 0002 [add-include] `LIST_ENTRY` is a BSD list macro from <sys/queue.h>, which QNX 8.0 ships; arch/posix/eventloop_posix_interrupt.c uses it without including that header.
+      round 2: 84 error(s); first: /home/chirag/opcua-demo/ports/open62541/work/src/arch/posix/eventloop_posix.c:693:(.text+0x1355): undefined reference to `setsockopt'
+      fix 0003 [link-libsocket] `setsockopt` is in QNX's libsocket, not in libc as on Linux: link with -lsocket.
+      fix 0004 [add-include] `INADDR_ANY` is declared in <netinet/in.h> (that is where QNX declares it); examples/pubsub_realtime/server_pubsub_subscribe_rt_state_machine.c did not include it. glibc p
+[3/5] build OK after 3 round(s)
+[4/5] tests skipped: no --target given
+[5/5] report: /home/chirag/opcua-demo/ports/open62541/REPORT.md
+$ file tutorial_server_firststeps tutorial_client_firststeps
+ELF 64-bit LSB pie executable, x86-64
+$ uname -a
+QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+$ ./tutorial_server_firststeps &
+$ pidin -p tutorial_server_firststeps -F "%a %b %N %J %B"
+     pid tid name               STATE          Blocked                     
+  589843   1 _server_firststeps SIGWAITINFO                                
+$ ./tutorial_client_firststeps
+[2026-12-06 14:12:14.621 (UTC+0000)] info/client	The initially defined EndpointURL opc.tcp://localhost:4840 is valid for the server
+[2026-12-06 14:12:14.621 (UTC+0000)] warn/client	The server returned Endpoints with a different EndpointUrl opc.tcp://qnx-porter:4840 than was used to initialize the connection: opc.tcp://localhost:4840. Some servers require a complete match of the EndpointUrl/DiscoveryUrl (including the path) to return all endpoints.
+[2026-12-06 14:12:14.621 (UTC+0000)] info/client	Endpoint 0: Best endpoint so far with UserTokenPolicy open62541-anonymous-policy-none#None
+[2026-12-06 14:12:14.621 (UTC+0000)] info/client	Endpoint 0 selected with SecurityMode None, SecurityPolicy http://opcfoundation.org/UA/SecurityPolicy#None and UserTokenPolicy open62541-anonymous-policy-none#None
+[2026-12-06 14:12:14.621 (UTC+0000)] info/client	CreateSession: Using UserTokenPolicy open62541-anonymous-policy-none#None
+[2026-12-06 14:12:14.623 (UTC+0000)] info/client	Client Status: ChannelState: Open, SessionState: Created, ConnectStatus: Good
+[2026-12-06 14:12:14.623 (UTC+0000)] info/client	ActivateSession: Using UserTokenPolicy open62541-anonymous-policy-none#None
+[2026-12-06 14:12:14.623 (UTC+0000)] info/client	Client Status: ChannelState: Open, SessionState: Activated, ConnectStatus: Good
+[2026-12-06 14:12:14.624 (UTC+0000)] info/application	date is: 6-12-2026 14:12:14.624
+[2026-12-06 14:12:14.625 (UTC+0000)] info/channel	TCP 5	| SC 1	| SecureChannel closed
+[2026-12-06 14:12:14.625 (UTC+0000)] info/client	Client Status: ChannelState: Closed, SessionState: Closed, ConnectStatus: BadConnectionClosed
+[2026-12-06 14:12:14.625 (UTC+0000)] info/network	TCP 5	| Socket closed
+$ head -8 server.log
+[2026-12-06 14:12:12.560 (UTC+0000)] warn/server	AccessControl: Unconfigured AccessControl. Users have all permissions.
+[2026-12-06 14:12:12.560 (UTC+0000)] info/server	AccessControl: Anonymous login is enabled
+[2026-12-06 14:12:12.561 (UTC+0000)] warn/server	x509 Certificate Authentication configured, but no encrypting SecurityPolicy. This can leak credentials on the network.
+[2026-12-06 14:12:12.562 (UTC+0000)] info/session	TCP 0	| SC 0	| Session "Administrator"	| AddNode (i=15303): No TypeDefinition. Use the default TypeDefinition for the Variable/Object
+[2026-12-06 14:12:12.564 (UTC+0000)] info/session	TCP 0	| SC 0	| Session "Administrator"	| AddNode (i=25451): No TypeDefinition. Use the default TypeDefinition for the Variable/Object
+[2026-12-06 14:12:12.571 (UTC+0000)] info/network	TCP	| Listening on all interfaces
+[2026-12-06 14:12:12.572 (UTC+0000)] info/network	TCP 5	| Creating listen socket for "::" (with local hostname "qnx-porter") on port 4840
+[2026-12-06 14:12:12.572 (UTC+0000)] info/server	New DiscoveryUrl added: opc.tcp://qnx-porter:4840
