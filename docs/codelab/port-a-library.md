@@ -53,7 +53,7 @@ for our run of this codelab on 6 Dec 2026); yours contain the path of your own c
 addresses in backtraces differ in every run.
 </aside>
 
-This is the focused version. The full reference, with every option, the whole 61-library campaign and how to
+This is the focused version. The full reference, with every option, the whole campaign and how to
 write your own porting rule, is the long [qnx-porter codelab](https://github.com/thegoodengineers/qnx-porter/blob/main/docs/CODELAB.md).
 
 ---
