@@ -43,6 +43,12 @@ def main(argv=None) -> int:
                                          "compiler (no QNX needed)")
     st.add_argument("--out", default="ports-selftest")
 
+    # `--arg -DFOO=ON` is how people write it, but argparse reads a value starting with '-' as an option
+    # ("expected one argument"); join it to `--arg=-DFOO=ON`, which argparse accepts.
+    argv = list(sys.argv[1:] if argv is None else argv)
+    for i in range(len(argv) - 2, -1, -1):
+        if argv[i] == "--arg":
+            argv[i:i + 2] = [f"--arg={argv[i + 1]}"]
     a = ap.parse_args(argv)
     if a.cmd == "detect":
         print(build.detect(Path(a.path)))

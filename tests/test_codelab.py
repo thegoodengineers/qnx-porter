@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CODELAB = ROOT / "docs" / "codelab" / "port-a-library.md"
 QNX_COPY = ROOT / "docs" / "codelab" / "qnx-codelabs-format" / "markdown" / "port-cmake-library-qnx" / \
     "port-cmake-library-qnx.md"
-LOGS = ["results/runs/campaign-7.log", "results/runs/campaign-aarch64-2.log", "ports-2024/json-c/qnx-toolchain.cmake",
+LOGS = ["results/runs/codelab-check.log", "results/runs/campaign-7.log", "results/runs/campaign-aarch64-2.log",
+        "ports-2024/json-c/qnx-toolchain.cmake",
         "ports-2024/json-c/logs/round-01.log", "ports-2024/json-c/logs/tests.log", "ports-2024/json-c/logs/crashes.log",
         "ports/json-c/patches/0001-printf-null-test-json-patch-c.patch",
         "ports-2024/mbedtls/patches/0001-link-libsocket.patch"]
@@ -19,8 +20,8 @@ def split(text: str) -> tuple[dict, str]:
 
 def test_metadata_and_a_duration_under_every_step():
     meta, body = split(CODELAB.read_text(encoding="utf-8"))
-    assert set(meta) == {"id", "title", "summary", "categories", "tags", "difficulty", "status", "authors",
-                         "feedback_link"}
+    assert set(meta) == {"id", "title", "summary", "categories", "tags", "platforms", "published", "status",
+                         "authors", "feedback_link"}  # as in QNX's markdown-template.md, less the optional featured
     assert meta["id"] == CODELAB.stem
     steps = re.findall(r"^## (.+)\n(.*)$", body, re.M)
     assert steps[0][0] == "Introduction" and steps[-1][0] == "Summary and next steps"
@@ -47,4 +48,4 @@ def test_every_output_block_is_copied_from_a_real_log():
             blocks[-1].append(ln)
     assert len(blocks) >= 10
     for b in blocks:
-        assert [ln for ln in b if ln not in real] == []
+        assert [ln for ln in b if ln not in real and ln != "..."] == []  # "..." marks trimmed lines

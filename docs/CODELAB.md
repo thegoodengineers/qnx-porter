@@ -128,7 +128,7 @@ The five stages:
 2. **build system**: `CMakeLists.txt` was found, so CMake.
 3. **build OK / rounds**: build with qcc, parse the errors, apply rules, rebuild. Each `fix` line names its
    rule. json-c builds in one round. A library that is already portable is a good result too; port `yyjson`
-   (tag `0.10.0`, `--arg -DYYJSON_BUILD_TESTS=ON`) to watch a rule fire:
+   (tag `0.10.0`, `--arg=-DYYJSON_BUILD_TESTS=ON`) to watch a rule fire:
    ```
          round 1: 14 error(s); first: /home/chirag/qnx-porter/ports/yyjson/work/src/test/test_json_writer.c:15:(.text+0xd5): undefined reference to `__isinf'
          fix 0001 [link-libm] `__isinf` is in QNX's libm, not in libc: QNX's <math.h> implements isinf/isfinite/isnan as calls to __isinf etc. in libm, where glibc needs no library. Link with -lm.
@@ -199,7 +199,7 @@ chat-completions API works. **[host]**
 export QNX_PORTER_API_KEY="..."    # your key, in this shell only; never in a file in the repo
 export QNX_PORTER_MODEL="..."      # a model ID from your provider's model list
 export QNX_PORTER_BASE_URL="..."   # your provider's base URL (the part before /chat/completions)
-qnx-porter port https://github.com/nanomsg/nng.git --tag v1.9.0 --arg -DNNG_TESTS=ON --target root@172.31.1.11
+qnx-porter port https://github.com/nanomsg/nng.git --tag v1.9.0 --arg=-DNNG_TESTS=ON --target root@172.31.1.11
 ```
 `QNX_PORTER_TEMPERATURE` and `QNX_PORTER_MAX_TOKENS` are optional and sent only when set. The model gets the
 error, the code around it (40 lines above, 25 below), the end of the build log and a QNX hint (for example
