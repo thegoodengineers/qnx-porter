@@ -30,7 +30,8 @@ NAV = [("index.html", "Home"), ("evaluate.html", "For evaluators"), ("evidence.h
        ("index.html#team", "Team"), (REPO, "GitHub")]
 # The docs section: (group, [markdown files]). Each file becomes a page; a few keep the URL they always had.
 DOC_GROUPS = [
-    ("Guides", ["docs/codelab/port-a-library.md", "docs/CODELAB.md", "SETUP.md", "docs/ARCHITECTURE.md"]),
+    ("Guides", ["docs/codelab/port-a-library.md", "docs/CODELAB.md", "SETUP.md", "docs/ARCHITECTURE.md",
+                "docs/QNX_TECHNOLOGIES.md"]),
     ("Results", ["docs/MODEL_STEP.md", "docs/rust/CRATES.md", "docs/rust/GATE.md", "docs/RT_RESULTS.md",
                  "docs/RT_READINESS.md", "docs/related/qnx-ports-comparison.md", "recipes/BUILD_CHECK.md",
                  "docs/LICENCES.md"]),
@@ -38,7 +39,8 @@ DOC_GROUPS = [
     ("Project", ["docs/LIMITATIONS.md", "docs/upstream/README.md", "docs/RELEASE.md"]),
 ]
 FIXED_URLS = {"docs/codelab/port-a-library.md": "codelab-port-a-library.html", "docs/CODELAB.md": "codelab.html",
-              "docs/LINUX_ISMS.md": "rules.html", "SETUP.md": "setup.html", "paper/paper.md": "paper.html"}
+              "docs/LINUX_ISMS.md": "rules.html", "SETUP.md": "setup.html", "paper/paper.md": "paper.html",
+              "docs/QNX_TECHNOLOGIES.md": "qnx-technologies.html"}
 
 
 def doc_files() -> list[tuple[str, list[str]]]:
@@ -603,6 +605,7 @@ python3 site/build.py</code></pre>
 <li><b>Crashes:</b> <code>ports/&lt;library&gt;/logs/crashes.log</code>, the gdb backtrace from the core dump.</li>
 <li><b>Campaign runs:</b> <a href="{REPO}/tree/main/results/runs">results/runs/</a>, the console log of every campaign.</li>
 <li><b>Excerpts of all of these:</b> the <a href="evidence.html">evidence</a> page.</li>
+<li><b>Every QNX technology used</b> (qcc, mkqnximage, <code>ln -sP</code>, <code>on -u</code>, dumper, pidin, tracelogger, runmasks, <code>ClockCycles()</code>), with its code and a log: <a href="qnx-technologies.html">QNX technologies</a>.</li>
 </ul>
 </section>
 
