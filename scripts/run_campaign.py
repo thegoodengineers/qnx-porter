@@ -47,6 +47,7 @@ def load(path: Path) -> dict:
         lib["run_as"] = str(lib.get("run_as", ""))
         lib["test_timeout"] = int(lib.get("test_timeout", 300))
         lib["uses"] = [str(u) for u in lib.get("uses", [])]
+        lib["upstream_patches"] = [str(u) for u in lib.get("upstream_patches", [])]
     names = [lib["name"] for lib in libs]
     for i, lib in enumerate(libs):
         late = [u for u in lib["uses"] if u not in names[:i]]
@@ -239,7 +240,8 @@ def main(argv=None) -> int:
                        max_rounds=c["max_rounds"], use_llm=not a.no_model,
                        extra_args=tuple(lib["args"] + lib["arch_args"].get(c["arch"], [])),
                        name=lib["name"], note=lib["note"], subdir=lib["subdir"],
-                       deps=[out / u / "work" / "build" for u in lib["uses"]])
+                       deps=[out / u / "work" / "build" for u in lib["uses"]],
+                       upstream_patches=[ROOT / u for u in lib["upstream_patches"]])
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, RuntimeError, ValueError) as e:
             print(f"    {lib['name']}: agent error: {e}")
             error_report(out, lib, c["arch"], str(e), (time.time() - t0) / 60)

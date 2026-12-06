@@ -1,0 +1,23 @@
+# Recorded 6 Dec 2026 before the change that adds `qnx-porter replay` was merged: that branch's qnx_porter/ was copied over the fresh clone.
+$ git clone --depth 1 https://github.com/thegoodengineers/qnx-porter && cd qnx-porter
+$ python3 -m pip install -e .
+$ qnx-porter selftest
+[1/5] fetch /tmp/qp-try/ports-selftest/upstream @ v1
+[2/5] build system: cmake; target: host compiler (self-test)
+      round 1: 2 error(s); first: /tmp/qp-try/ports-selftest/brokenlib/work/src/textutil.c:8:12: error: implicit declaration of function 'strcasecmp' [-Werror=implicit-function-declaration]
+      fix 0001 [add-include] `strcasecmp` is declared in <strings.h> (that is where QNX declares it); textutil.c did not include it. glibc pulls it in through other headers, QNX's libc does not.
+      fix 0002 [no-werror] Warning -Wunused-variable is promoted to an error by the project's -Werror. Keep it a warning (still printed in the build log) instead of editing the library's code; QNX's h
+[3/5] build OK after 2 round(s)
+[4/5] tests skipped: no --target given
+[5/5] report: /tmp/qp-try/ports-selftest/brokenlib/REPORT.md
+$ qnx-porter replay ports/mbedtls
+replay of a recorded run: mbedtls v4.2.0 on QNX 8.0 (x86_64), finished 2026-11-13T12:46:34+00:00
+[1/5] fetch https://github.com/Mbed-TLS/mbedtls.git @ v4.2.0 (ece41aa84d78)
+[2/5] build system: cmake; QNX SDP 8.0
+      round 1 failed; first error: /home/chirag/qnx-porter/ports/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d1): undefined reference to `__inet_pton'
+      fix 0001 [link-libsocket] (rule, kept) `__inet_pton` is in QNX's libsocket, not in libc as on Linux: link with -lsocket.
+           answers: /home/chirag/qnx-porter/ports/mbedtls/work/src/library/x509_crt.c:2846:(.text+0x7d1): undefined reference to `__inet_pton'
+[3/5] build OK after 2 round(s)
+[4/5] tests on QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64: 148/148 passed
+[5/5] report: ports/mbedtls/REPORT.md
+total: 41 s, from git clone to the end of replay (no QNX SDP in this shell: Linux 6.18.33.2-microsoft-standard-WSL2, Ubuntu 22.04.5 LTS, QNX_HOST=unset)

@@ -231,6 +231,49 @@ def tap_summary(out: str) -> str:
     return text + (f"\n      not ok: {', '.join(bad)}" if bad else "")
 
 
+GTEST_PASSED = re.compile(r"^\[  PASSED  \] (\d+) tests?", re.M)          # googletest; cmocka: "test(s)"
+GTEST_FAILED = re.compile(r"^\[  FAILED  \] (\d+) tests?(?:\(s\))?[,.]", re.M)
+CASES = re.compile(r"test cases:\s*(\d+)\s*\|\s*(\d+) passed(?:\s*\|\s*(\d+) failed)?", re.I)  # Catch2, doctest
+CATCH_ALL = re.compile(r"All tests passed \(\d+ assertions? in (\d+) test cases?\)")
+UNITY = re.compile(r"^(\d+) Tests (\d+) Failures (\d+) Ignored", re.M)
+MBEDTLS = re.compile(r"(?:PASSED|FAILED) \((\d+) / (\d+) tests \((\d+) skipped\)\)")
+LIBCHECK = re.compile(r"\d+%: Checks: (\d+), Failures: (\d+), Errors: (\d+)")  # check (expat, open62541)
+PUGI_OK = re.compile(r"Success: (\d+) tests? passed")
+PUGI_BAD = re.compile(r"FAILURE: (\d+) out of (\d+)")
+
+
+def own_cases(out: str) -> tuple[int, int] | None:
+    """(passed, total) of the test cases a test program reports itself (googletest, cmocka, Catch2, doctest,
+    Unity, TAP), read from its final summary; None if it prints none (or was killed before printing it)."""
+    if m := CATCH_ALL.findall(out):
+        return int(m[-1]), int(m[-1])
+    if m := CASES.findall(out):
+        tot, ok, _ = m[-1]
+        return int(ok), int(tot)
+    if m := MBEDTLS.findall(out):
+        ok, n, skip = map(int, m[-1])
+        return ok - skip, n - skip
+    if m := LIBCHECK.findall(out):
+        n, bad, err = map(int, m[-1])
+        return n - bad - err, n
+    if m := PUGI_BAD.findall(out):
+        bad, n = map(int, m[-1])
+        return n - bad, n
+    if m := PUGI_OK.findall(out):
+        return int(m[-1]), int(m[-1])
+    if m := UNITY.findall(out):
+        n, bad, ign = map(int, m[-1])
+        return n - bad - ign, n - ign
+    if m := GTEST_PASSED.findall(out):
+        bad = GTEST_FAILED.findall(out)
+        return int(m[-1]), int(m[-1]) + (int(bad[-1]) if bad else 0)
+    if marks := TAP.findall(out):
+        skip = sum(1 for _, _, d in marks if d)
+        bad = sum(1 for kind, _, d in marks if kind.lower() == "not ok" and not d)
+        return len(marks) - skip - bad, len(marks) - skip
+    return None
+
+
 def run_tests(t: Target, tests: list[dict], work: Path, same_path: bool, log_path: Path, header: str,
               default_timeout: int = 300) -> dict:
     """Run each test command on the target and judge it with ctest's rules.
@@ -239,7 +282,7 @@ def run_tests(t: Target, tests: list[dict], work: Path, same_path: bool, log_pat
     say) is not run on QNX at all: it is reported as "not runnable on the target", never as passed or failed.
     A bash script gets one retry with QNX's ksh, which is said in the log.
     """
-    passed = total = 0
+    passed = total = cases_ok = cases = 0
     not_runnable, hangs = [], []
     lines = [header]
     for i, test in enumerate(tests):
@@ -278,7 +321,12 @@ def run_tests(t: Target, tests: list[dict], work: Path, same_path: bool, log_pat
         if v != "skip":
             total += 1
             passed += v == "pass"
-        lines.append(f"{v.upper():5s} {test['name']} (exit {rc}){tap_summary(out)}\n")
+            # a program that reports no cases of its own counts as one case, passed or not
+            ok_n, n = own_cases(out) or (int(v == "pass"), 1)
+            cases_ok, cases = cases_ok + (ok_n if v == "pass" or ok_n < n else min(ok_n, n - 1)), cases + n
+        own = own_cases(out)
+        cases_note = f"; its own cases: {own[0]}/{own[1]} passed" if own and not TAP.search(out) else ""
+        lines.append(f"{v.upper():5s} {test['name']} (exit {rc}){tap_summary(out)}{cases_note}\n")
         if v == "fail" or out.startswith("(run with ksh"):
             lines.append("".join(f"    {ln}\n" for ln in out.strip().splitlines()[-150:]))
     lines.append(f"\n{passed}/{total} tests passed on the QNX target"
@@ -286,7 +334,8 @@ def run_tests(t: Target, tests: list[dict], work: Path, same_path: bool, log_pat
     log_path.write_text("".join(lines), encoding="utf-8")
     log_path.with_name("tests.junit.xml").write_text(junit_from_log(log_path.read_text(encoding="utf-8")),
                                                      encoding="utf-8")
-    return {"passed": passed, "total": total, "not_runnable": not_runnable, "hangs": hangs}
+    return {"passed": passed, "total": total, "cases_passed": cases_ok, "cases_total": cases,
+            "not_runnable": not_runnable, "hangs": hangs}
 
 
 def diagnose_hang(t: Target, diag: str, out: str, path: Path, keep: bool = True) -> dict:

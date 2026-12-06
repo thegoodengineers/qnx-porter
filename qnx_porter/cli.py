@@ -35,6 +35,8 @@ def main(argv=None) -> int:
     c.add_argument("--target-dir", default="/data/qnx-porter", help="scratch folder on the target")
     c.add_argument("--out", default="ports-rust", help="where crate folders are written")
 
+    rp = sub.add_parser("replay", help="retell a recorded QNX port from its committed files (no SDP needed)")
+    rp.add_argument("folder", help="a port folder, e.g. ports/mbedtls")
     d = sub.add_parser("detect", help="print the build system of a source folder")
     d.add_argument("path")
     dr = sub.add_parser("doctor", help="check the QNX SDP 8.0 install, host tools and (optionally) the target")
@@ -50,6 +52,9 @@ def main(argv=None) -> int:
         if argv[i] == "--arg":
             argv[i:i + 2] = [f"--arg={argv[i + 1]}"]
     a = ap.parse_args(argv)
+    if a.cmd == "replay":
+        from .replay import replay
+        return replay(Path(a.folder))
     if a.cmd == "detect":
         print(build.detect(Path(a.path)))
         return 0
