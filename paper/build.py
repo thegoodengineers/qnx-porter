@@ -105,7 +105,16 @@ def campaign(n: dict) -> None:
             f"{p}-target": rs[0]["target"] if rs else "none",
             f"{p}-new-libs": len(new), f"{p}-new-built": sum(r["build_result"] == "built" for r in new),
             f"{p}-oss-libs": sum(r["on_oss_qnx_com"] == "yes" for r in rs),
+            # each test program's own case count (googletest, Catch2, TAP, ...); a program without one counts as one
+            f"{p}-cases-passed": sum(int(r.get("cases_passed") or r["tests_passed"]) for r in tested),
+            f"{p}-cases-total": sum(int(r.get("cases_total") or r["tests_total"]) for r in tested),
         }
+        for lib in ("nng", "open62541"):
+            row = next((r for r in rs if r["library"] == lib), None)
+            if row and row["tests_total"] not in ("", "0"):
+                n |= {f"{p}-{lib}-passed": int(row["tests_passed"]), f"{p}-{lib}-total": int(row["tests_total"]),
+                      f"{p}-{lib}-cases-passed": int(row.get("cases_passed") or row["tests_passed"]),
+                      f"{p}-{lib}-cases-total": int(row.get("cases_total") or row["tests_total"])}
         rules = rule_counts(arch)
         top = max(rules.items(), key=lambda kv: kv[1]) if rules else ("none", 0)
         n |= {f"{p}-distinct-rules": len(rules), f"{p}-top-rule": top[0], f"{p}-top-rule-count": top[1],
