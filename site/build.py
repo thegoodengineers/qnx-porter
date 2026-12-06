@@ -187,7 +187,9 @@ def tests_cell(r: dict) -> str:
     cls = "ok" if r["tests_passed"] == r["tests_total"] else "bad"
     extra = f' <span class="label">+{len(r["tests_not_runnable"])} need a tool QNX lacks</span>' \
         if r.get("tests_not_runnable") else ""
-    return f'<span class="{cls}">{r["tests_passed"]}/{r["tests_total"]}</span>{extra}'
+    cases = (f' <span class="label">{r["cases_passed"]:,}/{r["cases_total"]:,} cases</span>'
+             if r.get("cases_total") not in (None, r["tests_total"]) else "")
+    return f'<span class="{cls}">{r["tests_passed"]}/{r["tests_total"]}</span>{cases}{extra}'
 
 
 def totals(reps: list[dict], arch: str) -> dict:
@@ -196,7 +198,9 @@ def totals(reps: list[dict], arch: str) -> dict:
     return {"libs": len(rs), "built": sum(r["build_result"] == "built" for r in rs),
             "passed": sum(r["tests_passed"] for r in ran), "total": sum(r["tests_total"] for r in ran),
             "patches": sum(r["patches_kept"] for r in rs), "by_rule": sum(r["patches_by_rule"] for r in rs),
-            "by_model": sum(r["patches_by_model"] for r in rs), "with_tests": len(ran)}
+            "by_model": sum(r["patches_by_model"] for r in rs), "with_tests": len(ran),
+            "cases_ok": sum(r.get("cases_passed", r["tests_passed"]) for r in ran),
+            "cases": sum(r.get("cases_total", r["tests_total"]) for r in ran)}
 
 
 def tile(n, t: str, src: str = "") -> str:
@@ -383,7 +387,8 @@ def index(reps: list[dict]) -> str:
     cmp_table = "".join(f'<tr><td>{esc(o)}</td><td>{esc(libs)}</td><td class="n">{n}</td></tr>' for o, libs, n in cmp_rows)
     cited = "".join(lib_line(reps, n) for n in ("zlib", "libsodium", "sqlite"))
     tiles = (tile(f"{t['built']}/{t['libs']}", "libraries built for QNX 8.0 x86_64", "results/ports.csv")
-             + tile(f"{t['passed']}/{t['total']}", f"of their own tests passed on the QNX target ({t['with_tests']} libraries)", "ports/*/logs/tests.log")
+             + tile(f"{t['passed']}/{t['total']}", f"of their own test programs passed on the QNX target ({t['with_tests']} libraries): "
+                    f"{t['cases_ok']:,} of {t['cases']:,} individual test cases", "ports/*/logs/tests.log")
              + (tile(f"{a64['built']}/{a64['libs']}", f"built for aarch64 on QEMU; {a64['passed']}/{a64['total']} tests passed",
                      "ports-aarch64le/*/report.json") if a64["libs"] else "")
              + tile(t["patches"], f"patches, {t['by_rule']} by deterministic rules, {t['by_model']} by the model", "ports/*/patches/")

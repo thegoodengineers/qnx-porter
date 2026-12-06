@@ -161,7 +161,7 @@ qnx-porter is the porting tool itself, with the evidence for each port. It gener
 - a library counts as ported only when its own tests run on a QNX target.
 
 The two meet in three places:
-- 21 of our 61 libraries also have a qnx-ports recipe. We compared them library by library in
+- 21 of the 61 libraries we compared also have a qnx-ports recipe. We compared them library by library in
   [docs/related/qnx-ports-comparison.md](docs/related/qnx-ports-comparison.md).
 - For the 34 CMake ports that qnx-ports does not have, we generate recipes in their layout
   ([recipes/build-files/](recipes/build-files/)).
@@ -183,17 +183,22 @@ it packages the result as an `apk`. The two tools are complementary:
 A port qnx-porter makes can be the starting point for an `APKBUILD`. We have not built that bridge.
 
 ## Results on QNX 8.0
-61 libraries, ported by `scripts/run_campaign.py` with QNX SDP 8.0 (build 141, qcc 12.2.0) for two
+62 libraries, ported by `scripts/run_campaign.py` with QNX SDP 8.0 (build 141, qcc 12.2.0) for two
 architectures:
 - **x86_64:** on 13 Nov 2026, at the newest release tag of each library ([`campaign.yaml`](campaign.yaml)),
   with tests on QNX 8.0 x86_64 in QEMU under KVM. Log: [`results/runs/campaign-8.log`](results/runs/campaign-8.log).
 - **aarch64le:** on 14 Nov 2026, at the same newest release tags, with tests on QNX 8.0 aarch64 on QEMU `virt`,
   fully emulated. Log: [`results/runs/campaign-aarch64-3.log`](results/runs/campaign-aarch64-3.log) (the run,
   then a rerun of cJSON after the main-stack rule was made to read 24 backtrace frames).
+- **6 Dec 2026, both architectures:** 17 libraries re-run with per-case test counts, nng with our upstream fix,
+  and open62541 with its unit tests (which added the `check` library). Logs:
+  [`campaign-depth-x86.log`](results/runs/campaign-depth-x86.log) (with `-depth2-`, `-depth3-`) and
+  [`campaign-depth-a64.log`](results/runs/campaign-depth-a64.log).
 
-The two architectures differ in four libraries only: mbedtls 147/148 on aarch64 (its PBKDF2 suite was killed at
+The two architectures differ in six libraries only: mbedtls 147/148 on aarch64 (its PBKDF2 suite was killed at
 the 300 s per-test limit on the emulated target; it passes on x86_64), flac 6/10 against 7/10, libsrtp 9/12
-against 8/12, and libjpeg-turbo 646/646 against 662/662 (`results/ports.csv`).
+against 8/12, libjpeg-turbo 646/646 against 662/662, nng 56/64 against 59/64 and open62541 129/146 against
+130/146 (`results/ports.csv`).
 
 The results at the 2024 tags (12–13 Nov 2026) are kept in [`ports-2024/`](ports-2024/) (x86_64, run 7) and
 [`ports-aarch64le-2024/`](ports-aarch64le-2024/) (aarch64): the codelab, the video and the upstream drafts quote
