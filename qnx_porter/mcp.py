@@ -53,6 +53,8 @@ TOOLS = [
 
 
 def _rules() -> str:
+    if not ISMS.exists():  # installed from the wheel: the table lives in the repository
+        return "The rule table is docs/LINUX_ISMS.md in https://github.com/thegoodengineers/qnx-porter"
     rows = []
     for ln in ISMS.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in ln.strip().strip("|").split("|")]
