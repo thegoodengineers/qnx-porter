@@ -52,11 +52,12 @@ Every change is a patch file with its reason in `ports-rust*/<crate>/patches/`. 
 | [zstd](../../ports-rust/zstd/REPORT.md) | 0.14.3 | built | none ran | 0 |  | library only: the published crate does not include the files its tests read |
 
 ## aarch64 on QEMU `virt` (emulated)
-21 of 22 crates built; 2721 of 2733 of their own tests passed on QNX 8.0 (18 crates with tests that ran).
+26 of 28 crates built; 2934 of 2947 of their own tests passed on QNX 8.0 (21 crates with tests that ran).
 
 | Crate | Version | Build | Tests on QNX 8.0 | Ignored | Rule fixes | Note |
 |---|---|---|---|---|---|---|
 | [bytes](../../ports-rust-aarch64le/bytes/REPORT.md) | 1.12.1 | built | 1055/1055 | 0 |  |  |
+| [bzip2](../../ports-rust-aarch64le/bzip2/REPORT.md) | 0.6.1 | built | 22/22 | 0 | libc-update (libc@0.2.169), nto-to-qnx (getrandom@0.2.15), nto-to-qnx (getrandom@0.3.1) |  |
 | [chrono](../../ports-rust-aarch64le/chrono/REPORT.md) | 0.4.45 | built | 281/290 | 0 | libc-update (libc@0.2.180) |  |
 | [crossbeam-channel](../../ports-rust-aarch64le/crossbeam-channel/REPORT.md) | 0.5.17 | built | 391/391 | 0 | libc-update (libc@0.2.186), nto-to-qnx (getrandom@0.2.17), nto-to-qnx (signal-hook-registry@1.4.8), nto-to-qnx (errno@0.3.14) |  |
 | [flate2](../../ports-rust-aarch64le/flate2/REPORT.md) | 1.1.11 | built | 97/97 | 0 | nto-to-qnx (getrandom@0.4.3), nto-to-qnx (getrandom@0.3.4) |  |
@@ -64,12 +65,16 @@ Every change is a patch file with its reason in `ports-rust*/<crate>/patches/`. 
 | [hashbrown](../../ports-rust-aarch64le/hashbrown/REPORT.md) | 0.17.1 | built | 113/113 | 0 | nto-to-qnx (getrandom@0.3.4), libc-update (libc@0.2.186) |  |
 | [itoa](../../ports-rust-aarch64le/itoa/REPORT.md) | 1.0.19 | built | 11/11 | 0 |  |  |
 | [libc](../../ports-rust-aarch64le/libc/REPORT.md) | 0.2.191 | built | 17/17 | 0 |  |  |
+| [libz-sys](../../ports-rust-aarch64le/libz-sys/REPORT.md) | 1.1.33 | built | none ran | 0 |  |  |
+| [lz4](../../ports-rust-aarch64le/lz4/REPORT.md) | 1.28.1 | built | 19/19 | 0 | libc-update (libc@0.2.155), nto-to-qnx (getrandom@0.2.15) |  |
 | [memchr](../../ports-rust-aarch64le/memchr/REPORT.md) | 2.8.3 | built | 112/112 | 0 | libc-update (libc@0.2.176), nto-to-qnx (getrandom@0.2.16) |  |
 | [mio](../../ports-rust-aarch64le/mio/REPORT.md) | 1.2.4 | built | none ran | 0 | nto-to-qnx (getrandom@0.3.4), libc-update (libc@0.2.183) |  |
 | [nix](../../ports-rust-aarch64le/nix/REPORT.md) | 0.31.3 | failed | none ran | 0 | nto-to-qnx (getrandom@0.3.4), nto-to-qnx (getrandom@0.4.1), libc-update (libc@0.2.186), nto-to-qnx (rustix@1.1.4), libc-update (libc@0.2.191), nto-to-qnx (getrandom@0.4.3), nto-to-qnx (nix-0.31.3) | error[E0432]: unresolved import `self::consts` |
 | [parking_lot](../../ports-rust-aarch64le/parking_lot/REPORT.md) | 0.13.0 | built | 100/100 | 0 | nto-to-qnx (getrandom@0.4.3) |  |
 | [rand](../../ports-rust-aarch64le/rand/REPORT.md) | 0.10.3 | built | 103/103 | 0 | nto-to-qnx (getrandom@0.4.3) |  |
 | [regex](../../ports-rust-aarch64le/regex/REPORT.md) | 1.13.1 | built | none ran | 0 | libc-update (libc@0.2.177), nto-to-qnx (getrandom@0.2.16) | library only: the published crate does not include the files its tests read |
+| [ring](../../ports-rust-aarch64le/ring/REPORT.md) | 0.17.14 | built | none ran | 0 | libc-update (libc@0.2.169), nto-to-qnx (getrandom@0.2.15) | library only: the published crate does not include the files its tests read |
+| [rusqlite](../../ports-rust-aarch64le/rusqlite/REPORT.md) | 0.43.0 | built | 172/173 | 0 | nto-to-qnx (getrandom@0.4.3), nto-to-qnx (rustix@1.1.6), libc-update (libc@0.2.191) |  |
 | [ryu](../../ports-rust-aarch64le/ryu/REPORT.md) | 1.0.23 | built | 46/46 | 1 | libc-update (libc@0.2.180), nto-to-qnx (getrandom@0.4.1) |  |
 | [serde_json](../../ports-rust-aarch64le/serde_json/REPORT.md) | 1.0.154 | built | 143/144 | 0 |  |  |
 | [smallvec](../../ports-rust-aarch64le/smallvec/REPORT.md) | 1.16.5 | built | 63/63 | 0 |  |  |
@@ -77,6 +82,7 @@ Every change is a patch file with its reason in `ports-rust*/<crate>/patches/`. 
 | [tempfile](../../ports-rust-aarch64le/tempfile/REPORT.md) | 3.27.0 | built | 61/63 | 0 | nto-to-qnx (getrandom@0.4.1), libc-update (libc@0.2.182), nto-to-qnx (rustix@1.1.4), libc-update (libc@0.2.191), nto-to-qnx (getrandom@0.4.3), nto-to-qnx (errno@0.3.14) |  |
 | [uuid](../../ports-rust-aarch64le/uuid/REPORT.md) | 1.29.2 | built | 62/62 | 0 |  |  |
 | [walkdir](../../ports-rust-aarch64le/walkdir/REPORT.md) | 2.5.0 | built | 47/47 | 0 |  |  |
+| [xz2](../../ports-rust-aarch64le/xz2/REPORT.md) | 0.1.7 | failed | none ran | 0 | nto-to-qnx (net2@0.2.39) | error[E0432]: unresolved import `libc::TCP_KEEPALIVE` |
 | [zstd](../../ports-rust-aarch64le/zstd/REPORT.md) | 0.14.3 | built | none ran | 0 |  | library only: the published crate does not include the files its tests read |
 
 ## What the failing tests are

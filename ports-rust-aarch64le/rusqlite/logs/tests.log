@@ -1,0 +1,89 @@
+every test binary runs on root@172.31.1.12 over ssh, in /home/chirag/qnx-porter/ports-rust-aarch64le/rusqlite/work/src/rusqlite-0.43.0
+PASS  test:auto_ext (exit 0): 1 passed, 0 failed, 0 ignored
+PASS  test:deny_single_threaded_sqlite_config (exit 0): 1 passed, 0 failed, 0 ignored
+PASS  test:vtab (exit 0): 0 passed, 0 failed, 0 ignored
+PASS  test:hook_no_mem (exit 0): 0 passed, 0 failed, 0 ignored
+PASS  test:config_log (exit 0): 0 passed, 0 failed, 0 ignored
+FAIL  lib:rusqlite (exit 101): 170 passed, 1 failed, 0 ignored
+    test test::test_prepare_execute ... ok
+    test test::test_prepare_failures ... ok
+    test test::test_path ... ok
+    test test::test_prepare_query ... ok
+    test test::test_query_map ... ok
+    test test::test_query_row ... ok
+    test test::test_returning ... ok
+    test test::test_statement_debugging ... ok
+    test test::test_persistence ... ok
+    test test::test_version_string ... ok
+    test transaction::test::test_drop ... ok
+    test transaction::test::auto_commit ... ok
+    test test::test_total_changes ... ok
+    test transaction::test::test_ignore_drop_behavior ... ok
+    test transaction::test::test_explicit_rollback_commit ... ok
+    test transaction::test::test_rc ... ok
+    test transaction::test::test_savepoint_drop_behavior_releases ... ok
+    test transaction::test::test_savepoint ... ok
+    test transaction::test::test_savepoint_names ... ok
+    test transaction::test::test_unchecked_nesting ... ok
+    test transaction::test::txn_state ... ok
+    test types::from_sql::test::from_sql_error ... ok
+    test transaction::test::test_savepoint_release_error ... ok
+    test types::from_sql::test::test_cow ... ok
+    test types::from_sql::test::test_heap_slice ... ok
+    test types::test::test_blob ... ok
+    test types::from_sql::test::test_integral_ranges ... ok
+    test types::from_sql::test::test_nonzero_ranges ... ok
+    test types::test::test_dynamic_type ... ok
+    test types::test::test_empty_blob ... ok
+    test types::test::test_mismatched_types ... ok
+    test types::test::test_option ... ok
+    test types::test::test_str ... ok
+    test types::test::test_numeric_conversions ... ok
+    test types::test::test_string ... ok
+    test types::to_sql::test::test_box_deref ... ok
+    test types::test::test_value ... ok
+    test types::to_sql::test::test_box_direct ... ok
+    test types::to_sql::test::test_box_dyn ... ok
+    test types::to_sql::test::test_cells ... ok
+    test types::to_sql::test::test_cow_str ... ok
+    test types::to_sql::test::test_integral_types ... ok
+    test types::to_sql::test::test_nonzero_types ... ok
+    test types::to_sql::test::test_u8_array ... ok
+    test types::to_sql::test::to_sql ... ok
+    test types::value::test::data_type ... ok
+    test types::value::test::from ... ok
+    test types::value::test::from_option ... ok
+    test types::value_ref::test::as_blob ... ok
+    test types::value_ref::test::as_blob_or_null ... ok
+    test types::value_ref::test::as_bytes ... ok
+    test types::value_ref::test::as_bytes_or_null ... ok
+    test types::value_ref::test::as_f64 ... ok
+    test types::value_ref::test::as_f64_or_null ... ok
+    test types::value_ref::test::as_i64 ... ok
+    test types::value_ref::test::as_i64_or_null ... ok
+    test types::value_ref::test::as_str ... ok
+    test types::value_ref::test::as_str_or_null ... ok
+    test types::value_ref::test::from_option ... ok
+    test types::value_ref::test::from_value ... ok
+    test util::param_cache::test::test_cache ... ok
+    test util::small_cstr::test::test_small_cstring ... ok
+    test util::sqlite_string::test::test_alloc ... ok
+    test util::sqlite_string::test::test_from_str ... ok
+    test util::sqlite_string::test::test_lossy ... ok
+    test util::test::from_raw_parts ... ok
+    test util::test::str_as_cstr ... ok
+    test util::sqlite_string::test::test_into_raw ... ok
+    test busy::test::test_default_busy ... ok
+    
+    failures:
+    
+    ---- test::file_control stdout ----
+    Error: SqliteFailure(Error { code: NotFound, extended_code: 12 }, None)
+    
+    
+    failures:
+        test::file_control
+    
+    test result: FAILED. 170 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.20s
+
+172/173 tests passed on the QNX target (0 ignored)

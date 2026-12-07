@@ -1,0 +1,23 @@
+$ cargo +nightly test --release --no-run -Zbuild-std --target aarch64-unknown-qnx --message-format=json-render-diagnostics --features bundled  (in /home/chirag/qnx-porter/ports-rust-aarch64le/rusqlite/work/src/rusqlite-0.43.0)
+
+   Compiling libc v0.2.191
+   Compiling cc v1.11.2
+   Compiling getrandom v0.4.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling foldhash v0.2.0
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling memchr v2.8.3
+   Compiling rustix v1.1.6
+   Compiling aho-corasick v1.1.5
+error: target is not supported. You may need to define a custom backend see: https://docs.rs/getrandom/0.4.3/#custom-backend
+   --> /home/chirag/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.4.3/src/backends.rs:185:9
+    |
+185 | /         compile_error!(concat!(
+186 | |             "target is not supported. You may need to define a custom backend see: \
+187 | |             https://docs.rs/getrandom/", env!("CARGO_PKG_VERSION"), "/#custom-backend"
+188 | |         ));
+    | |__________^
+
+error: could not compile `getrandom` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

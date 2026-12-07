@@ -40,7 +40,7 @@ We built qnx-porter for the QNX Global Hackathon to make that work routine. Give
 
 ## 3 Design
 
-Figure 1 shows the pipeline for one library. Each box names the source file that implements it; the whole tool is 3672 lines of Python with no runtime dependencies, and 186 tests run in CI without QNX.
+Figure 1 shows the pipeline for one library. Each box names the source file that implements it; the whole tool is 3674 lines of Python with no runtime dependencies, and 186 tests run in CI without QNX.
 
 ![Figure 1: The qnx-porter pipeline for one library. Blue: steps every port takes. Green: deterministic rules. Orange: steps whose output is kept only if a later check proves it (a rebuild, or more tests passing).](fig/pipeline.png)
 
@@ -169,7 +169,7 @@ Of the 2 libraries (libuv and libwebsockets), 2 now build. The model kept 2 patc
 
 A feasibility gate came first: with `rustc 1.102.0-nightly`, `-Zbuild-std` and `qcc` as the linker, a program making 12 standard-library checks (threads, channels, files, time, TCP and UDP loopback, `process::Command`, environment, unwinding) passed all of them on both targets (`docs/rust/GATE.md`). The crate porter then never edits a crate's own code. Many dependencies support QNX 7 (`target_os = "nto"`) but not QNX 8.0 (`"qnx"`); rule `nto-to-qnx` vendors a copy that lets QNX 8.0 take the QNX 7 path and applies it through cargo's `[patch]` table, and rule `libc-update` moves a too-old pinned `libc` within its semver range. Whether the QNX 7 path is right on QNX 8.0 is shown by the tests, not assumed.
 
-Figure 5 shows `results/crates.csv` and `results/crates-aarch64le.csv`. On x86_64, 26 of 28 crates built and 2964 of 2978 tests passed (99.5%) in the 21 crates whose tests ran; on aarch64 on QEMU, 21 built and 2721 of 2733 passed. nix and xz2 did not build: it needs QNX 8.0 errno support beyond the rule. The failing tests read Android time-zone files (chrono), compile code at test time (serde_json), or assume `/tmp` is not a link (tempfile); one crossbeam-channel test fails on x86_64 only and is not yet explained.
+Figure 5 shows `results/crates.csv` and `results/crates-aarch64le.csv`. On x86_64, 26 of 28 crates built and 2964 of 2978 tests passed (99.5%) in the 21 crates whose tests ran; on aarch64 on QEMU, 26 built and 2934 of 2947 passed. nix and xz2 did not build: it needs QNX 8.0 errno support beyond the rule. The failing tests read Android time-zone files (chrono), compile code at test time (serde_json), or assume `/tmp` is not a link (tempfile); one crossbeam-channel test fails on x86_64 only and is not yet explained.
 
 ![Figure 5: Tests passed per Rust crate on QNX 8.0 (log scale), from `results/crates*.csv`. Right-hand labels give passed/total where any test failed.](fig/crates.png)
 
