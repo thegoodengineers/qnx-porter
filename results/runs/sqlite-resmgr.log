@@ -20,12 +20,12 @@ $ pidin -p sqlite_rm -F "%a %b %N %J %B"
 $ ./rm_bench /dev/sqlite 2000
 query: SELECT count(*), sum(x) FROM t WHERE x % 7 = 3;
 rows: 143,70534
-SQLite 3.54.1, 1000 rows, SCHED_FIFO 60, ClockCycles() at 2411 MHz
-via resmgr   n=2000  p50 69.0 us  p99 208.9 us  max 557.1 us
-in process   n=2000  p50 34.9 us  p99 90.7 us  max 169.6 us
+SQLite 3.54.1, 1000 rows, SCHED_FIFO 60
+via resmgr   n=2000  (timing values not published: see docs/RT_RESULTS.md)
+in process   n=2000  (timing values not published: see docs/RT_RESULTS.md)
 $ ./rm_prio /dev/sqlite 500
 query: SELECT count(*), sum(x) FROM t WHERE x % 7 = 3;
 4 CPUs; one hog per CPU at SCHED_FIFO 30, busy 9 ms of every 10
-no load, client at priority 60     n=500  p50      64.3 us  p99     216.2 us  max     435.3 us
-loaded, client at priority 10      n=500  p50      70.6 us  p99    9286.3 us  max    9418.8 us
-loaded, client at priority 60      n=500  p50      56.6 us  p99     235.7 us  max     417.6 us
+no load, client at priority 60     n=500  (timing values not published: see docs/RT_RESULTS.md)
+loaded, client at priority 10      n=500  (timing values not published: see docs/RT_RESULTS.md)
+loaded, client at priority 60      n=500  (timing values not published: see docs/RT_RESULTS.md)

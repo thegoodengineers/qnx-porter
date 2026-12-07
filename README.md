@@ -43,8 +43,8 @@ Each line links the generated file its numbers come from.
   does not.
 - **Real-time** ([docs/RT_RESULTS.md](docs/RT_RESULTS.md)): a static hazard scan of every library, and the
   latency of one call for 14 libraries at SCHED_FIFO priority 60: idle, under load, and under load with the
-  measuring thread isolated by a QNX runmask. zlib, the one library where isolation at least halved loaded p99,
-  went from 139.248 to 24.535 us. Measured in QEMU on a laptop: it ranks libraries, it guarantees no latency.
+  measuring thread isolated by a QNX runmask. Isolation clearly lowered the loaded 99th percentile for one library, zlib.
+  Measured in QEMU; timing values are not published here (see that page for why).
 - **Against QNX's own ports** ([comparison](docs/related/qnx-ports-comparison.md)): library by library against
   QNX's hand-made qnx-ports recipes: where qnx-porter found the same QNX change on its own, and where QNX fixed
   what our run only reported.
@@ -96,9 +96,9 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
   Action exposes it as its `sarif` output.
 - **A ported library as a QNX service:** [`examples/sqlite-resmgr/`](examples/sqlite-resmgr/README.md) serves our
   SQLite port as a QNX resource manager at `/dev/sqlite`: `echo "SELECT ..." > /dev/sqlite; cat /dev/sqlite` on
-  the QNX target. With every CPU saturated by priority-30 work, a priority-60 client's p99 stays at 235.7 us
-  (216.2 us unloaded) while a priority-10 client's is 9,286.3 us: the server inherits its client's priority through
-  QNX message passing (QEMU timings).
+  the QNX target. With every CPU saturated by priority-30 work, a priority-60 client's response time stays
+  where it was without load, while a priority-10 client waits for the load: the server inherits its client's
+  priority through QNX message passing.
 - **Industrial OPC UA on QNX:** [`examples/opcua-qnx/`](examples/opcua-qnx/README.md) runs open62541's own server
   and client on the QNX target from our port; the client opens a session and reads the server's clock.
 - **QNX technologies used:** [docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md): qcc, mkqnximage, `ln -sP`, `on -u`,
@@ -493,7 +493,7 @@ The path from "a git URL" to "tests passed on QNX 8.0", function by function:
 | 11a. Hang diagnosis | 8 s before a test's time limit, `pidin` (each thread's state, what it is blocked on, its last kernel call) and a 2 s `tracelogger` kernel trace of the test's processes; the trace is read with the SDP's `traceprinter` and summarised per thread. nng 2.1.0: main thread in `CONDVAR`, thread 2 spinning on `MSG_SENDV`, in 59 of 60 hung tests | [`hang.py`](qnx_porter/hang.py), `target.py` `diagnose_hang()`; [docs/ON_TARGET_DIAGNOSIS.md](docs/ON_TARGET_DIAGNOSIS.md) |
 | 12. Record the target | `uname -a` from the QNX target in every report | `target.py` `Target.uname()`; `ports/<library>/report.json` field `target` |
 | 13. One command for all of it | stops early if `qcc` or the target is missing | [`scripts/run_campaign.py`](https://github.com/thegoodengineers/qnx-porter/blob/main/scripts/run_campaign.py) `preflight()`, `check_target()` |
-| 14. Real-time harness | a C harness built with `qcc`, run on the target: `SCHED_FIFO` priority 60 (`pthread_setschedparam`), CPU isolation with `ThreadCtl(_NTO_TCTL_RUNMASK)`, timing with `ClockCycles()` and `SYSPAGE_ENTRY(qtime)->cycles_per_sec` | [`rt_bench.py`](qnx_porter/rt_bench.py) `BENCH_C`, `compile_bench()`, `run_bench()`; output `results/rt/x86_64/<library>.json`, summarised in [docs/RT_RESULTS.md](docs/RT_RESULTS.md) |
+| 14. Real-time harness | a C harness built with `qcc`, run on the target: `SCHED_FIFO` priority 60 (`pthread_setschedparam`), CPU isolation with `ThreadCtl(_NTO_TCTL_RUNMASK)`, timing with `ClockCycles()` and `SYSPAGE_ENTRY(qtime)->cycles_per_sec` | [`rt_bench.py`](qnx_porter/rt_bench.py) `BENCH_C`, `compile_bench()`, `run_bench()`; what was measured: [docs/RT_RESULTS.md](docs/RT_RESULTS.md) |
 | 15. Rust crates | cargo builds `std` with `-Zbuild-std` for `x86_64-pc-qnx` / `aarch64-unknown-qnx` and uses the SDP's `qcc` / `q++` for C code | [`crate.py`](qnx_porter/crate.py) `cargo_env()`, `build_tests()`, `run_tests()`; output `ports-rust*/<crate>/logs/tests.log` |
 
 Real output from our runs (11 Nov 2026):

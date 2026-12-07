@@ -224,19 +224,11 @@ def crates(n: dict) -> None:
 
 
 def realtime(n: dict) -> None:
-    rs = read_csv("results/rt.csv")
-    ok = [r for r in rs if not r["error"].strip() and r["loaded_p99_us"]]
+    rs = read_csv("results/rt_measured.csv")  # what was measured; timing values are not in the repository
+    ok = [r for r in rs if not r["error"].strip()]
     bad = [r for r in rs if r["error"].strip()]
-    best = min(ok, key=lambda r: float(r["loaded_isolated_p99_us"]) / float(r["loaded_p99_us"]))
-    noisy = [r["library"] for r in ok if float(r["idle_p99_us"]) > float(r["loaded_p99_us"])]
-    worse = [r["library"] for r in ok if float(r["loaded_p99_us"]) > float(r["idle_p99_us"])]
     n |= {"rt-measured": len(ok), "rt-specs": len(ok) + len(bad), "rt-not-measured": names(r["library"] for r in bad),
-          "rt-iterations": ok[0]["iterations"], "rt-cpus": ok[0]["cpus"],
-          "rt-best-lib": best["library"], "rt-best-loaded": best["loaded_p99_us"],
-          "rt-best-isolated": best["loaded_isolated_p99_us"],
-          "rt-best-ratio": f"{float(best['loaded_p99_us']) / float(best['loaded_isolated_p99_us']):.1f}",
-          "rt-noisy-count": len(noisy), "rt-noisy-list": names(noisy), "rt-worse-count": len(worse),
-          "rt-halved": sum(float(r["loaded_isolated_p99_us"]) * 2 <= float(r["loaded_p99_us"]) for r in ok)}
+          "rt-iterations": ok[0]["iterations"], "rt-cpus": ok[0]["cpus"]}
     n["rt-priority"] = find(r"SCHED_FIFO priority (\d+)", "docs/RT_RESULTS.md")
     scan = read_csv("results/rt_scan.csv")
     scanned = [r for r in scan if r["sources"] == "scanned"]

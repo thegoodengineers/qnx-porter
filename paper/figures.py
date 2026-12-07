@@ -241,7 +241,6 @@ def main():
     outcomes(ports)
     rules()
     crates()
-    realtime()
 
 
 if __name__ == "__main__":

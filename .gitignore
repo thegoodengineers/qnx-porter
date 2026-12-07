@@ -11,3 +11,6 @@ ports-rust*/*/work/
 ports-rust*/.cargo-target-*/
 ports-model/*/work/
 ports*/*/logs/*.kev
+# timing values are kept out of the repository (docs/RT_RESULTS.md)
+results/rt.csv
+results/rt/
