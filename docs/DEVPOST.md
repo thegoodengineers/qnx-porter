@@ -58,8 +58,8 @@ on a QNX 8.0 target.
 - **Rust crates** (`docs/rust/CRATES.md`): `qnx-porter crate` builds `std` with `-Zbuild-std`, links with
   `qcc`, and runs the crate's own tests on QNX 8.0. x86_64: 26 of 28 crates built; 2964 of 2978 of their own
   tests passed (21 crates with tests that ran), including crates that wrap C libraries compiled with `qcc`
-  (rusqlite 172/173, bzip2 22/22, lz4 19/19). aarch64 on QEMU `virt`: 21 of 22 crates built; 2721 of 2733 of
-  their own tests passed (18 crates with tests that ran).
+  (rusqlite 172/173, bzip2 22/22, lz4 19/19). aarch64 on QEMU `virt`: 26 of 28 crates built; 2934 of 2947 of
+  their own tests passed (21 crates with tests that ran).
 - **QNX libc differences found by the tests**, each with a small reproducer (`docs/qnx-reports/`): `strtod()`
   rounding, `strftime()` with `%Ex`, `fchdir()` needing `O_DIRECTORY`, and `qsort()` with an inconsistent
   comparator. The reports are drafts and have not been sent.
