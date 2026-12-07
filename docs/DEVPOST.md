@@ -107,8 +107,8 @@ on a QNX 8.0 target.
   block or lock on the call a control loop makes. A static hazard scan covers every library, and a harness
   built with `qcc` measured one call for 14 libraries at SCHED_FIFO priority 60: idle, under load, and under
   load with the measuring thread isolated by a QNX runmask (`ThreadCtl(_NTO_TCTL_RUNMASK)`, timed with
-  `ClockCycles()`). zlib, the one library where isolation at least halved loaded p99, went from 139.248 to
-  24.535 us. These were measured in QEMU on a laptop: they rank libraries; they are not a latency guarantee.
+  `ClockCycles()`). Isolation clearly lowered the loaded 99th percentile for one library, zlib. Measured in
+  QEMU; timing values are not published (`docs/RT_RESULTS.md` says why).
 - **Libraries those systems need:** TLS and crypto, MQTT, Modbus, OPC UA and CoAP, messaging, parsers and
   codecs. The headline also counts how many campaign libraries that oss.qnx.com does not list now build.
 - **Checked against QNX's own hand-made ports** (`docs/related/qnx-ports-comparison.md`). In libevent,
@@ -174,7 +174,7 @@ with every change visible.
 | QNX path-space links | `qnx_porter/target.py`: `link_command()` (QNX `ln -sP`), called from `Target.sync()` |
 | QNX `on -u` and `timeout` | `qnx_porter/target.py`: `remote_command()`; `run_as: qnxuser` for libuv in `campaign.yaml`; output `ports-model/libuv/logs/tests.log` |
 | Reads QNX core dumps | `qnx_porter/crash.py`: `collect()` copies cores from the target, `backtrace()` runs the SDP's gdb; output `ports-2024/json-c/logs/crashes.log` |
-| Real-time harness on QNX | `qnx_porter/rt_bench.py`: `BENCH_C` (SCHED_FIFO, `ThreadCtl(_NTO_TCTL_RUNMASK)`, `ClockCycles()`, `SYSPAGE_ENTRY(qtime)->cycles_per_sec`), `compile_bench()` with `qcc`, `run_bench()`; output `results/rt/x86_64/<library>.json` |
+| Real-time harness on QNX | `qnx_porter/rt_bench.py`: `BENCH_C` (SCHED_FIFO, `ThreadCtl(_NTO_TCTL_RUNMASK)`, `ClockCycles()`, `SYSPAGE_ENTRY(qtime)->cycles_per_sec`), `compile_bench()` with `qcc`, `run_bench()`; what was measured: `docs/RT_RESULTS.md` |
 | Rust on QNX 8.0 | `qnx_porter/crate.py`: `cargo_env()` (SDP `qcc`/`q++`), `build_tests()` (`-Zbuild-std`), `run_tests()`; output `ports-rust*/<crate>/logs/tests.log` |
 | Builds the QNX target | `scripts/qemu_target.sh` (`mkqnximage`, sshd-auth snippet, bridge networking; `QNX_TARGET_ARCH=aarch64le` for aarch64 on QEMU) |
 | Target identity | `Target.uname()`; field `target` in every `report.json` |

@@ -1,0 +1,29 @@
+library,arch,commit,platform,target,iterations,cpus,call,static_score,error
+BLAKE3,x86_64,95e42b84fc4709974c7b23c7ae885989ab36c31e,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,BLAKE3 of 1 KB,60,
+cglm,x86_64,1796cc5ce298235b615dc7a4750b8c3ba56a05dd,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,4x4 matrix multiply,80,
+cJSON,x86_64,acc76239bee01d8e9c858ae2cab296704e52d916,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,parse a 121-byte JSON document and free it,80,
+expat,x86_64,2691aff4304a6d7e053199c205620136481b9dd1,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,parse a 112-byte XML document,60,
+inih,x86_64,5cc5e2c24642513aaa5b19126aad42d0e4e0923e,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,parse a 5-line INI text,80,
+json-c,x86_64,41a55cfcedb54d9c1874f2f0eb07b504091d7e37,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,parse a 121-byte JSON document and free it,60,
+libsodium,x86_64,9511c982fb1d046470a8b42aa36556cdb7da15de,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,,BLAKE2b (crypto_generichash) of 1 KB,30,"harness did not compile: um/work/src/src/libsodium/include/sodium.h:5,
+                 from /mnt/c/Users/chira/Downloads/Hackathon/2026-11-qnx/wt/upstream/build/rt-bench/x86_64/libsodium/bench.c:12:
+/home/chirag/qnx-porter/ports/libsodium/work/build/src/libsodium/include/sodium/version.h:5:10: fatal error: export.h: No such file or directory
+    5 | #include ""export.h""
+      |          ^~~~~~~~~~
+compilation terminated.
+"
+lz4,x86_64,ebb370ca83af193212df4dcbadcc5d87bc0de2f0,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,LZ4 compress 1 KB,60,
+mbedtls,x86_64,107ea89daaefb9867ea9121002fbbdf926780e98,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,SHA-256 of 1 KB,30,
+miniz,x86_64,293d4db1b7d0ffee9756d035b9ac6f7431ef8492,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,deflate 1 KB (mz_compress),60,
+msgpack-c,x86_64,445880108a1d171f755ff6ac77e03fbebbb23729,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,,pack a 5-field map into a buffer and free it,60,"harness did not compile: irag/qnx-porter/ports/msgpack-c/work/src/include/msgpack.h:17,
+                 from /mnt/c/Users/chira/Downloads/Hackathon/2026-11-qnx/wt/upstream/build/rt-bench/x86_64/msgpack-c/bench.c:12:
+/home/chirag/qnx-porter/ports/msgpack-c/work/src/include/msgpack/zone.h:13:10: fatal error: sysdep.h: No such file or directory
+   13 | #include ""sysdep.h""
+      |          ^~~~~~~~~~
+compilation terminated.
+"
+pcre2,x86_64,6ae58beca071f13ccfed31d03b3f479ab520639b,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,match a precompiled regex against a 56-byte line,30,
+xxHash,x86_64,bbb27a5efb85b92a0486cf361a8635715a53f6ba,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,XXH64 of 1 KB,60,
+yyjson,x86_64,9ddba001a4ea88e93b46932e5c5b87b222e19a5f,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,parse a 121-byte JSON document and free it,60,
+zlib,x86_64,51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,compress 1 KB (default level),60,
+zstd,x86_64,794ea1b0afca0f020f4e57b6732332231fb23c70,qemu,QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64,20000,4,zstd level 1 compress 1 KB,40,

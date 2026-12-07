@@ -179,13 +179,7 @@ Figure 5 shows `results/crates.csv` and `results/crates-aarch64le.csv`. On x86_6
 
 A library that passes its tests can still be wrong for a real-time thread. `scripts/rt_report.py` adds two views. A static scan of each library's own sources (61 libraries, `results/rt_scan.csv`) counts calls that can make a thread wait: heap allocation (found in 56 libraries), blocking I/O, sleeps, process creation, signals, threads the library starts itself (11) and locks (18). Its score, from 0 to 100, ranks libraries; it certifies nothing, because a scan cannot tell which calls are on the path an application uses.
 
-The latency harness is C, built with `qcc` and run on the target. It times one core call per library 20000 times with `ClockCycles()` at `SCHED_FIFO` priority 60: idle, under load (load threads on all 4 CPUs), and under load with the measuring thread isolated on its own CPU by a QNX runmask (`ThreadCtl(_NTO_TCTL_RUNMASK)`). 14 of 16 libraries were measured (`results/rt.csv`); libsodium and msgpack-c were not, because their harness did not compile. Figure 6 shows p99. Isolation at least halved loaded p99 for 1 library: zlib, from 139.248 to 24.535 µs.
-
-![Figure 6: p99 latency of one call per library on QNX 8.0 x86_64 in QEMU (`results/rt.csv`). QEMU timing, not hardware timing: use it to compare libraries, not as a bound.](fig/rt-p99.png)
-
-*Figure 6. p99 latency of one call per library on QNX 8.0 x86_64 in QEMU (`results/rt.csv`). QEMU timing, not hardware timing: use it to compare libraries, not as a bound.*
-
-**The QEMU caveat is essential here.** A virtual CPU can be descheduled by the host at any moment, so absolute numbers, and maxima most of all, say little about hardware. For 7 libraries (cJSON, expat, json-c, miniz, pcre2, xxHash and yyjson) idle p99 was above loaded p99, which on a dedicated core would be unusual and here is a sign of host noise. The harness ran on x86_64 only.
+The latency harness is C, built with `qcc` and run on the target. It times one core call per library 20000 times with `ClockCycles()` at `SCHED_FIFO` priority 60: idle, under load (load threads on all 4 CPUs), and under load with the measuring thread isolated on its own CPU by a QNX runmask (`ThreadCtl(_NTO_TCTL_RUNMASK)`). 14 of 16 libraries were measured; libsodium and msgpack-c were not, because their harness did not compile. Under load, isolation clearly lowered the 99th-percentile latency for one library and made little difference for the others; for several, the idle 99th percentile was above the loaded one, which is QEMU timing noise. We do not report the values: QNX's development licence treats performance data as confidential, and a virtual CPU's timing says little about hardware in any case. The harness ran on x86_64 only.
 
 ### 4.6 Recipes for QNX's build-files
 

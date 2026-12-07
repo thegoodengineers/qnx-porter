@@ -427,23 +427,11 @@ because a scan cannot tell which calls are on the path an application uses.
 The latency harness is C, built with \texttt{qcc} and run on the target. It times one core call per library
 \N{rt-iterations} times with \texttt{ClockCycles()} at \texttt{SCHED\_FIFO} priority \N{rt-priority}: idle, under
 load (load threads on all \N{rt-cpus} CPUs), and under load with the measuring thread isolated on its own CPU by a
-QNX runmask (\texttt{ThreadCtl(\_NTO\_TCTL\_RUNMASK)}). \N{rt-measured} of \N{rt-specs} libraries were measured
-(\texttt{results/rt.csv}); \N{rt-not-measured} were not, because their harness did not compile. Figure~\ref{fig:rt}
-shows p99. Isolation at least halved loaded p99 for \N{rt-halved} library: \N{rt-best-lib}, from
-\N{rt-best-loaded} to \N{rt-best-isolated}~$\mu$s.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{rt-p99}
-\caption{p99 latency of one call per library on QNX 8.0 x86\_64 in QEMU (\texttt{results/rt.csv}). QEMU timing,
-not hardware timing: use it to compare libraries, not as a bound.}
-\label{fig:rt}
-\end{figure}
-
-\textbf{The QEMU caveat is essential here.} A virtual CPU can be descheduled by the host at any moment, so absolute
-numbers, and maxima most of all, say little about hardware. For \N{rt-noisy-count} libraries
-(\N{rt-noisy-list}) idle p99 was above loaded p99, which on a dedicated core would be unusual and here is a sign
-of host noise. The harness ran on x86\_64 only.
+QNX runmask (\texttt{ThreadCtl(\_NTO\_TCTL\_RUNMASK)}). \N{rt-measured} of \N{rt-specs} libraries were measured; \N{rt-not-measured} were not, because their
+harness did not compile. Under load, isolation clearly lowered the 99th-percentile latency for one library
+and made little difference for the others; for several, the idle 99th percentile was above the loaded one,
+which is QEMU timing noise. We do not report the values: QNX's development licence treats performance data
+as confidential, and a virtual CPU's timing says little about hardware in any case. The harness ran on x86\_64 only.
 
 \subsection{Recipes for QNX's build-files}\label{sec:eval-recipes}
 For CMake ports that qnx-ports does not have, \texttt{scripts/emit\_recipes.py} writes recipes in the

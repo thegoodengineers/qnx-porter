@@ -31,32 +31,23 @@ error: no such column: nosuchcolumn
 
 ## What it costs, and what QNX gives back
 `rm_bench` runs the same query 2,000 times through `/dev/sqlite` and 2,000 times in-process (SQLite linked in),
-checks both return the same rows, and prints the latency of each path. From the committed run:
-
-```
-via resmgr   n=2000  p50 69.0 us  p99 208.9 us  max 557.1 us
-in process   n=2000  p50 34.9 us  p99 90.7 us  max 169.6 us
-```
-At the median, serving SQLite through QNX messages added about 34 us to a query that takes 35 us in-process.
+checks both return the same rows, and prints the latency of each path. Going through QNX messages costs a
+little on every request, as expected for a call that crosses to another process and back.
 
 [`rm_prio.c`](rm_prio.c) then shows what that cost buys. It starts one hog thread per CPU at `SCHED_FIFO`
 priority 30, each busy 9 ms of every 10, and sends the same query 500 times from a client below the hogs
 (priority 10) and from a client above them (priority 60). `sqlite_rm` itself was started at the default
-priority and is never told about priorities:
+priority and is never told about priorities.
 
-```
-4 CPUs; one hog per CPU at SCHED_FIFO 30, busy 9 ms of every 10
-no load, client at priority 60     n=500  p50      64.3 us  p99     216.2 us  max     435.3 us
-loaded, client at priority 10      n=500  p50      70.6 us  p99    9286.3 us  max    9418.8 us
-loaded, client at priority 60      n=500  p50      56.6 us  p99     235.7 us  max     417.6 us
-```
-With every CPU saturated, the priority-60 client's p99 stays at 235.7 us (216.2 us with no load), while the
-priority-10 client's p99 is 9,286.3 us: it waits for the hogs. The server did the database work at priority 60
-only because the request came from a priority-60 client: on QNX, a thread that receives a message runs at the
-sender's priority. An unmodified, ported SQLite became a service with priority-driven response times.
+What we observed on the x86_64 target: with every CPU saturated, the priority-60 client's response times stayed
+where they were with no load at all, median and 99th percentile alike, while the priority-10 client's 99th
+percentile grew to the length of a hog's busy period: it waits for the hogs. The server did the database work at
+priority 60 only because the request came from a priority-60 client: on QNX, a thread that receives a message
+runs at the sender's priority. An unmodified, ported SQLite became a service with priority-driven response times.
 
-These are QEMU timings (x86_64 under KVM, quiet host): they show the mechanism, they are not a hardware latency
-figure.
+Both programs print their timing values when you run them. We do not publish ours: QNX's development licence
+treats performance data as confidential ([docs/RT_RESULTS.md](../../docs/RT_RESULTS.md)), and they were taken in
+QEMU, not on hardware.
 
 ## Run it
 ```bash

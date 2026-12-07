@@ -365,9 +365,9 @@ def measured(reps: list[dict], cmp_rows) -> str:
     sboms = sum(1 for d in PORT_DIRS[:1] for _ in (ROOT / d).glob("*/sbom.spdx.json"))
     rows.append(("SPDX SBOM and licence check per port", f"{sboms} SBOMs · {sum('yes' in (r['gpl_family'], r['lgpl']) for r in lic)}/{len(lic)} flagged copyleft",
                  "results/licences.csv"))
-    rt = rows_of("results/rt.csv")
+    rt = rows_of("results/rt_measured.csv")
     rows.append(("Latency of one call, idle and under load (QEMU: ranks, guarantees nothing)",
-                 f"{len({r['library'] for r in rt if r['arch'] == 'x86_64'})} libraries timed", "results/rt.csv"))
+                 f"{len({r['library'] for r in rt if r['arch'] == 'x86_64'})} libraries timed", "results/rt_measured.csv"))
     h = ROOT / HISTORY
     if h.exists() and (hist := rows_of(HISTORY)):
         last = [r for r in hist if r["run"] == max(r["run"] for r in hist)]

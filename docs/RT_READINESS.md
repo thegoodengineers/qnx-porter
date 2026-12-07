@@ -9,7 +9,8 @@ block, sleep or lock on the path you call. `scripts/rt_report.py` answers two qu
    `qcc` and run on the QNX target (`qnx_porter/rt_bench.py`, calls in `bench/specs.yaml`).
 
 The results of the run on the x86_64 QEMU target are in [RT_RESULTS.md](RT_RESULTS.md). `results/rt_scan.csv` is
-the output of the static scan; `results/rt.csv` and `results/rt/<arch>/<lib>.json` are written by a run on a target,
+the output of the static scan; `results/rt.csv` and `results/rt/<arch>/<lib>.json` (local files, not committed:
+timing values are not published, see [RT_RESULTS.md](RT_RESULTS.md)) are written by a run on a target,
 and only those files are a source for any latency number.
 
 ## Part 1: static hazard scan
