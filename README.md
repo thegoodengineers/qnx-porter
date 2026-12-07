@@ -6,6 +6,25 @@
 what breaks with one reviewable patch per change, and counts the port only when the library's own tests pass on
 a QNX 8.0 target.**
 
+<!-- glance:start -->
+| QNX 8.0 target | Libraries built | Their own test programs passed | Individual test cases passed | Patches |
+|---|---|---|---|---|
+| x86_64 (QEMU, KVM) | **59 of 62** | **1,749 of 1,804** | **53,993 of 54,271** | 34, all 34 by rules |
+| aarch64 (QEMU, emulated) | **59 of 62** | **1,728 of 1,788** | **53,963 of 54,248** | 35, all 35 by rules |
+<!-- glance:end -->
+
+Every number is written by a script from the per-library reports of real runs on QNX 8.0 in QEMU; no hardware
+was used. [Demo video](https://youtu.be/tG_pURc5X6g) · [website](https://thegoodengineers.github.io/qnx-porter/) ·
+[codelab](https://thegoodengineers.github.io/qnx-porter/codelab-port-a-library.html) ·
+[try it in Codespaces, no QNX licence needed](https://codespaces.new/thegoodengineers/qnx-porter) · `pip install qnx-porter`
+
+| Judging criterion | Open this first |
+|---|---|
+| Technological implementation | [QNX technologies used](docs/QNX_TECHNOLOGIES.md), each with its code and a committed log; [results](#results-on-qnx-80) |
+| Design: a complete product | [codelab](docs/codelab/port-a-library.md); `qnx-porter doctor / port / explain / replay / sarif / mcp`; [one port's folder](ports/json-c/) |
+| Potential impact | [SQLite as a QNX resource manager](examples/sqlite-resmgr/README.md); [OPC UA on QNX](examples/opcua-qnx/README.md); [merged upstream fix](https://github.com/cisco/libsrtp/pull/841) |
+| Innovation & AI creativity | [the model step, measured](docs/MODEL_STEP.md); [hang diagnosis with pidin and tracelogger](docs/ON_TARGET_DIAGNOSIS.md) |
+
 Built for the [QNX Global Hackathon](https://qnx.devpost.com/) (Developer Tooling & Host Tools) by
 Chirag, Bhumika, Ayush and Abhijeet (The Good Engineers).
 
@@ -216,6 +235,9 @@ crypto and TLS, messaging (MQTT, nng, OPC UA, CoAP, Modbus), logging and formatt
 "not run" means the suite needs something the target lacks (the Note says what). The table is generated from
 `ports/*/report.json`:
 
+<details>
+<summary><b>All libraries, both architectures</b> (click to open)</summary>
+
 <!-- results:start -->
 | Library | Version | Arch | Build | Tests on QNX 8.0 | Patches (rule / model) | Minutes | Note |
 |---|---|---|---|---|---|---|---|
@@ -344,6 +366,8 @@ crypto and TLS, messaging (MQTT, nng, OPC UA, CoAP, Modbus), logging and formatt
 | [zlib](ports-aarch64le/zlib/REPORT.md) | v1.4 | aarch64le | built | 4/4 | 0 (0 / 0) | 1.0 |  |
 | [zstd](ports-aarch64le/zstd/REPORT.md) | v1.5.7 | aarch64le | built | 1/4 | 0 (0 / 0) | 12.9 |  |
 <!-- results:end -->
+
+</details>
 
 **What the failures are.** Each one was reproduced outside the campaign before being named. Details are in
 [docs/LEARNINGS.md](docs/LEARNINGS.md), each test's QNX output is in `ports/<library>/logs/tests.log`, and the
