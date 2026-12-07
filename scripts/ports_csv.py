@@ -71,6 +71,26 @@ def headline(data: list[dict]) -> str:
     return "; ".join(parts) + "."
 
 
+def glance(data: list[dict]) -> str:
+    """The first-screen table: one row per architecture, from the same rows as the headline."""
+    label = {"x86_64": "x86_64 (QEMU, KVM)", "aarch64le": "aarch64 (QEMU, emulated)"}
+    lines = ["| QNX 8.0 target | Libraries built | Their own test programs passed | Individual test cases passed | Patches |",
+             "|---|---|---|---|---|"]
+    for arch in sorted({r["arch"] for r in data}, reverse=True):
+        rs = [r for r in data if r["arch"] == arch]
+        t = [r for r in rs if r["tests_total"] not in ("", 0)]
+        lines.append(f"| {label.get(arch, arch)} | **{sum(r['build_result'] == 'built' for r in rs)} of {len(rs)}** "
+                     f"| **{sum(r['tests_passed'] for r in t):,} of {sum(r['tests_total'] for r in t):,}** "
+                     f"| **{sum(r['cases_passed'] for r in t):,} of {sum(r['cases_total'] for r in t):,}** "
+                     f"| {sum(int(r['patches']) for r in rs)}, all {sum(int(r['patches_by_rule']) for r in rs)} by rules |"
+                     if sum(int(r['patches']) for r in rs) == sum(int(r['patches_by_rule']) for r in rs) else
+                     f"| {label.get(arch, arch)} | **{sum(r['build_result'] == 'built' for r in rs)} of {len(rs)}** "
+                     f"| **{sum(r['tests_passed'] for r in t):,} of {sum(r['tests_total'] for r in t):,}** "
+                     f"| **{sum(r['cases_passed'] for r in t):,} of {sum(r['cases_total'] for r in t):,}** "
+                     f"| {sum(int(r['patches']) for r in rs)} ({sum(int(r['patches_by_rule']) for r in rs)} by rules) |")
+    return "\n".join(lines)
+
+
 def main():
     dirs = [Path(sys.argv[1])] if len(sys.argv) > 1 else [ROOT / "ports", ROOT / "ports-aarch64le"]
     data = [r for d in dirs for r in rows(d)]
@@ -83,6 +103,8 @@ def main():
     text = readme.read_text(encoding="utf-8")
     text = re.sub(r"(<!-- results:start -->\n).*?(\n<!-- results:end -->)",
                   lambda m: m[1] + readme_table(data) + m[2], text, flags=re.S)
+    text = re.sub(r"(<!-- glance:start -->\n).*?(\n<!-- glance:end -->)",
+                  lambda m: m[1] + glance(data) + m[2], text, flags=re.S)
     text = re.sub(r"(<!-- headline:start -->).*?(<!-- headline:end -->)",
                   lambda m: m[1] + headline(data) + m[2], text, flags=re.S)
     readme.write_text(text, encoding="utf-8", newline="\n")
