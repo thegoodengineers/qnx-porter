@@ -1,0 +1,143 @@
+$ cargo +nightly test --release --no-run -Zbuild-std --target x86_64-pc-qnx --message-format=json-render-diagnostics  (in /home/chirag/qnx-porter/ports-rust/xz2/work/src/xz2-0.1.7)
+
+warning: `package.homepage` is redundant with `package.repository`
+  --> Cargo.toml:21:12
+   |
+21 | homepage = "https://github.com/alexcrichton/xz2-rs"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+34 | repository = "https://github.com/alexcrichton/xz2-rs"
+   |              ----------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `xz2` (manifest) generated 1 warning
+    Updating crates.io index
+     Locking 88 packages to highest compatible versions
+      Adding futures v0.1.31 (available: v0.3.34)
+      Adding rand v0.8.8 (available: v0.10.4)
+ Downloading crates ...
+  Downloaded cfg-if v0.1.10
+  Downloaded lazy_static v1.5.1
+  Downloaded env_filter v2.1.0
+  Downloaded env_logger v0.11.12
+  Downloaded slab v0.4.12
+  Downloaded byteorder v1.5.1
+  Downloaded find-msvc-tools v0.1.17
+  Downloaded log v0.4.35
+  Downloaded rand v0.8.8
+  Downloaded memchr v2.8.4
+  Downloaded rand v0.10.4
+  Downloaded regex v1.13.2
+  Downloaded cc v1.13.0
+  Downloaded futures v0.1.31
+  Downloaded tokio-tcp v0.1.4
+  Downloaded maybe-uninit v2.0.0
+  Downloaded iovec v0.1.4
+  Downloaded tokio-codec v0.1.2
+  Downloaded crossbeam-queue v0.2.3
+  Downloaded tokio-executor v0.1.10
+  Downloaded tokio-uds v0.2.7
+  Downloaded mio-uds v0.6.8
+  Downloaded semver-parser v0.7.0
+  Downloaded rustc_version v0.2.3
+  Downloaded tokio-udp v0.1.6
+  Downloaded memoffset v0.5.6
+  Downloaded lock_api v0.3.4
+  Downloaded scoped-tls v0.1.2
+  Downloaded semver v0.9.0
+  Downloaded tokio-reactor v0.1.12
+  Downloaded tokio-fs v0.1.7
+  Downloaded tokio-current-thread v0.1.7
+  Downloaded crossbeam-deque v0.7.4
+  Downloaded net2 v0.2.39
+  Downloaded parking_lot_core v0.6.3
+  Downloaded smallvec v0.6.14
+  Downloaded tokio-io v0.1.13
+  Downloaded tokio-timer v0.2.13
+  Downloaded parking_lot v0.9.0
+  Downloaded tokio-sync v0.1.8
+  Downloaded tokio-threadpool v0.1.18
+  Downloaded crossbeam-utils v0.7.2
+  Downloaded crossbeam-epoch v0.8.2
+  Downloaded bytes v0.4.12
+  Downloaded tokio v0.1.22
+  Downloaded mio v0.6.23
+  Downloaded zerocopy v0.8.66
+  Downloaded regex-syntax v0.8.12
+  Downloaded tokio-core v0.1.18
+  Downloaded regex-automata v0.4.19
+  Downloaded lzma-sys v0.1.20
+   Compiling autocfg v1.5.1
+   Compiling cfg-if v0.1.10
+   Compiling maybe-uninit v2.0.0
+   Compiling log v0.4.35
+   Compiling crossbeam-utils v0.7.2
+   Compiling lazy_static v1.5.1
+   Compiling futures v0.1.31
+   Compiling semver-parser v0.7.0
+   Compiling semver v0.9.0
+   Compiling rustc_version v0.2.3
+   Compiling iovec v0.1.4
+   Compiling scopeguard v1.2.0
+   Compiling slab v0.4.12
+   Compiling tokio-executor v0.1.10
+   Compiling byteorder v1.5.1
+   Compiling parking_lot_core v0.6.3
+   Compiling bytes v0.4.12
+   Compiling parking_lot v0.9.0
+   Compiling tokio-io v0.1.13
+   Compiling smallvec v0.6.14
+   Compiling memoffset v0.5.6
+   Compiling net2 v0.2.39
+error[E0425]: cannot find value `IPV6_ADD_MEMBERSHIP` in this scope
+    --> /home/chirag/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/net2-0.2.39/src/ext.rs:1083:50
+     |
+1083 |         set_opt(self.as_sock(), v(IPPROTO_IPV6), IPV6_ADD_MEMBERSHIP,
+     |                                                  ^^^^^^^^^^^^^^^^^^^ not found in this scope
+     |
+note: similarly named constant `IP_ADD_MEMBERSHIP` defined here
+    --> /home/chirag/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/unix/nto/mod.rs:917:1
+     |
+ 917 | pub const IP_ADD_MEMBERSHIP: c_int = 12;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+     |
+1083 -         set_opt(self.as_sock(), v(IPPROTO_IPV6), IPV6_ADD_MEMBERSHIP,
+1083 +         set_opt(self.as_sock(), v(IPPROTO_IPV6), IP_ADD_MEMBERSHIP,
+     |
+
+error[E0425]: cannot find value `IPV6_DROP_MEMBERSHIP` in this scope
+    --> /home/chirag/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/net2-0.2.39/src/ext.rs:1109:50
+     |
+1109 |         set_opt(self.as_sock(), v(IPPROTO_IPV6), IPV6_DROP_MEMBERSHIP,
+     |                                                  ^^^^^^^^^^^^^^^^^^^^ not found in this scope
+     |
+note: similarly named constant `IP_DROP_MEMBERSHIP` defined here
+    --> /home/chirag/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/unix/nto/mod.rs:918:1
+     |
+ 918 | pub const IP_DROP_MEMBERSHIP: c_int = 13;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+     |
+1109 -         set_opt(self.as_sock(), v(IPPROTO_IPV6), IPV6_DROP_MEMBERSHIP,
+1109 +         set_opt(self.as_sock(), v(IPPROTO_IPV6), IP_DROP_MEMBERSHIP,
+     |
+
+   Compiling num_cpus v1.17.0
+error[E0063]: missing field `sin_len` in initializer of `libc::sockaddr_in`
+   --> /home/chirag/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/net2-0.2.39/src/socket.rs:117:13
+    |
+117 |         v4: c::sockaddr_in {
+    |             ^^^^^^^^^^^^^^ missing `sin_len`
+
+error[E0063]: missing field `sin6_len` in initializer of `libc::sockaddr_in6`
+   --> /home/chirag/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/net2-0.2.39/src/socket.rs:169:13
+    |
+169 |         v6: c::sockaddr_in6 {
+    |             ^^^^^^^^^^^^^^^ missing `sin6_len`
+
+Some errors have detailed explanations: E0063, E0425.
+For more information about an error, try `rustc --explain E0063`.
+error: could not compile `net2` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...

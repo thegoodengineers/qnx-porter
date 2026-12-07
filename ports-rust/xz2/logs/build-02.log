@@ -1,0 +1,41 @@
+$ cargo +nightly test --release --no-run -Zbuild-std --target x86_64-pc-qnx --message-format=json-render-diagnostics --config patch.crates-io.net2_0_2_39.path="/home/chirag/qnx-porter/ports-rust/xz2/work/vendor/net2-0.2.39" --config patch.crates-io.net2_0_2_39.package="net2"  (in /home/chirag/qnx-porter/ports-rust/xz2/work/src/xz2-0.1.7)
+
+warning: `package.homepage` is redundant with `package.repository`
+  --> Cargo.toml:21:12
+   |
+21 | homepage = "https://github.com/alexcrichton/xz2-rs"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+34 | repository = "https://github.com/alexcrichton/xz2-rs"
+   |              ----------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `xz2` (manifest) generated 1 warning
+     Locking 1 package to highest compatible version
+      Adding net2 v0.2.39 (/home/chirag/qnx-porter/ports-rust/xz2/work/vendor/net2-0.2.39)
+warning: patch `net2 v0.2.39 (/home/chirag/qnx-porter/ports-rust/xz2/work/vendor/net2-0.2.39)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling net2 v0.2.39 (/home/chirag/qnx-porter/ports-rust/xz2/work/vendor/net2-0.2.39)
+   Compiling parking_lot v0.9.0
+   Compiling lock_api v0.3.4
+error[E0432]: unresolved import `libc::TCP_KEEPALIVE`
+   --> /home/chirag/qnx-porter/ports-rust/xz2/work/vendor/net2-0.2.39/src/ext.rs:665:13
+    |
+665 |         use libc::TCP_KEEPALIVE as KEEPALIVE_OPTION;
+    |             ^^^^^^-------------^^^^^^^^^^^^^^^^^^^^
+    |                   |
+    |                   no `TCP_KEEPALIVE` in the root
+    |
+help: a similar name exists in the module
+    |
+665 -         use libc::TCP_KEEPALIVE as KEEPALIVE_OPTION;
+665 +         use libc::SO_KEEPALIVE as KEEPALIVE_OPTION;
+    |
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `net2` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

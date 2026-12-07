@@ -60,10 +60,12 @@ def cargo_env(arch: str, env: dict, target_dir: Path) -> dict:
     return e
 
 
-def build_tests(crate: Path, arch: str, env: dict, log: Path, config: list[str] = ()) -> tuple[bool, list[dict], str]:
+def build_tests(crate: Path, arch: str, env: dict, log: Path, config: list[str] = (),
+                features: str = "") -> tuple[bool, list[dict], str]:
     """`cargo test --no-run` for the QNX target. Returns (ok, test binaries, stderr)."""
     cmd = ["cargo", "+nightly", "test", "--release", "--no-run", "-Zbuild-std", "--target", RUST_TARGETS[arch],
-           "--message-format=json-render-diagnostics", *(a for c in config for a in ("--config", c))]
+           "--message-format=json-render-diagnostics", *(a for c in config for a in ("--config", c)),
+           *(["--features", features] if features else [])]
     r = subprocess.run(cmd, cwd=crate, env=env, capture_output=True, text=True, errors="replace")
     log.write_text(f"$ {' '.join(cmd)}  (in {crate})\n\n{r.stderr}", encoding="utf-8")
     bins = []
@@ -213,7 +215,7 @@ def run_tests(t: Target, crate: Path, bins: list[dict], work: Path, log: Path, l
 
 
 def port(name: str, version: str, out_root: Path, arch: str = "x86_64", target: Target | None = None,
-         tests: bool = True, max_rounds: int = 6, log=print) -> dict:
+         tests: bool = True, max_rounds: int = 6, log=print, features: str = "") -> dict:
     t0 = time.time()
     out = out_root / name
     work, logs = out / "work", out / "logs"
@@ -226,7 +228,7 @@ def port(name: str, version: str, out_root: Path, arch: str = "x86_64", target: 
     shutil.rmtree(out / "patches", ignore_errors=True)
     applied, config, done = [], [], set()
     for rnd in range(1, max_rounds + 1):
-        ok, bins, stderr = build_tests(crate, arch, env, logs / f"build-{rnd:02d}.log", config)
+        ok, bins, stderr = build_tests(crate, arch, env, logs / f"build-{rnd:02d}.log", config, features)
         fixes = [] if ok else plan(stderr, done, crate)
         if not fixes:
             break
