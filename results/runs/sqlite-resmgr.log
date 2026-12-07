@@ -1,4 +1,4 @@
-# examples/sqlite-resmgr/run.sh root@172.31.1.11, 6 Dec 2026, x86_64 QNX 8.0 target in QEMU/KVM; host load average just after the run: 5.98 7.02 7.06 (another project was running tests on the same machine)
+# examples/sqlite-resmgr/run.sh root@172.31.1.11, 7 Dec 2026, x86_64 QNX 8.0 target in QEMU/KVM (4 CPUs); host load average 0.97 before the run
 $ qnx-porter port https://github.com/sqlite/sqlite.git --tag version-3.54.1 (build only, the campaign's flags)
 $ qcc -Vgcc_ntox86_64 ... sqlite_rm.c rm_bench.c, linked with that port's libsqlite3.a
 $ uname -a
@@ -6,7 +6,7 @@ QNX qnx-porter 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
 $ ./sqlite_rm /dev/sqlite &
 sqlite_rm: SQLite 3.54.1 serving :memory: at /dev/sqlite
 $ ls -l /dev/sqlite
-nrw-rw-rw-  1 root root 0 2026-12-06 05:28 /dev/sqlite
+nrw-rw-rw-  1 root root 0 2026-12-06 21:44 /dev/sqlite
 $ echo "CREATE TABLE sensor(id INTEGER, name TEXT, value REAL); INSERT INTO sensor VALUES(1,'wheel_speed',12.5),(2,'brake_temp',81.0),(3,'battery_v',12.6);" > /dev/sqlite
 $ echo "SELECT name, value FROM sensor WHERE value > 12 ORDER BY value DESC;" > /dev/sqlite; cat /dev/sqlite
 brake_temp,81.0
@@ -16,10 +16,16 @@ $ echo "SELECT nosuchcolumn FROM sensor;" > /dev/sqlite; cat /dev/sqlite
 error: no such column: nosuchcolumn
 $ pidin -p sqlite_rm -F "%a %b %N %J %B"
      pid tid name               STATE          Blocked                     
-58490901   1 sqlite_rm          RECEIVE        1                           
+ 2740243   1 sqlite_rm          RECEIVE        1                           
 $ ./rm_bench /dev/sqlite 2000
 query: SELECT count(*), sum(x) FROM t WHERE x % 7 = 3;
 rows: 143,70534
-SQLite 3.54.1, 1000 rows, SCHED_FIFO 60, ClockCycles() at 2485 MHz
-via resmgr   n=2000  p50 128.1 us  p99 8814.2 us  max 56212.1 us
-in process   n=2000  p50 91.3 us  p99 2261.3 us  max 19227.2 us
+SQLite 3.54.1, 1000 rows, SCHED_FIFO 60, ClockCycles() at 2411 MHz
+via resmgr   n=2000  p50 69.0 us  p99 208.9 us  max 557.1 us
+in process   n=2000  p50 34.9 us  p99 90.7 us  max 169.6 us
+$ ./rm_prio /dev/sqlite 500
+query: SELECT count(*), sum(x) FROM t WHERE x % 7 = 3;
+4 CPUs; one hog per CPU at SCHED_FIFO 30, busy 9 ms of every 10
+no load, client at priority 60     n=500  p50      64.3 us  p99     216.2 us  max     435.3 us
+loaded, client at priority 10      n=500  p50      70.6 us  p99    9286.3 us  max    9418.8 us
+loaded, client at priority 60      n=500  p50      56.6 us  p99     235.7 us  max     417.6 us

@@ -22,7 +22,8 @@ echo "\$ qcc -Vgcc_ntox86_64 ... sqlite_rm.c rm_bench.c, linked with that port's
 for p in sqlite_rm rm_bench; do
   qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -I"$B" -o "$WORK/$p" "$HERE/$p.c" "$B/libsqlite3.a" -lm
 done
-tar -C "$WORK" -cf - sqlite_rm rm_bench | $SSH "mkdir -p /data/var/sqlite-rm && tar -C /data/var/sqlite-rm -xf -"
+qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -o "$WORK/rm_prio" "$HERE/rm_prio.c"
+tar -C "$WORK" -cf - sqlite_rm rm_bench rm_prio | $SSH "mkdir -p /data/var/sqlite-rm && tar -C /data/var/sqlite-rm -xf -"
 
 $SSH 'cd /data/var/sqlite-rm
 slay -f sqlite_rm 2>/dev/null; sleep 0.2
@@ -37,4 +38,5 @@ echo "\$ echo \"SELECT nosuchcolumn FROM sensor;\" > /dev/sqlite; cat /dev/sqlit
 echo "SELECT nosuchcolumn FROM sensor;" > /dev/sqlite; cat /dev/sqlite
 echo "\$ pidin -p sqlite_rm -F \"%a %b %N %J %B\""; pidin -p sqlite_rm -F "%a %b %N %J %B"
 echo "\$ ./rm_bench /dev/sqlite 2000"; ./rm_bench /dev/sqlite 2000
+echo "\$ ./rm_prio /dev/sqlite 500"; ./rm_prio /dev/sqlite 500
 slay -f sqlite_rm >/dev/null; true'

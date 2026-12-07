@@ -36,8 +36,10 @@ Each line links the generated file its numbers come from.
   or libwebsockets at their 2024 pins; with the model step, "2 of the 2 libraries the rules could not build now
   build. Model patches kept: 2, reverted: 0." The model's libuv fix makes the same two changes as upstream
   libuv's own QNX change, [PR #4801](https://github.com/libuv/libuv/pull/4801), which the model never saw.
-- **Rust crates** ([docs/rust/CRATES.md](docs/rust/CRATES.md)): x86_64, 21 of 22 crates built and 2751 of 2764
-  of their own tests passed; aarch64 on QEMU `virt`, 21 of 22 built and 2721 of 2733 passed.
+- **Rust crates** ([docs/rust/CRATES.md](docs/rust/CRATES.md)): x86_64, 26 of 28 crates built and 2964 of 2978
+  of their own tests passed; aarch64 on QEMU `virt`, 21 of 22 built and 2721 of 2733 passed. Six of the x86_64
+  crates wrap a C library whose code their build compiles with `qcc`: rusqlite (SQLite built from source) passes
+  172 of 173 of its tests on QNX, bzip2 22/22, lz4 19/19; libz-sys and ring build; xz2 does not.
 - **Real-time** ([docs/RT_RESULTS.md](docs/RT_RESULTS.md)): a static hazard scan of every library, and the
   latency of one call for 14 libraries at SCHED_FIFO priority 60: idle, under load, and under load with the
   measuring thread isolated by a QNX runmask. zlib, the one library where isolation at least halved loaded p99,
@@ -93,7 +95,9 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
   Action exposes it as its `sarif` output.
 - **A ported library as a QNX service:** [`examples/sqlite-resmgr/`](examples/sqlite-resmgr/README.md) serves our
   SQLite port as a QNX resource manager at `/dev/sqlite`: `echo "SELECT ..." > /dev/sqlite; cat /dev/sqlite` on
-  the QNX target, with a `ClockCycles()` benchmark of the message-passing cost.
+  the QNX target. With every CPU saturated by priority-30 work, a priority-60 client's p99 stays at 235.7 us
+  (216.2 us unloaded) while a priority-10 client's is 9,286.3 us: the server inherits its client's priority through
+  QNX message passing (QEMU timings).
 - **Industrial OPC UA on QNX:** [`examples/opcua-qnx/`](examples/opcua-qnx/README.md) runs open62541's own server
   and client on the QNX target from our port; the client opens a session and reads the server's clock.
 - **QNX technologies used:** [docs/QNX_TECHNOLOGIES.md](docs/QNX_TECHNOLOGIES.md): qcc, mkqnximage, `ln -sP`, `on -u`,
@@ -413,7 +417,7 @@ signal-hook-registry). Two rules fix that without editing the crate's own code:
 
 The crates' own test suites then run on the target. Written by `scripts/crates_md.py` from `results/crates*.csv`:
 <!-- crates:start -->
-- x86_64 (QEMU, KVM): 21 of 22 crates built; 2751 of 2764 of their own tests passed (18 crates with tests that ran)
+- x86_64 (QEMU, KVM): 26 of 28 crates built; 2964 of 2978 of their own tests passed (21 crates with tests that ran)
 - aarch64 on QEMU `virt` (emulated): 21 of 22 crates built; 2721 of 2733 of their own tests passed (18 crates with tests that ran)
 <!-- crates:end -->
 Per crate, with every fix and every failing test explained: [docs/rust/CRATES.md](docs/rust/CRATES.md).

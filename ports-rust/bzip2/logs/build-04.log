@@ -1,0 +1,43 @@
+$ cargo +nightly test --release --no-run -Zbuild-std --target x86_64-pc-qnx --message-format=json-render-diagnostics --config patch.crates-io.getrandom_0_2_15.path="/home/chirag/qnx-porter/ports-rust/bzip2/work/vendor/getrandom-0.2.15" --config patch.crates-io.getrandom_0_2_15.package="getrandom" --config patch.crates-io.getrandom_0_3_1.path="/home/chirag/qnx-porter/ports-rust/bzip2/work/vendor/getrandom-0.3.1" --config patch.crates-io.getrandom_0_3_1.package="getrandom"  (in /home/chirag/qnx-porter/ports-rust/bzip2/work/src/bzip2-0.6.1)
+
+warning: `package.homepage` is redundant with `package.repository`
+  --> Cargo.toml:28:12
+   |
+28 | homepage = "https://github.com/trifectatechfoundation/bzip2-rs"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+40 | repository = "https://github.com/trifectatechfoundation/bzip2-rs"
+   |              ----------------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `bzip2` (manifest) generated 1 warning
+     Locking 1 package to highest compatible version
+      Adding getrandom v0.3.1 (/home/chirag/qnx-porter/ports-rust/bzip2/work/vendor/getrandom-0.3.1)
+warning: patch `getrandom v0.2.15 (/home/chirag/qnx-porter/ports-rust/bzip2/work/vendor/getrandom-0.2.15)` was not used in the crate graph
+warning: patch `getrandom v0.3.1 (/home/chirag/qnx-porter/ports-rust/bzip2/work/vendor/getrandom-0.3.1)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> /home/chirag/qnx-porter/ports-rust/bzip2/work/vendor/getrandom-0.2.15/src/use_file.rs:19:33
+   |
+19 | const FD_UNINIT: usize = usize::max_value();
+   |                                 ^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `getrandom` (lib) generated 1 warning
+   Compiling getrandom v0.3.1 (/home/chirag/qnx-porter/ports-rust/bzip2/work/vendor/getrandom-0.3.1)
+   Compiling log v0.4.25
+   Compiling env_logger v0.8.4
+   Compiling rand_core v0.9.0
+   Compiling rand v0.8.5
+   Compiling quickcheck v1.0.3
+   Compiling rand_chacha v0.9.0
+   Compiling libbz2-rs-sys v0.2.1
+   Compiling partial-io v0.5.4
+   Compiling rand v0.9.0
+   Compiling bzip2 v0.6.1 (/home/chirag/qnx-porter/ports-rust/bzip2/work/src/bzip2-0.6.1)
+    Finished `release` profile [optimized] target(s) in 9.09s

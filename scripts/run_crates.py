@@ -41,7 +41,8 @@ def main(argv=None) -> int:
     todo = [x for x in c["crates"] if not a.only or x["name"] in a.only.split(",")]
     for i, x in enumerate(todo, 1):
         print(f"\n=== [{i}/{len(todo)}] {x['name']} {x['version']} ===", flush=True)
-        crate.port(x["name"], str(x["version"]), out, arch=arch, target=target)
+        crate.port(x["name"], str(x["version"]), out, arch=arch, target=target,
+                   features=str(x.get("features", "")))
     rows = []
     for p in sorted(out.glob("*/report.json")):
         r = json.loads(p.read_text(encoding="utf-8"))

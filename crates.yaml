@@ -26,3 +26,12 @@ crates:
   - {name: mio, version: 1.2.4}                # [1.25 B]
   - {name: flate2, version: 1.1.11}            # [0.84 B]
   - {name: zstd, version: 0.14.3}              # [0.48 B]
+  # ---- crates that wrap a C library: their build.rs compiles the C code with the SDP's qcc (added 7 Dec 2026)
+  - {name: libz-sys, version: 1.1.33}          # [0.28 B] zlib
+  - {name: bzip2, version: 0.6.1}              # [0.21 B] bzip2, through bzip2-sys
+  - {name: lz4, version: 1.28.1}               # [0.09 B] lz4, through lz4-sys
+  - {name: xz2, version: 0.1.7}                # [0.08 B] liblzma, through lzma-sys
+  # onig 6.5.3 is not listed: its build script needs libclang on the build host (bindgen), which ours lacks;
+  # that is a host tool, not a QNX result
+  - {name: rusqlite, version: 0.43.0, features: bundled}   # [0.18 B] SQLite, built from source
+  - {name: ring, version: 0.17.14}             # [0.99 B] cryptography: C and assembly

@@ -56,8 +56,9 @@ on a QNX 8.0 target.
   32-bit word size, yaml-cpp's tests assumed signed `char`, and QNX's aarch64 libc names its strlen frame
   differently, which crash triage now recognises.
 - **Rust crates** (`docs/rust/CRATES.md`): `qnx-porter crate` builds `std` with `-Zbuild-std`, links with
-  `qcc`, and runs the crate's own tests on QNX 8.0. x86_64: 21 of 22 crates built; 2751 of 2764 of their own
-  tests passed (18 crates with tests that ran). aarch64 on QEMU `virt`: 21 of 22 crates built; 2721 of 2733 of
+  `qcc`, and runs the crate's own tests on QNX 8.0. x86_64: 26 of 28 crates built; 2964 of 2978 of their own
+  tests passed (21 crates with tests that ran), including crates that wrap C libraries compiled with `qcc`
+  (rusqlite 172/173, bzip2 22/22, lz4 19/19). aarch64 on QEMU `virt`: 21 of 22 crates built; 2721 of 2733 of
   their own tests passed (18 crates with tests that ran).
 - **QNX libc differences found by the tests**, each with a small reproducer (`docs/qnx-reports/`): `strtod()`
   rounding, `strftime()` with `%Ex`, `fchdir()` needing `O_DIRECTORY`, and `qsort()` with an inconsistent
