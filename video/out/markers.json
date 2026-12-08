@@ -1,273 +1,285 @@
 [
  {
-  "t": 0.007,
+  "t": 0.016,
   "shot": "title",
   "seconds": 9,
   "slide": "title"
  },
  {
-  "t": 0.008,
+  "t": 0.016,
   "shot": "problem",
   "seconds": 9,
   "slide": "problem"
  },
  {
-  "t": 0.008,
+  "t": 0.016,
   "shot": "why-c",
   "seconds": 9,
   "slide": "why-c"
  },
  {
-  "t": 0.008,
+  "t": 0.016,
   "shot": "target",
   "seconds": 11,
   "caption": "A real QNX 8.0 target (QEMU image from mkqnximage) and the SDP 8.0 toolchain"
  },
  {
-  "t": 0.008,
+  "t": 0.016,
   "command": "scripts/qemu_target.sh status"
  },
  {
-  "t": 0.196,
+  "t": 0.44,
   "done": "scripts/qemu_target.sh status",
   "exit": 0
  },
  {
-  "t": 0.196,
+  "t": 0.44,
   "command": "qnx-porter doctor | grep -v '^[[:space:]]' | cut -c1-120"
  },
  {
-  "t": 0.469,
+  "t": 1.829,
   "done": "qnx-porter doctor | grep -v '^[[:space:]]' | cut -c1-120",
   "exit": 0
  },
  {
-  "t": 0.469,
+  "t": 1.83,
   "shot": "mbedtls",
   "seconds": 24,
   "caption": "mbedtls, straight from upstream: the build fails on QNX, a rule fixes it, its own tests run on QNX"
  },
  {
-  "t": 0.469,
+  "t": 1.83,
   "command": "qnx-porter port https://github.com/Mbed-TLS/mbedtls.git --tag v4.2.0 --target root@172.31.1.11 --no-model --out /tmp/qnx-porter-demo"
  },
  {
-  "t": 342.451,
+  "t": 621.711,
   "done": "qnx-porter port https://github.com/Mbed-TLS/mbedtls.git --tag v4.2.0 --target root@172.31.1.11 --no-model --out /tmp/qnx-porter-demo",
   "exit": 0
  },
  {
-  "t": 342.452,
+  "t": 621.716,
   "command": "head -4 /tmp/qnx-porter-demo/mbedtls/patches/*-link-libsocket.patch | cut -c1-138"
  },
  {
-  "t": 342.477,
+  "t": 621.833,
   "done": "head -4 /tmp/qnx-porter-demo/mbedtls/patches/*-link-libsocket.patch | cut -c1-138",
   "exit": 0
  },
  {
-  "t": 342.477,
+  "t": 621.833,
   "shot": "json-c",
   "seconds": 17,
   "caption": "json-c: built with qcc, its own tests run on the QNX target; a crash is traced from the core dump"
  },
  {
-  "t": 342.477,
+  "t": 621.833,
   "command": "qnx-porter port https://github.com/json-c/json-c.git --tag json-c-0.19-20260627 --target root@172.31.1.11 --no-model --out /tmp/qnx-porter-demo"
  },
  {
-  "t": 380.238,
+  "t": 720.465,
   "done": "qnx-porter port https://github.com/json-c/json-c.git --tag json-c-0.19-20260627 --target root@172.31.1.11 --no-model --out /tmp/qnx-porter-demo",
   "exit": 0
  },
  {
-  "t": 380.238,
+  "t": 720.466,
   "command": "grep -E '^(#[0-4] |Program)' /tmp/qnx-porter-demo/json-c/logs/crashes.log | awk '!seen[$1]++' | cut -c1-138"
  },
  {
-  "t": 380.251,
+  "t": 720.508,
   "done": "grep -E '^(#[0-4] |Program)' /tmp/qnx-porter-demo/json-c/logs/crashes.log | awk '!seen[$1]++' | cut -c1-138",
   "exit": 0
  },
  {
-  "t": 380.252,
+  "t": 720.508,
   "shot": "hang",
   "seconds": 11,
   "caption": "A hung test on QNX: pidin and a kernel trace, taken before it is killed"
  },
  {
-  "t": 380.252,
-  "command": "awk '/^## Hang on QNX/{f=1} f' ports/nng/REPORT.md | grep -v '^```' | head -15 | cut -c1-138"
+  "t": 720.508,
+  "command": "awk '/^## Hang on QNX/{f=1} f' results/evidence/nng-v2.1.0-unpatched/REPORT.md | grep -v '^```' | head -15 | cut -c1-138"
  },
  {
-  "t": 380.267,
-  "done": "awk '/^## Hang on QNX/{f=1} f' ports/nng/REPORT.md | grep -v '^```' | head -15 | cut -c1-138",
+  "t": 720.542,
+  "done": "awk '/^## Hang on QNX/{f=1} f' results/evidence/nng-v2.1.0-unpatched/REPORT.md | grep -v '^```' | head -15 | cut -c1-138",
   "exit": 0
  },
  {
-  "t": 380.267,
+  "t": 720.543,
   "command": "grep -o 'https://github.com/nanomsg/nng/pull/[0-9]*' upstream/outbox/README.md | head -1"
  },
  {
-  "t": 380.276,
+  "t": 720.568,
   "done": "grep -o 'https://github.com/nanomsg/nng/pull/[0-9]*' upstream/outbox/README.md | head -1",
   "exit": 0
  },
  {
-  "t": 380.276,
+  "t": 720.568,
   "shot": "campaign",
   "seconds": 10,
   "caption": "The campaign: every library, every number written by scripts/ports_csv.py"
  },
  {
-  "t": 380.276,
+  "t": 720.569,
   "command": "python3 scripts/ports_csv.py | grep -v '^->'"
  },
  {
-  "t": 382.05,
+  "t": 737.312,
   "done": "python3 scripts/ports_csv.py | grep -v '^->'",
   "exit": 0
  },
  {
-  "t": 382.05,
+  "t": 737.312,
   "command": "cut -d, -f1,4,5,6,7,8,9,10 results/ports.csv | column -s, -t"
  },
  {
-  "t": 382.065,
+  "t": 737.372,
   "done": "cut -d, -f1,4,5,6,7,8,9,10 results/ports.csv | column -s, -t",
   "exit": 0
  },
  {
-  "t": 382.066,
+  "t": 737.372,
   "shot": "campaign",
   "seconds": 10,
   "slide": "results"
  },
  {
-  "t": 382.066,
+  "t": 737.372,
   "shot": "failures",
   "seconds": 10,
   "slide": "failures"
  },
  {
-  "t": 382.066,
+  "t": 737.372,
   "shot": "comparison",
   "seconds": 11,
   "caption": "Checked against QNX's own hand-made ports"
  },
  {
-  "t": 382.066,
+  "t": 737.372,
   "command": "sed -n '/^## Summary/,/^## Library/p' docs/related/qnx-ports-comparison.md | head -12 | cut -c1-138"
  },
  {
-  "t": 382.077,
+  "t": 737.402,
   "done": "sed -n '/^## Summary/,/^## Library/p' docs/related/qnx-ports-comparison.md | head -12 | cut -c1-138",
   "exit": 0
  },
  {
-  "t": 382.077,
+  "t": 737.402,
   "command": "ls recipes/build-files/ports | wc -l"
  },
  {
-  "t": 382.087,
+  "t": 737.428,
   "done": "ls recipes/build-files/ports | wc -l",
   "exit": 0
  },
  {
-  "t": 382.087,
+  "t": 737.428,
   "shot": "crates",
   "seconds": 7,
   "caption": "Rust crates on QNX 8.0: each crate's own tests, run on the target"
  },
  {
-  "t": 382.087,
+  "t": 737.428,
   "command": "cut -d, -f1,2,3,5,6,7 results/crates.csv | column -s, -t"
  },
  {
-  "t": 382.095,
+  "t": 737.444,
   "done": "cut -d, -f1,2,3,5,6,7 results/crates.csv | column -s, -t",
   "exit": 0
  },
  {
-  "t": 382.095,
+  "t": 737.444,
   "shot": "model",
   "seconds": 8,
   "caption": "The model step, where no rule applies: kept only if the rebuild proves it"
  },
  {
-  "t": 382.095,
+  "t": 737.444,
   "command": "cut -d, -f1-7 results/model_eval.csv | column -s, -t"
  },
  {
-  "t": 382.102,
+  "t": 737.459,
   "done": "cut -d, -f1-7 results/model_eval.csv | column -s, -t",
   "exit": 0
  },
  {
-  "t": 382.102,
+  "t": 737.459,
   "command": "head -3 ports-model/libuv/patches/*-model-fix-*.patch | cut -c1-138"
  },
  {
-  "t": 382.112,
+  "t": 737.48,
   "done": "head -3 ports-model/libuv/patches/*-model-fix-*.patch | cut -c1-138",
   "exit": 0
  },
  {
-  "t": 382.112,
-  "shot": "rt",
+  "t": 737.481,
+  "shot": "service",
   "seconds": 8,
-  "caption": "Real-time check: latency of one call on QNX 8.0 in QEMU (compares libraries; not a hardware figure)"
+  "caption": "A ported library as a QNX service: our SQLite port as a resource manager at /dev/sqlite"
  },
  {
-  "t": 382.112,
-  "command": "sed -n '/^## Latency/,/^## What/p' docs/RT_RESULTS.md | grep -E '^(## |[|] )' | cut -c1-138"
+  "t": 737.481,
+  "command": "sed -n '/sqlite_rm .dev.sqlite &/,/no such column/p' results/runs/sqlite-resmgr.log | cut -c1-138"
  },
  {
-  "t": 382.12,
-  "done": "sed -n '/^## Latency/,/^## What/p' docs/RT_RESULTS.md | grep -E '^(## |[|] )' | cut -c1-138",
+  "t": 737.498,
+  "done": "sed -n '/sqlite_rm .dev.sqlite &/,/no such column/p' results/runs/sqlite-resmgr.log | cut -c1-138",
   "exit": 0
  },
  {
-  "t": 382.12,
+  "t": 737.498,
+  "shot": "try",
+  "seconds": 7,
+  "caption": "No QNX licence needed: explain a build error with the same rules (also replay, in Codespaces)"
+ },
+ {
+  "t": 737.498,
+  "command": "qnx-porter explain 'ld: cannot find -lrt' | cut -c1-138"
+ },
+ {
+  "t": 737.634,
+  "done": "qnx-porter explain 'ld: cannot find -lrt' | cut -c1-138",
+  "exit": 0
+ },
+ {
+  "t": 737.634,
+  "command": "qnx-porter explain \"server.c:12:5: error: implicit declaration of function 'epoll_create1'\" | cut -c1-138"
+ },
+ {
+  "t": 737.77,
+  "done": "qnx-porter explain \"server.c:12:5: error: implicit declaration of function 'epoll_create1'\" | cut -c1-138",
+  "exit": 0
+ },
+ {
+  "t": 737.77,
   "shot": "site",
   "seconds": 2,
   "image": "shots/site-overview.png"
  },
  {
-  "t": 382.12,
+  "t": 737.77,
   "shot": "site",
   "seconds": 2,
   "image": "shots/site-results.png"
  },
  {
-  "t": 382.12,
-  "shot": "site",
-  "seconds": 2,
-  "image": "shots/site-weekly.png"
- },
- {
-  "t": 382.12,
+  "t": 737.77,
   "shot": "site",
   "seconds": 3,
   "caption": "Install"
  },
  {
-  "t": 382.12,
+  "t": 737.77,
   "command": "python3 -m pip index versions qnx-porter 2>/dev/null"
  },
  {
-  "t": 383.305,
+  "t": 740.246,
   "done": "python3 -m pip index versions qnx-porter 2>/dev/null",
   "exit": 0
  },
  {
-  "t": 383.305,
-  "shot": "paper",
-  "seconds": 5,
-  "image": "shots/site-paper.png"
- },
- {
-  "t": 383.305,
+  "t": 740.247,
   "shot": "close",
   "seconds": 10,
   "slide": "close"

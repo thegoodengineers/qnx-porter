@@ -43,9 +43,9 @@ Lengths are in `record.py` `scenes()`; the narration, slides and parsing are in 
 | 9 | the Summary of `docs/related/qnx-ports-comparison.md`, `ls recipes/build-files/ports \| wc -l` | 11 s | no | the recording |
 | 10 | `results/crates.csv` table, only if that file exists | 6 s | no | `results/crates.csv` |
 | 11 | `results/model_eval.csv` table and `head -3` of the libuv model patch, only if that file exists | 7 s | no | `results/model_eval.csv` |
-| 12 | the latency table of `docs/RT_RESULTS.md` | 7 s | no | the recording |
-| 13 | images `shots/site-{overview,results,mbedtls,weekly}.png`, then `pip index versions qnx-porter` | 4 x 2 s + 3 s | no (pip needs the internet) | none spoken |
-| 14 | image `shots/site-paper.png` | 5 s | no | none |
+| 12 | the SQLite resource-manager run from `results/runs/sqlite-resmgr.log` | 8 s | no | none spoken |
+| 13 | `qnx-porter explain` on a link error and a compile error | 7 s | no | none spoken |
+| 14 | images `shots/site-{overview,results}.png`, then `pip index versions qnx-porter` | 2 x 2 s + 3 s | no (pip needs the internet) | none spoken |
 | 15 | slide `close` | 10 s | no | none |
 
 mbedtls and json-c use the pins of `campaign.yaml` (mbedtls v4.2.0 with programs on, json-c 0.19), which match the
@@ -71,12 +71,12 @@ published results and `results/runs/campaign-8.log`.
 - **Images.** An image scene shows a PNG, scaled to 1920x1080, for its length.
 
 ## Screenshots
-`video/shots/site-overview.png`, `site-results.png`, `site-weekly.png` and `site-paper.png`
+`video/shots/site-overview.png` and `site-results.png`
 are 1920x1080 captures of the live site, page content only (no browser toolbar, tabs or bookmarks). They were
 taken with headless Chrome, which renders only the page:
 ```bash
 B=https://thegoodengineers.github.io/qnx-porter
-for p in overview:index.html results:results.html weekly:upstream.html paper:paper.html; do
+for p in overview:index.html results:results.html; do
   google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1920,1080 \
     --virtual-time-budget=8000 --screenshot="video/shots/site-${p%%:*}.png" "$B/${p#*:}"
 done
