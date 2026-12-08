@@ -14,7 +14,7 @@ a QNX 8.0 target.**
 <!-- glance:end -->
 
 Every number is written by a script from the per-library reports of real runs on QNX 8.0 in QEMU; no hardware
-was used. [Demo video](https://youtu.be/tG_pURc5X6g) · [website](https://thegoodengineers.github.io/qnx-porter/) ·
+was used. [Demo video](https://youtu.be/6fb-Ysxi1lk) · [website](https://thegoodengineers.github.io/qnx-porter/) ·
 [codelab](https://thegoodengineers.github.io/qnx-porter/codelab-port-a-library.html) ·
 [try it in Codespaces, no QNX licence needed](https://codespaces.new/thegoodengineers/qnx-porter) · `pip install qnx-porter`
 
@@ -102,7 +102,7 @@ is missing, with numbers: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
   patches, tests on QNX, crash and hang findings). From `git clone` to the end of both: 41 s on our machine
   ([`results/runs/no-sdp-try.log`](results/runs/no-sdp-try.log)). Porting for QNX itself needs the QNX SDP 8.0
   ([SETUP.md](SETUP.md)).
-- **Demo video (2:58):** [youtu.be/tG_pURc5X6g](https://youtu.be/tG_pURc5X6g), also [`video/out/qnx-porter-demo.mp4`](video/out/qnx-porter-demo.mp4).
+- **Demo video (2:58):** [youtu.be/6fb-Ysxi1lk](https://youtu.be/6fb-Ysxi1lk), also [`video/out/qnx-porter-demo.mp4`](video/out/qnx-porter-demo.mp4).
   Every command in it ran for real against the QNX 8.0 target; `video/make.sh` re-records it.
 - **Evidence of QNX use:** see [Evidence of QNX use](#evidence-of-qnx-use) below. Every claim points at a file.
 - **QNX porting knowledge for people and coding agents, no SDP needed:** `qnx-porter explain "<error>"` names the
