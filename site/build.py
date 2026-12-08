@@ -403,7 +403,7 @@ then runs the library's <em>own</em> test suite on a QNX 8.0 target: x86_64 unde
 A port only counts when those tests ran there.</p>
 <p class="cta"><a class="btn primary" href="codelab-port-a-library.html">Try the codelab</a>
 <a class="btn ghost" href="evidence.html">See the evidence</a>
-<a class="btn ghost" href="https://youtu.be/tG_pURc5X6g">Watch the demo (2:58)</a></p>
+<a class="btn ghost" href="https://youtu.be/6fb-Ysxi1lk">Watch the demo (2:58)</a></p>
 {merged_upstream()}
 </header>
 <div class="tiles">{tiles}</div>

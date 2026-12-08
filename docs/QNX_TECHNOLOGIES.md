@@ -8,7 +8,7 @@ and a committed file that shows it running. All targets are QNX 8.0 in QEMU (x86
 
 | QNX technology | What qnx-porter does with it | Code | Evidence |
 |---|---|---|---|
-| **QNX SDP 8.0** (`qnxsdp-env.sh`, `$QNX_HOST`, `$QNX_TARGET`) | finds and checks the SDP; `doctor` compiles a test program before saying ok | [`qnx.py`](../qnx_porter/qnx.py) `sdp_env()`, `doctor()` | `qnx-porter doctor` in the [demo video](https://youtu.be/tG_pURc5X6g) (0:27) |
+| **QNX SDP 8.0** (`qnxsdp-env.sh`, `$QNX_HOST`, `$QNX_TARGET`) | finds and checks the SDP; `doctor` compiles a test program before saying ok | [`qnx.py`](../qnx_porter/qnx.py) `sdp_env()`, `doctor()` | `qnx-porter doctor` in the [demo video](https://youtu.be/6fb-Ysxi1lk) (0:27) |
 | **qcc / q++** (`gcc_ntox86_64`, `gcc_ntoaarch64le`) | every library is cross-compiled with them through a generated CMake toolchain file, Meson cross file or autotools `--host` | [`qnx.py`](../qnx_porter/qnx.py) `cmake_toolchain()`, `meson_cross()`, `gnu_env()` | each port's `qnx-toolchain.cmake`, e.g. [`ports/mbedtls/`](../ports/mbedtls/) |
 | **QNX 8.0 C library and its split into libsocket, libm, libregex** | rules that know where QNX keeps what glibc has in libc: `__inet_pton` in libsocket, `isinf` in libm, POSIX regex in libregex, the byte-order macros in `<net/netbyte.h>` | [`fixes.py`](../qnx_porter/fixes.py) | [`docs/LINUX_ISMS.md`](LINUX_ISMS.md); mbedtls's `link-libsocket` patch in [`ports/mbedtls/patches/`](../ports/mbedtls/patches/) |
 | **SDP gdb** (`x86_64-nto-qnx8.0.0-gdb`, `aarch64-nto-qnx8.0.0-gdb`) | reads QNX core dumps against the QNX target libraries | [`crash.py`](../qnx_porter/crash.py) `backtrace()` | [`ports/json-c/logs/crashes.log`](../ports/json-c/logs/crashes.log) |
