@@ -16,6 +16,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -63,7 +64,13 @@ class Target:
         if self.run_as:  # the tests write into their trees, so that user must own them
             owner = shlex.quote(self.run_as)
             self.ssh(" && ".join(f"chown -R {owner} {shlex.quote(self.root + '/' + r)}" for r in rel), timeout=600)
-        return self.ssh(link_command(self.root, rel), capture_output=True, timeout=60).returncode == 0
+        for attempt in (1, 2):  # seen to fail once with no cause found (7 Dec 2026): retry, and say why if it fails
+            r = self.ssh("set -x; " + link_command(self.root, rel), capture_output=True, text=True, timeout=60)
+            if r.returncode == 0:
+                return True
+            print(f"      same-path link failed (attempt {attempt}): {(r.stderr or '').strip()[-400:]}", file=sys.stderr)
+            time.sleep(2)
+        return False
 
     def remove(self, paths: list[Path]) -> None:
         """Delete copied trees from the target once their tests are done. The QEMU image's /data has a

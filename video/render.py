@@ -65,10 +65,9 @@ NARRATION = {
                   "independently. For {recipes} CMake ports they lack, we generate recipes.",
     "crates": "The same tool ports Rust crates: {cr_built} of {cr_total} build for QNX 8.0.",
     "model": "Where no rule applied, the model step built {model_libs}, each diff proved by a rebuild.",
-    "rt": "Real-time check: the latency of one call in {rt_libs} libraries, idle, loaded and isolated.",
-    "site": "Everything is on the website, generated from the same reports, with a weekly check against upstream. "
-            "Install with pip install qnx-porter.",
-    "paper": "The method and every result are written up in a research paper.",
+    "service": "A port becomes a QNX service: our SQLite port answers SQL at /dev/sqlite, as a resource manager.",
+    "try": "No QNX licence? Explain names the QNX rule behind any build error, right in your browser.",
+    "site": "Everything is on the website, generated from the same reports. Install with pip install qnx-porter.",
     "close": "Rules first; a language model only where no rule fits, kept only if the rebuild proves it. "
              "Every command here ran on QNX 8.0.",
 }

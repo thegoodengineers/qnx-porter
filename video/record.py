@@ -21,7 +21,7 @@ VIDEO = ROOT / "video"
 OUT = VIDEO / "out"
 DEMO = Path("/tmp/qnx-porter-demo")  # fresh port folders for the recording
 TARGET = os.environ.get("QNX_TARGET_SSH", "root@172.31.1.11")  # same as scripts/qemu_target.sh
-SITE_SHOTS = ["overview", "results", "weekly"]  # video/shots/site-<name>.png, taken by hand
+SITE_SHOTS = ["overview", "results"]  # video/shots/site-<name>.png, taken by hand
 
 
 def scenes(root: Path = ROOT) -> list:
@@ -68,11 +68,13 @@ def scenes(root: Path = ROOT) -> list:
         *([("model", 8, "The model step, where no rule applies: kept only if the rebuild proves it",
             ["cut -d, -f1-7 results/model_eval.csv | column -s, -t",
              "head -3 ports-model/libuv/patches/*-model-fix-*.patch | cut -c1-138"])] if model else []),
-        ("rt", 8, "Real-time check: latency of one call on QNX 8.0 in QEMU (compares libraries; not a hardware figure)",
-         ["sed -n '/^## Latency/,/^## What/p' docs/RT_RESULTS.md | grep -E '^(## |[|] )' | cut -c1-138"]),
+        ("service", 8, "A ported library as a QNX service: our SQLite port as a resource manager at /dev/sqlite",
+         ["sed -n '/sqlite_rm .dev.sqlite &/,/no such column/p' results/runs/sqlite-resmgr.log | cut -c1-138"]),
+        ("try", 7, "No QNX licence needed: explain a build error with the same rules (also replay, in Codespaces)",
+         ["qnx-porter explain 'ld: cannot find -lrt' | cut -c1-138",
+          "qnx-porter explain \"server.c:12:5: error: implicit declaration of function 'epoll_create1'\" | cut -c1-138"]),
         *[("site", 2, "image", f"shots/site-{n}.png") for n in SITE_SHOTS],
         ("site", 3, "Install", ["python3 -m pip index versions qnx-porter 2>/dev/null"]),
-        ("paper", 5, "image", "shots/site-paper.png"),
         ("close", 10, "slide", "close"),
     ]
 

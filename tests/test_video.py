@@ -97,13 +97,11 @@ def recorded_texts() -> dict:
         text = (ROOT / "results" / "runs" / log).read_text(encoding="utf-8")
         return re.search(rf"^=== \[\d+/\d+\] {re.escape(name)} .*?(?=^===|\Z)", text, re.S | re.M)[0]
     cmp = (ROOT / "docs/related/qnx-ports-comparison.md").read_text(encoding="utf-8")
-    rt = (ROOT / "docs/RT_RESULTS.md").read_text(encoding="utf-8")
     data = ports_csv.rows(ROOT / "ports") + ports_csv.rows(ROOT / "ports-aarch64le")
     return {"mbedtls": block("campaign-7.log", "mbedtls"), "json-c": block("campaign-5.log", "json-c"),
             "campaign": campaign_output(data),
             "comparison": cmp[cmp.index("## Summary"):cmp.index("## Library")]
-            + f"{len(list((ROOT / 'recipes/build-files/ports').iterdir()))}\n",
-            "rt": rt[rt.index("## Latency"):rt.index("## What")]}
+            + f"{len(list((ROOT / 'recipes/build-files/ports').iterdir()))}\n"}
 
 
 def test_every_narration_line_and_slide_is_filled_from_files():
@@ -168,15 +166,14 @@ def test_fit_fills_each_scene_to_its_length():
 
 def test_timeline_scene_lengths_match_their_targets(tmp_path):
     markers = [{"t": 0, "shot": "title", "seconds": 7, "slide": "title"},
-               {"t": 0, "shot": "rt", "seconds": 7, "caption": "c"},
+               {"t": 0, "shot": "service", "seconds": 7, "caption": "c"},
                {"t": 0, "command": "sed x"}, {"t": 9, "done": "sed x", "exit": 0},
-               {"t": 9, "shot": "paper", "seconds": 5, "image": "shots/site-paper.png"}]
+               {"t": 9, "shot": "site", "seconds": 5, "image": "shots/site-overview.png"}]
     (tmp_path / "markers.json").write_text(json.dumps(markers))
     (tmp_path / "demo.cast").write_text("{}\n" + json.dumps([0.5, "o", "## Latency (14 libraries measured)\n"])
                                         + "\n" + json.dumps([8.0, "o", "| zlib |\n"]) + "\n")
     scenes = render.load(tmp_path)
     f = render.facts(render.shot_texts(scenes))
-    assert f["rt_libs"] == "14"
     steps, table = render.build_timeline(scenes, f)
     assert [round(t[3], 6) for t in table] == [7, 7, 5]
     assert sum(d for d, _ in steps) == pytest.approx(19)
